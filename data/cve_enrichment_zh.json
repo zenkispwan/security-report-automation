@@ -1,60 +1,30 @@
 {
   "schema_version": "1.1-cve-zh-enrichment",
-  "generated_at": "2026-11-23T08:27:59.974290+00:00",
+  "generated_at": "2026-11-24T10:35:51.493532+00:00",
   "language": "zh-Hant-TW",
   "selection": {
     "rule": "Translate only CVEs referenced by current security events and present in intelligence.json; reuse translations only when source title/description fingerprints are unchanged.",
-    "linked_cve_count": 39,
-    "matched_intelligence_cves": 8
+    "linked_cve_count": 34,
+    "matched_intelligence_cves": 3
   },
   "items": [
     {
-      "cve": "CVE-2026-90817",
-      "title_zh": "范德堡大學研究電子資料擷取（REDCap）程式碼注入漏洞",
-      "description_zh": "范德堡大學（Vanderbilt University）研究電子資料擷取（REDCap）存在程式碼注入漏洞，可能允許未經身份驗證的攻擊者在伺服器上執行任意程式碼。攻擊者可透過特製的 HTTP 請求，從公開調查的情境存取非預期的控制器路由，並在資料匯入處理過程中提供特製的檔案路徑或串流參數來利用此漏洞。成功利用此漏洞需要已知有效的公開調查雜湊值（hash）。",
-      "source_fingerprint": "86fc16360637d73d2c8a6f4ca18f76b42229e8b75786bc4efd42a33e4fa4f41a"
+      "cve": "CVE-2026-134624",
+      "title_zh": "N-able MailAssure (SpamExperts) 伺服器端請求偽造 (SSRF) 漏洞",
+      "description_zh": "N-able MailAssure (SpamExperts) 的 LDAP 同步連線檢查中存在伺服器端請求偽造 (SSRF) 漏洞，允許已驗證身份的 API 使用者連線至任意內部主機與連接埠、判斷哪些主機可存取，並傳送精心製作的資料至內部服務。",
+      "source_fingerprint": "75f569e470fd6412fd0494669b0eb28a1a7bcad332b74a96ddf3a47e7ab8909d"
     },
     {
-      "cve": "CVE-2026-40217",
-      "title_zh": "BerriAI LiteLLM 未受保護替代通道漏洞",
-      "description_zh": "BerriAI LiteLLM 存在未受保護的替代通道漏洞，可能允許遠端攻擊者透過在 /guardrails/test_custom_code URI 進行位元組碼重寫來執行任意程式碼。",
-      "source_fingerprint": "687350848474c48bcc3a9e930d48a9e8336ee8e5149262047e5e30967dd06e10"
-    },
-    {
-      "cve": "CVE-2026-111497",
-      "title_zh": "Google Brotli 未檢查傳回值漏洞",
-      "description_zh": "Google Brotli 存在未檢查傳回值的漏洞，遠端未經身份驗證的攻擊者可利用特製的 Brotli 壓縮串流，破壞相鄰解碼器狀態的記憶體、洩漏敏感記憶體內容、導致拒絕服務或潛在執行任意程式碼。",
-      "source_fingerprint": "a8c9f4c8335979f307865ad0ba7ac97cab5f7e9088c46feb500c6310c6bfba3c"
-    },
-    {
-      "cve": "CVE-2026-129448",
-      "title_zh": "Apache Roller 不可信資料反序列化漏洞",
-      "description_zh": "Apache Roller 存在不可信資料反序列化漏洞，遠端未經身份驗證的攻擊者可透過 XML-RPC 端點執行任意程式碼，該端點會在身份驗證之前接受並反序列化廠商擴充類型。此 CVE 涵蓋與 CVE-2026-82384 相同的底層漏洞，但適用於更廣泛的受影響版本範圍。",
-      "source_fingerprint": "7000ed4b051baff7842b9b1c44b7bd9fc53db40b4f371927d7dea671af6eb655"
-    },
-    {
-      "cve": "CVE-2026-90436",
-      "title_zh": "Apache Axis 不安全的反射漏洞",
-      "description_zh": "Apache Axis 存在不安全的反射漏洞，當應用程式類別路徑（classpath）上有合適的類別時，未經身份驗證的遠端攻擊者可透過精心製作的 SOAP fault 訊息，導致 Axis 載入並實例化攻擊者指定的類別，進而執行任意程式碼。受影響的產品可能已終止生命週期 (EoL) 及/或終止服務 (EoS)。建議使用者停止使用及/或遷移至受支援的版本。",
-      "source_fingerprint": "a0a4ab697b0727d58ffee512fe84c230b26357c466b92aa745e3a51ede6436cf"
+      "cve": "CVE-2026-133968",
+      "title_zh": "Project MONAI MONAI Label 路徑穿越漏洞",
+      "description_zh": "Project MONAI MONAI Label 存在路徑穿越漏洞，允許未經身份驗證的遠端攻擊者在預期資料存放區目錄之外寫入任意檔案，可能導致遠端執行程式碼。",
+      "source_fingerprint": "dc28beb2f6345f8e279c9dc15a72eb1da0c56c2ecbb1190b549c2ce5ccb9790a"
     },
     {
       "cve": "CVE-2026-115731",
       "title_zh": "Perforce Puppet Enterprise 不信任資料的反序列化漏洞",
       "description_zh": "Perforce Puppet Enterprise 在 Puppet 的報告處理程式碼中存在不信任資料的反序列化漏洞，允許持有任何經 CA 簽署之代理程式證書的用戶端，透過 PUT 請求傳送包含精心製作之豐富資料類型（rich-data type）的報告，以服務使用者的權限在 Puppet Server 上執行任意程式碼。若憑證授權單位（CA）未經嚴格驗證即自動簽署請求，則未經身份驗證的網路攻擊者即可取得有效憑證並利用此漏洞。",
       "source_fingerprint": "dd210d9c706f51f394f8031e7d6a553db19f82b2704021bed297ac4f05785f8e"
-    },
-    {
-      "cve": "CVE-2024-10441",
-      "title_zh": "Synology DiskStation Manager (DSM) 輸出編碼或跳脫不當漏洞",
-      "description_zh": "Synology DSM 在 Synology BeeStation OS (BSM) 的系統外掛程式守護行程中存在輸出編碼或跳脫不當的漏洞，可能允許遠端攻擊者透過未指定的向量執行任意程式碼。",
-      "source_fingerprint": "aad198773f7b01c689c234bbc3f4ee0e1aa4b39f543f1dee52d09da5898d1664"
-    },
-    {
-      "cve": "CVE-2026-20320",
-      "title_zh": "Cisco BroadWorks XML 外部實體參照限制不當漏洞",
-      "description_zh": "Cisco BroadWorks 存在 XML 外部實體參照限制不當的漏洞，可能允許未經身份驗證的遠端攻擊者讀取受影響系統上的敏感設定資訊。",
-      "source_fingerprint": "830feb793f352a080fc9110ff6b4c409e100a3242a80c95d2984df5b3a040414"
     }
   ],
   "translation": {
@@ -63,10 +33,10 @@
     "models_used": [
       "gemini-3.6-flash"
     ],
-    "cached_items": 4,
-    "attempted_items": 4,
-    "newly_translated_items": 4,
-    "translated_items": 8,
+    "cached_items": 1,
+    "attempted_items": 2,
+    "newly_translated_items": 2,
+    "translated_items": 3,
     "pending_items": 0,
     "batch_size": 5,
     "rejected_cves": [],
