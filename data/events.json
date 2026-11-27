@@ -1,11 +1,11 @@
 {
   "schema_version": "1.1-security-events",
-  "generated_at": "2026-11-26T09:03:13.835206+00:00",
+  "generated_at": "2026-11-27T09:19:10.574268+00:00",
   "selection": {
     "window_days": 7,
     "max_items": 20,
     "rule": "Homepage events come from current RSS/advisory sources. CVEs are shown only when the source article/advisory mentions them.",
-    "tracked_cve_count": 53
+    "tracked_cve_count": 40
   },
   "sources": [
     {
@@ -32,11 +32,11 @@
   "summary": {
     "fetched_entries": 65,
     "included_items": 20,
-    "linked_cve_items": 14,
-    "matched_intelligence_items": 4,
+    "linked_cve_items": 15,
+    "matched_intelligence_items": 1,
     "successful_sources": 4,
     "source_errors": [],
-    "preserved_translations": 5
+    "preserved_translations": 2
   },
   "items": [
     {
@@ -62,19 +62,63 @@
         "CVE-2026-133469"
       ],
       "matched_intelligence_cves": [
-        "CVE-2023-25914",
-        "CVE-2023-25915",
-        "CVE-2025-41450",
-        "CVE-2026-103406",
+        "CVE-2026-133469"
+      ],
+      "score": 109,
+      "cve_evidence": "source_title_or_summary"
+    },
+    {
+      "id": "57d73d788295d6a0",
+      "event_type": "ACTIVE_EXPLOITATION",
+      "priority": "CRITICAL",
+      "published_at": "2026-11-26T15:23:28+00:00",
+      "title": "Remus malware steals Gmail messages via fake Google Sheets extension",
+      "summary": "The Remus infostealer is stealing Gmail messages through a stealthy malicious Chrome extension, a capability the malware operators marketed as a zero-day exploit in Google's email service. [...]",
+      "source_name": "BleepingComputer",
+      "source_type": "security_media",
+      "source_url": "https://www.bleepingcomputer.com/news/security/remus-malware-steals-gmail-messages-via-fake-google-sheets-extension/",
+      "related_cves": [],
+      "matched_intelligence_cves": [],
+      "score": 106,
+      "cve_evidence": null
+    },
+    {
+      "id": "e5ae44210f7d4993",
+      "event_type": "ACTIVE_EXPLOITATION",
+      "priority": "CRITICAL",
+      "published_at": "2026-11-26T13:04:06+00:00",
+      "title": "Critical Juniper Session Smart Conductor Flaw Exploited in Attacks",
+      "summary": "Tracked as CVE-2026-103406, the vulnerability allows remote attackers to execute arbitrary commands as root. The post Critical Juniper Session Smart Conductor Flaw Exploited in Attacks appeared first on SecurityWeek .",
+      "source_name": "SecurityWeek",
+      "source_type": "security_media",
+      "source_url": "https://www.securityweek.com/critical-juniper-session-smart-conductor-flaw-exploited-in-attacks/",
+      "related_cves": [
+        "CVE-2026-103406"
+      ],
+      "matched_intelligence_cves": [],
+      "score": 106,
+      "cve_evidence": "source_title_or_summary"
+    },
+    {
+      "id": "cc622f5f1349b414",
+      "event_type": "ACTIVE_EXPLOITATION",
+      "priority": "CRITICAL",
+      "published_at": "2026-11-26T11:35:25+00:00",
+      "title": "Mitel MiCollab Zero-Days Exploited in Suspected AI-Assisted Attacks",
+      "summary": "Accenture says hackers exploited MiCollab flaws before Mitel’s advisory, likely aided by AI, in a suspected extortion campaign. The post Mitel MiCollab Zero-Days Exploited in Suspected AI-Assisted Attacks appeared first on SecurityWeek .",
+      "source_name": "SecurityWeek",
+      "source_type": "security_media",
+      "source_url": "https://www.securityweek.com/mitel-micollab-zero-days-exploited-in-suspected-ai-assisted-attacks/",
+      "related_cves": [
         "CVE-2026-133275",
         "CVE-2026-133303",
         "CVE-2026-133311",
         "CVE-2026-133323",
-        "CVE-2026-133324",
-        "CVE-2026-133469"
+        "CVE-2026-133324"
       ],
-      "score": 121,
-      "cve_evidence": "source_title_or_summary"
+      "matched_intelligence_cves": [],
+      "score": 106,
+      "cve_evidence": "source_article"
     },
     {
       "id": "2a09216dda16ef09",
@@ -86,35 +130,27 @@
       "source_name": "BleepingComputer",
       "source_type": "security_media",
       "source_url": "https://www.bleepingcomputer.com/news/security/hackers-now-exploit-critical-drupal-rce-flaw-to-hijack-sites/",
-      "related_cves": [
-        "CVE-2026-132165"
-      ],
-      "matched_intelligence_cves": [
-        "CVE-2026-132165"
-      ],
-      "score": 111,
-      "cve_evidence": "source_article"
+      "related_cves": [],
+      "matched_intelligence_cves": [],
+      "score": 104,
+      "cve_evidence": null
     },
     {
-      "id": "a2064bb4d857121c",
+      "id": "3ed1970e74313c87",
       "event_type": "ACTIVE_EXPLOITATION",
       "priority": "CRITICAL",
-      "published_at": "2026-11-25T08:01:06+00:00",
-      "title": "Drupal Flaw Found by Anthropic Scanner Exploited in Attacks",
-      "summary": "CISA has added the vulnerability to its KEV catalog and instructed federal agencies to patch it within three days. The post Drupal Flaw Found by Anthropic Scanner Exploited in Attacks appeared first on SecurityWeek .",
-      "source_name": "SecurityWeek",
-      "source_type": "security_media",
-      "source_url": "https://www.securityweek.com/drupal-flaw-found-by-anthropic-scanner-exploited-in-attacks/",
+      "published_at": "2026-11-24T12:00:00+00:00",
+      "title": "AutomationDirect C-More EA9 Programming Software",
+      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow attackers to corrupt application memory and cause instability or a crash, potentially leading to arbitrary code execution, if a user is convinced to open a malicious file. The following versions of AutomationDirect C-More EA9 Programming Software are affected: C-More EA9 Programmi...",
+      "source_name": "CISA Advisories",
+      "source_type": "official_advisory",
+      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-328-01",
       "related_cves": [
-        "CVE-2026-118539",
-        "CVE-2026-132165",
-        "CVE-2026-9082"
+        "CVE-2026-127280"
       ],
-      "matched_intelligence_cves": [
-        "CVE-2026-132165"
-      ],
-      "score": 110,
-      "cve_evidence": "source_article"
+      "matched_intelligence_cves": [],
+      "score": 102,
+      "cve_evidence": "source_title_or_summary"
     },
     {
       "id": "165729c3cbfbb2e3",
@@ -131,27 +167,8 @@
         "CVE-2026-132165",
         "CVE-2026-132224"
       ],
-      "matched_intelligence_cves": [
-        "CVE-2026-132165"
-      ],
-      "score": 109,
-      "cve_evidence": "source_title_or_summary"
-    },
-    {
-      "id": "3ed1970e74313c87",
-      "event_type": "ACTIVE_EXPLOITATION",
-      "priority": "CRITICAL",
-      "published_at": "2026-11-24T12:00:00+00:00",
-      "title": "AutomationDirect C-More EA9 Programming Software",
-      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow attackers to corrupt application memory and cause instability or a crash, potentially leading to arbitrary code execution, if a user is convinced to open a malicious file. The following versions of AutomationDirect C-More EA9 Programming Software are affected: C-More EA9 Programmi...",
-      "source_name": "CISA Advisories",
-      "source_type": "official_advisory",
-      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-328-01",
-      "related_cves": [
-        "CVE-2026-127280"
-      ],
       "matched_intelligence_cves": [],
-      "score": 104,
+      "score": 102,
       "cve_evidence": "source_title_or_summary"
     },
     {
@@ -169,7 +186,7 @@
         "CVE-2026-134624"
       ],
       "matched_intelligence_cves": [],
-      "score": 102,
+      "score": 100,
       "cve_evidence": "source_title_or_summary",
       "title_zh": "CISA 將兩項已知被利用的漏洞新增至目錄",
       "summary_zh": "CISA 根據已被活躍利用的證據，在其已知被利用漏洞（KEV）目錄中新增了兩項新漏洞：CVE-2026-133968 Project MONAI MONAI Label 路徑穿越漏洞，以及 CVE-2026-134624 N-able Mail Assure (SpamExperts) 伺服器端請求偽造（SSRF）漏洞。這些類型的漏洞是常見的攻擊途徑……"
@@ -191,10 +208,27 @@
         "CVE-2026-76466"
       ],
       "matched_intelligence_cves": [],
-      "score": 96,
+      "score": 95,
       "cve_evidence": "source_title_or_summary",
       "title_zh": "CISA 將四個已遭利用的已知漏洞新增至目錄",
       "summary_zh": "根據存在主動利用的證據，CISA 已在其已遭利用的已知漏洞（KEV）目錄中新增了四個新漏洞。CVE-2025-42884 SAP NetWeaver 資料查詢邏輯中特殊元素中和不當漏洞、CVE-2026-76466 Cisco Expressway 系列使用寫死憑證漏洞、CVE-2026-123890 VMWare vCenter..."
+    },
+    {
+      "id": "0f84e2352a98ac6f",
+      "event_type": "VULNERABILITY_NEWS",
+      "priority": "CRITICAL",
+      "published_at": "2026-11-27T08:06:58+00:00",
+      "title": "New NFS2ROOT Linux flaw can let attackers gain root privileges",
+      "summary": "​A 12-year-old critical vulnerability in the Linux kernel's Network File System (NFS) server, tracked as CVE-2026-99362, allows remote attackers to gain root privileges. [...]",
+      "source_name": "BleepingComputer",
+      "source_type": "security_media",
+      "source_url": "https://www.bleepingcomputer.com/news/security/new-nfs2root-linux-flaw-can-let-attackers-gain-root-privileges/",
+      "related_cves": [
+        "CVE-2026-99362"
+      ],
+      "matched_intelligence_cves": [],
+      "score": 82,
+      "cve_evidence": "source_title_or_summary"
     },
     {
       "id": "3a8ad132bbb8c2a0",
@@ -210,7 +244,7 @@
         "CVE-2026-129713"
       ],
       "matched_intelligence_cves": [],
-      "score": 84,
+      "score": 82,
       "cve_evidence": "source_title_or_summary"
     },
     {
@@ -227,7 +261,7 @@
         "CVE-2026-129713"
       ],
       "matched_intelligence_cves": [],
-      "score": 81,
+      "score": 79,
       "cve_evidence": "source_article"
     },
     {
@@ -244,67 +278,8 @@
         "CVE-2026-119055"
       ],
       "matched_intelligence_cves": [],
-      "score": 79,
+      "score": 77,
       "cve_evidence": "source_title_or_summary"
-    },
-    {
-      "id": "31c4bb63cffd59f4",
-      "event_type": "THREAT_ACTIVITY",
-      "priority": "CRITICAL",
-      "published_at": "2026-11-19T12:00:00+00:00",
-      "title": "Elecbrakes EB2, VM1, ELBC2000",
-      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to gain control of the brakes of a trailer, modify the firmware, disable the brake lights, modify the brake conditions or disable other critical safety features. The following versions of Elecbrakes EB2, VM1, ELBC2000 are affected: EB2 <=3.0.4.2.0 (CVE-2026-124281,...",
-      "source_name": "CISA Advisories",
-      "source_type": "official_advisory",
-      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-323-02",
-      "related_cves": [
-        "CVE-2026-124281",
-        "CVE-2026-125273",
-        "CVE-2026-96805"
-      ],
-      "matched_intelligence_cves": [],
-      "score": 75,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "Elecbrakes EB2、VM1、ELBC2000",
-      "summary_zh": "檢視 CSAF 摘要。成功利用這些漏洞可能允許攻擊者控制拖車煞車、修改韌體、停用煞車燈、修改煞車條件或停用其他關鍵安全功能。以下版本的 Elecbrakes EB2、VM1、ELBC2000 受影響：EB2 <=3.0.4.2.0 (CVE-2026-124281)..."
-    },
-    {
-      "id": "ad267eaa2b115482",
-      "event_type": "THREAT_ACTIVITY",
-      "priority": "CRITICAL",
-      "published_at": "2026-11-19T12:00:00+00:00",
-      "title": "Autonomy Logic OpenPLC Runtime",
-      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow several unauthenticated admin accounts to be created. The following versions of Autonomy Logic OpenPLC Runtime are affected: OpenPLC Runtime <=4.2.4 (CVE-2026-126088) CVSS Vendor Equipment v3 8.1 Autonomy Logic OpenPLC Runtime 1 Vulnerability Concurrent Execution using Shared Reso...",
-      "source_name": "CISA Advisories",
-      "source_type": "official_advisory",
-      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-323-01",
-      "related_cves": [
-        "CVE-2026-126088"
-      ],
-      "matched_intelligence_cves": [],
-      "score": 75,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "Autonomy Logic OpenPLC Runtime",
-      "summary_zh": "檢視 CSAF 摘要。成功利用此漏洞可能允許建立多個未經身份驗證的管理員帳號。以下版本的 Autonomy Logic OpenPLC Runtime 受影響：OpenPLC Runtime <=4.2.4 (CVE-2026-126088)。CVSS 廠商設備 v3 8.1 Autonomy Logic OpenPLC Runtime 1 個漏洞：使用共享資源的並行執行..."
-    },
-    {
-      "id": "bf2611689a6fa7cb",
-      "event_type": "THREAT_ACTIVITY",
-      "priority": "CRITICAL",
-      "published_at": "2026-11-19T12:00:00+00:00",
-      "title": "libumqtt",
-      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow a remote attacker to cause a denial of service, memory corruption, or information disclosure. The following versions of libumqtt are affected: libumqtt <=1.1.1 (CVE-2026-125132) CVSS Vendor Equipment v3 8.6 libumqtt libumqtt 1 Vulnerability Integer Underflow (Wrap or Wraparound) B...",
-      "source_name": "CISA Advisories",
-      "source_type": "official_advisory",
-      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-323-03",
-      "related_cves": [
-        "CVE-2026-125132"
-      ],
-      "matched_intelligence_cves": [],
-      "score": 75,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "libumqtt",
-      "summary_zh": "檢視 CSAF 摘要。成功利用此漏洞可能允許遠端攻擊者導致拒絕服務、記憶體損壞或資訊洩露。以下版本的 libumqtt 受影響：libumqtt <=1.1.1 (CVE-2026-125132)。CVSS 廠商設備 v3 8.6 libumqtt libumqtt 1 個漏洞：整數下溢（Wrap 或 Wraparound）..."
     },
     {
       "id": "918f8236c2b641c6",
@@ -326,7 +301,27 @@
         "CVE-2026-76466"
       ],
       "matched_intelligence_cves": [],
-      "score": 101,
+      "score": 99,
+      "cve_evidence": "source_article"
+    },
+    {
+      "id": "fb1f1662f6eb09c6",
+      "event_type": "DATA_BREACH",
+      "priority": "HIGH",
+      "published_at": "2026-11-27T07:44:49+00:00",
+      "title": "Hex Package Manager Warns of Potential Data Breach",
+      "summary": "A vulnerability in hex.pm allowed hackers to run commands on web servers. No evidence of data modification was found, but database reads are not logged. The post Hex Package Manager Warns of Potential Data Breach appeared first on SecurityWeek .",
+      "source_name": "SecurityWeek",
+      "source_type": "security_media",
+      "source_url": "https://www.securityweek.com/hex-package-manager-warns-of-potential-data-breach/",
+      "related_cves": [
+        "CVE-2026-124283",
+        "CVE-2026-129514",
+        "CVE-2026-130411",
+        "CVE-2026-133555"
+      ],
+      "matched_intelligence_cves": [],
+      "score": 97,
       "cve_evidence": "source_article"
     },
     {
@@ -341,7 +336,7 @@
       "source_url": "https://www.securityweek.com/1password-breach-exposes-customer-data-internal-source-code/",
       "related_cves": [],
       "matched_intelligence_cves": [],
-      "score": 97,
+      "score": 95,
       "cve_evidence": null
     },
     {
@@ -356,88 +351,63 @@
       "source_url": "https://www.bleepingcomputer.com/news/security/1password-customer-data-stolen-after-employee-github-account-breach/",
       "related_cves": [],
       "matched_intelligence_cves": [],
-      "score": 97,
-      "cve_evidence": null
-    },
-    {
-      "id": "0fe0d4f016d05489",
-      "event_type": "DATA_BREACH",
-      "priority": "HIGH",
-      "published_at": "2026-11-25T07:45:03+00:00",
-      "title": "Hackers reportedly breached CIA intelligence analysis system",
-      "summary": "Unknown attackers have reportedly breached an open-source intelligence analysis system at the US Central Intelligence Agency (CIA) [...]",
-      "source_name": "BleepingComputer",
-      "source_type": "security_media",
-      "source_url": "https://www.bleepingcomputer.com/news/security/hackers-reportedly-breached-cia-intelligence-analysis-system/",
-      "related_cves": [],
-      "matched_intelligence_cves": [],
       "score": 95,
       "cve_evidence": null
     },
     {
-      "id": "c11f64b8d05e747d",
-      "event_type": "DATA_BREACH",
+      "id": "3f4e53c9791cfad6",
+      "event_type": "VULNERABILITY_NEWS",
       "priority": "HIGH",
-      "published_at": "2026-11-24T22:41:58+00:00",
-      "title": "An Unclassified CIA System Was Breached in a Cyberattack, AP Source Says",
-      "summary": "It was not clear what specific information was compromised or who was responsible. The post An Unclassified CIA System Was Breached in a Cyberattack, AP Source Says appeared first on SecurityWeek .",
+      "published_at": "2026-11-26T09:12:26+00:00",
+      "title": "Drupal Installer Patch Left a Gap Attackers Are Already Exploiting",
+      "summary": "Drupal warns that its previous installer patch left some websites vulnerable to takeover, with attackers already exploiting the gap. The post Drupal Installer Patch Left a Gap Attackers Are Already Exploiting appeared first on SecurityWeek .",
       "source_name": "SecurityWeek",
       "source_type": "security_media",
-      "source_url": "https://www.securityweek.com/an-unclassified-cia-system-was-breached-in-a-cyberattack-ap-source-says/",
-      "related_cves": [],
+      "source_url": "https://www.securityweek.com/drupal-installer-patch-left-a-gap-attackers-are-already-exploiting/",
+      "related_cves": [
+        "CVE-2026-132165",
+        "CVE-2026-136716"
+      ],
       "matched_intelligence_cves": [],
-      "score": 95,
-      "cve_evidence": null
+      "score": 80,
+      "cve_evidence": "source_article"
     },
     {
-      "id": "2b855346dd50d4dc",
-      "event_type": "DATA_BREACH",
+      "id": "a14e0b8f3e82a832",
+      "event_type": "VULNERABILITY_NEWS",
       "priority": "HIGH",
-      "published_at": "2026-11-24T21:37:30+00:00",
-      "title": "Rackspace shuts down Spot cloud platform after security breach",
-      "summary": "Rackspace is shutting down its Rackspace Spot cloud platform after a security breach allowed hackers to access customer Kubernetes clusters and secrets, giving customers until December 8 to migrate their services and download their data. [...]",
-      "source_name": "BleepingComputer",
+      "published_at": "2026-11-25T15:27:36+00:00",
+      "title": "Two Newly Disclosed GeoServer Vulnerabilities Under Attack",
+      "summary": "Attackers are probing GeoServer instances for two high-severity flaws that can be chained with other bugs for unauthenticated RCE. The post Two Newly Disclosed GeoServer Vulnerabilities Under Attack appeared first on SecurityWeek .",
+      "source_name": "SecurityWeek",
       "source_type": "security_media",
-      "source_url": "https://www.bleepingcomputer.com/news/security/rackspace-shuts-down-spot-cloud-platform-after-security-breach/",
-      "related_cves": [],
+      "source_url": "https://www.securityweek.com/two-newly-disclosed-geoserver-vulnerabilities-under-attack/",
+      "related_cves": [
+        "CVE-2026-120704",
+        "CVE-2026-120705",
+        "CVE-2026-129242",
+        "CVE-2026-129243",
+        "CVE-2026-129244",
+        "CVE-2026-129245"
+      ],
       "matched_intelligence_cves": [],
-      "score": 95,
-      "cve_evidence": null
+      "score": 79,
+      "cve_evidence": "source_article"
     },
     {
-      "id": "a251bdbac4c3ddf9",
-      "event_type": "DATA_BREACH",
-      "priority": "HIGH",
-      "published_at": "2026-11-24T17:49:05+00:00",
-      "title": "Radware discloses breach exposing customer cloud access keys",
-      "summary": "Cybersecurity company Radware says attackers gained access to some of its customers' account details and cloud access keys through an unsecured internal Cloud WAF (Web Application Firewall) management API that was left exposed online. [...]",
-      "source_name": "BleepingComputer",
+      "id": "491e8129162380ab",
+      "event_type": "THREAT_ACTIVITY",
+      "priority": "MEDIUM",
+      "published_at": "2026-11-27T07:36:14+00:00",
+      "title": "SAP Confirms Cyberattack, Source Code Reportedly Compromised",
+      "summary": "SAP has detected suspicious activity on GitHub, where hackers reportedly used stolen employee tokens to copy and alter source code. The post SAP Confirms Cyberattack, Source Code Reportedly Compromised appeared first on SecurityWeek .",
+      "source_name": "SecurityWeek",
       "source_type": "security_media",
-      "source_url": "https://www.bleepingcomputer.com/news/security/radware-discloses-breach-exposing-customer-cloud-access-keys/",
+      "source_url": "https://www.securityweek.com/sap-confirms-cyberattack-source-code-reportedly-compromised/",
       "related_cves": [],
       "matched_intelligence_cves": [],
-      "score": 94,
+      "score": 87,
       "cve_evidence": null
     }
-  ],
-  "translation": {
-    "language": "zh-Hant-TW",
-    "status": "partial",
-    "provider": "gemini",
-    "model": null,
-    "models_used": [],
-    "translated_items": 5,
-    "cached_items": 5,
-    "pending_items": 15,
-    "total_items": 20,
-    "attempted_items": 15,
-    "batch_size": 5,
-    "rejected_item_ids": [],
-    "fallback_reason": "partial_translation",
-    "batch_fallback_reasons": [
-      "translation_failed",
-      "translation_timeout",
-      "translation_timeout"
-    ]
-  }
+  ]
 }
