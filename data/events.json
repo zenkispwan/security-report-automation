@@ -1,11 +1,11 @@
 {
   "schema_version": "1.1-security-events",
-  "generated_at": "2026-11-30T09:17:34.874555+00:00",
+  "generated_at": "2026-12-01T16:52:32.880757+00:00",
   "selection": {
     "window_days": 7,
     "max_items": 20,
     "rule": "Homepage events come from current RSS/advisory sources. CVEs are shown only when the source article/advisory mentions them.",
-    "tracked_cve_count": 30
+    "tracked_cve_count": 140
   },
   "sources": [
     {
@@ -31,47 +31,55 @@
   ],
   "summary": {
     "fetched_entries": 65,
-    "included_items": 20,
-    "linked_cve_items": 10,
-    "matched_intelligence_items": 0,
+    "included_items": 18,
+    "linked_cve_items": 9,
+    "matched_intelligence_items": 4,
     "successful_sources": 4,
     "source_errors": [],
-    "preserved_translations": 15
+    "preserved_translations": 2
   },
   "items": [
     {
-      "id": "9b89881540e0cac7",
-      "event_type": "RANSOMWARE",
-      "priority": "CRITICAL",
-      "published_at": "2026-11-27T11:00:00+00:00",
-      "title": "In Other News: Tanker Cyberattacks, EU Quantum Act, New VirusTotal Capabilities",
-      "summary": "Noteworthy stories that might have slipped under the radar: RansomwareHelp accused of profiting from ransom payments, USDA payment systems breach, cybersecurity firm Radware hacked. The post In Other News: Tanker Cyberattacks, EU Quantum Act, New VirusTotal Capabilities appeared first on SecurityWeek .",
-      "source_name": "SecurityWeek",
-      "source_type": "security_media",
-      "source_url": "https://www.securityweek.com/in-other-news-tanker-cyberattacks-eu-quantum-act-new-virustotal-capabilities/",
-      "related_cves": [],
-      "matched_intelligence_cves": [],
-      "score": 107,
-      "cve_evidence": null,
-      "title_zh": "其他新聞：油輪網路攻擊、歐盟量子法案、VirusTotal 新功能",
-      "summary_zh": "可能被忽略的值得關注的新聞：RansomwareHelp 被指控從贖金支付中獲利、美國農業部（USDA）支付系統遭入侵、網路安全公司 Radware 遭駭客攻擊。這篇報導《其他新聞：油輪網路攻擊、歐盟量子法案、VirusTotal 新功能》最早發表於 SecurityWeek。"
-    },
-    {
-      "id": "9064d3864e250d50",
+      "id": "b6c20562134a8734",
       "event_type": "ACTIVE_EXPLOITATION",
       "priority": "CRITICAL",
-      "published_at": "2026-11-27T17:06:13+00:00",
-      "title": "Unpatched Cacti zero-day with public PoC gives remote code execution",
-      "summary": "A zero-day vulnerability in the Cacti network monitoring platform has been publicly disclosed, along with a proof-of-concept exploit that lets unauthenticated attackers execute commands on vulnerable servers. [...]",
-      "source_name": "BleepingComputer",
+      "published_at": "2026-12-01T13:27:50+00:00",
+      "title": "Typo3 CMS Vulnerability Exploited in Attacks",
+      "summary": "It allows attackers to obtain the storage path for files uploaded through forms, potentially leading to XSS attacks. The post Typo3 CMS Vulnerability Exploited in Attacks appeared first on SecurityWeek .",
+      "source_name": "SecurityWeek",
       "source_type": "security_media",
-      "source_url": "https://www.bleepingcomputer.com/news/security/unpatched-cacti-zero-day-with-public-poc-gives-remote-code-execution/",
-      "related_cves": [],
-      "matched_intelligence_cves": [],
-      "score": 102,
-      "cve_evidence": null,
-      "title_zh": "未修補的 Cacti 零日漏洞附帶公開 PoC 可實現遠端執行程式碼",
-      "summary_zh": "網路監控平台 Cacti 中的一個零日漏洞已被公開揭露，同時附帶概念驗證（PoC）利用程式，允許未經身份驗證的攻擊者在受影響的伺服器上執行命令。[...]"
+      "source_url": "https://www.securityweek.com/typo3-cms-vulnerability-exploited-in-attacks/",
+      "related_cves": [
+        "CVE-2026-125160",
+        "CVE-2026-61500"
+      ],
+      "matched_intelligence_cves": [
+        "CVE-2026-125160",
+        "CVE-2026-61500"
+      ],
+      "score": 117,
+      "cve_evidence": "source_article"
+    },
+    {
+      "id": "1a4a41cfd9dea6d0",
+      "event_type": "ACTIVE_EXPLOITATION",
+      "priority": "CRITICAL",
+      "published_at": "2026-11-30T12:00:00+00:00",
+      "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
+      "summary": "CISA has added two new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-61500 Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability CVE-2026-125160 TYPO3 CMS Information Disclosure Vulnerability These types of vulnerabilities...",
+      "source_name": "CISA Advisories",
+      "source_type": "official_advisory",
+      "source_url": "https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+      "related_cves": [
+        "CVE-2026-125160",
+        "CVE-2026-61500"
+      ],
+      "matched_intelligence_cves": [
+        "CVE-2026-125160",
+        "CVE-2026-61500"
+      ],
+      "score": 115,
+      "cve_evidence": "source_title_or_summary"
     },
     {
       "id": "a939823268298b23",
@@ -88,73 +96,46 @@
         "CVE-2026-129243",
         "CVE-2026-136716"
       ],
-      "matched_intelligence_cves": [],
-      "score": 102,
+      "matched_intelligence_cves": [
+        "CVE-2026-120705",
+        "CVE-2026-129243"
+      ],
+      "score": 109,
       "cve_evidence": "source_title_or_summary",
       "title_zh": "CISA 將三項已知已被利用的漏洞納入目錄",
       "summary_zh": "CISA 根據已遭積極利用的證據，將三項新漏洞納入其已知已被利用漏洞（KEV）目錄。包括 CVE-2026-120705 OSGeo GeoServer XML 注入漏洞、CVE-2026-129243 OSGeo GeoServer 授權不當漏洞，以及 CVE-2026-136716 Drupal Core 不當檢查異常或特殊情況漏洞..."
     },
     {
-      "id": "319bafb516c229f7",
+      "id": "be348616f5d38675",
       "event_type": "ACTIVE_EXPLOITATION",
       "priority": "CRITICAL",
-      "published_at": "2026-11-27T10:10:15+00:00",
-      "title": "Drupal warns of new site takeover flaw exploited in attacks",
-      "summary": "The Drupal security team says attackers are exploiting a second critical vulnerability that lets them breach and hijack unpatched websites. [...]",
+      "published_at": "2026-11-30T18:38:45+00:00",
+      "title": "‘4HTTP2SHELL’ Cacti Vulnerability Exploited in Attacks",
+      "summary": "The SQL injection bug could allow unauthenticated users to execute commands on the Cacti server. The post ‘4HTTP2SHELL’ Cacti Vulnerability Exploited in Attacks appeared first on SecurityWeek .",
+      "source_name": "SecurityWeek",
+      "source_type": "security_media",
+      "source_url": "https://www.securityweek.com/4http2shell-cacti-vulnerability-exploited-in-attacks/",
+      "related_cves": [],
+      "matched_intelligence_cves": [],
+      "score": 106,
+      "cve_evidence": null
+    },
+    {
+      "id": "06e868b9b2484433",
+      "event_type": "DATA_BREACH",
+      "priority": "CRITICAL",
+      "published_at": "2026-11-30T16:20:14+00:00",
+      "title": "Hackers exploit critical WordPress WP Rocket flaw to breach sites",
+      "summary": "Hackers are actively exploiting a critical flaw, tracked as CVE-2026-125812, in the WP Rocket caching plugin that allows executing arbitrary PHP code on WordPress sites. [...]",
       "source_name": "BleepingComputer",
       "source_type": "security_media",
-      "source_url": "https://www.bleepingcomputer.com/news/security/drupal-warns-of-new-access-bypass-flaw-exploited-in-attacks/",
+      "source_url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/",
       "related_cves": [
-        "CVE-2026-132165",
-        "CVE-2026-136716"
+        "CVE-2026-125812"
       ],
       "matched_intelligence_cves": [],
-      "score": 102,
-      "cve_evidence": "source_article",
-      "title_zh": "Drupal 警告新的網站接管漏洞已被用於攻擊",
-      "summary_zh": "Drupal 安全團隊表示，攻擊者正在利用第二個嚴重漏洞，該漏洞允許他們入侵並接管未套用修補程式的網站。[...]"
-    },
-    {
-      "id": "e5ae44210f7d4993",
-      "event_type": "ACTIVE_EXPLOITATION",
-      "priority": "CRITICAL",
-      "published_at": "2026-11-26T13:04:06+00:00",
-      "title": "Critical Juniper Session Smart Conductor Flaw Exploited in Attacks",
-      "summary": "Tracked as CVE-2026-103406, the vulnerability allows remote attackers to execute arbitrary commands as root. The post Critical Juniper Session Smart Conductor Flaw Exploited in Attacks appeared first on SecurityWeek .",
-      "source_name": "SecurityWeek",
-      "source_type": "security_media",
-      "source_url": "https://www.securityweek.com/critical-juniper-session-smart-conductor-flaw-exploited-in-attacks/",
-      "related_cves": [
-        "CVE-2026-103406"
-      ],
-      "matched_intelligence_cves": [],
-      "score": 100,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "Juniper Session Smart Conductor 嚴重缺陷在攻擊中遭利用",
-      "summary_zh": "該漏洞追蹤為 CVE-2026-103406，允許遠端攻擊者以 root 權限執行任意命令。這篇《Critical Juniper Session Smart Conductor Flaw Exploited in Attacks》文章首次出現於 SecurityWeek。"
-    },
-    {
-      "id": "cc622f5f1349b414",
-      "event_type": "ACTIVE_EXPLOITATION",
-      "priority": "CRITICAL",
-      "published_at": "2026-11-26T11:35:25+00:00",
-      "title": "Mitel MiCollab Zero-Days Exploited in Suspected AI-Assisted Attacks",
-      "summary": "Accenture says hackers exploited MiCollab flaws before Mitel’s advisory, likely aided by AI, in a suspected extortion campaign. The post Mitel MiCollab Zero-Days Exploited in Suspected AI-Assisted Attacks appeared first on SecurityWeek .",
-      "source_name": "SecurityWeek",
-      "source_type": "security_media",
-      "source_url": "https://www.securityweek.com/mitel-micollab-zero-days-exploited-in-suspected-ai-assisted-attacks/",
-      "related_cves": [
-        "CVE-2026-133275",
-        "CVE-2026-133303",
-        "CVE-2026-133311",
-        "CVE-2026-133323",
-        "CVE-2026-133324"
-      ],
-      "matched_intelligence_cves": [],
-      "score": 100,
-      "cve_evidence": "source_article",
-      "title_zh": "Mitel MiCollab 零日漏洞在疑為 AI 輔助的攻擊中遭利用",
-      "summary_zh": "Accenture 表示，駭客在 Mitel 發布安全公告之前就已利用了 MiCollab 的缺陷，且在一場疑為勒索的活動中可能得到了 AI 的協助。這篇《Mitel MiCollab Zero-Days Exploited in Suspected AI-Assisted Attacks》文章首次出現於 SecurityWeek。"
+      "score": 95,
+      "cve_evidence": "source_title_or_summary"
     },
     {
       "id": "c0fdeca5bfd2c130",
@@ -179,262 +160,200 @@
         "CVE-2026-133469"
       ],
       "matched_intelligence_cves": [],
-      "score": 98,
+      "score": 95,
       "cve_evidence": "source_title_or_summary",
       "title_zh": "CISA 將 10 個已遭利用漏洞新增至目錄",
       "summary_zh": "CISA 根據已遭積極利用的證據，在其已知被利用漏洞（KEV）目錄中新增了 10 個新漏洞。其中包括 CVE-2023-25914 Danfoss AK-SM 800A 系列路徑遍歷漏洞、CVE-2023-25915 Danfoss AK-SM 800A 系列輸入驗證不當漏洞，以及 CVE-2025-41450 Danfoss AK-SM 800A 系列身分驗證不當漏洞..."
     },
     {
-      "id": "3ed1970e74313c87",
-      "event_type": "ACTIVE_EXPLOITATION",
-      "priority": "CRITICAL",
-      "published_at": "2026-11-24T12:00:00+00:00",
-      "title": "AutomationDirect C-More EA9 Programming Software",
-      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow attackers to corrupt application memory and cause instability or a crash, potentially leading to arbitrary code execution, if a user is convinced to open a malicious file. The following versions of AutomationDirect C-More EA9 Programming Software are affected: C-More EA9 Programmi...",
-      "source_name": "CISA Advisories",
-      "source_type": "official_advisory",
-      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-328-01",
-      "related_cves": [
-        "CVE-2026-127280"
-      ],
-      "matched_intelligence_cves": [],
-      "score": 96,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "AutomationDirect C-More EA9 編程軟體",
-      "summary_zh": "檢視 CSAF 摘要。若誘使使用者開啟惡意檔案，成功利用此漏洞可能允許攻擊者破壞應用程式記憶體並造成不穩定或崩潰，進而可能導致執行任意程式碼。以下版本的 AutomationDirect C-More EA9 編程軟體受到影響：C-More EA9 Programmi..."
-    },
-    {
-      "id": "165729c3cbfbb2e3",
-      "event_type": "ACTIVE_EXPLOITATION",
-      "priority": "CRITICAL",
-      "published_at": "2026-11-24T12:00:00+00:00",
-      "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
-      "summary": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-131914 Idunno AntiCsrf Deserialization of Untrusted Data Vulnerability CVE-2026-132165 Drupal Core Remote Code Execution Vulnerability CVE-2026-132224 Optimizely Web Experimentation External Control of Critical...",
-      "source_name": "CISA Advisories",
-      "source_type": "official_advisory",
-      "source_url": "https://www.cisa.gov/news-events/alerts/2026/11/24/cisa-adds-three-known-exploited-vulnerabilities-catalog",
-      "related_cves": [
-        "CVE-2026-131914",
-        "CVE-2026-132165",
-        "CVE-2026-132224"
-      ],
-      "matched_intelligence_cves": [],
-      "score": 96,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "CISA 在目錄中新增三個已知已被利用的漏洞",
-      "summary_zh": "根據活動利用的證據，CISA 已在其已知已被利用的漏洞（KEV）目錄中新增三個新漏洞。CVE-2026-131914 Idunno AntiCsrf 不信任資料的反序列化漏洞、CVE-2026-132165 Drupal Core 遠端執行程式碼漏洞、CVE-2026-132224 Optimizely Web Experimentation 關鍵外部控制漏洞..."
-    },
-    {
-      "id": "75ea09ea3e752e02",
-      "event_type": "ACTIVE_EXPLOITATION",
-      "priority": "CRITICAL",
-      "published_at": "2026-11-23T12:00:00+00:00",
-      "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
-      "summary": "CISA has added two new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-133968 Project MONAI MONAI Label Path Traversal Vulnerability CVE-2026-134624 N-able Mail Assure (SpamExperts) Server-Side Request Forgery (SSRF) Vulnerability These types of vulnerabilities are a frequent attack...",
-      "source_name": "CISA Advisories",
-      "source_type": "official_advisory",
-      "source_url": "https://www.cisa.gov/news-events/alerts/2026/11/23/cisa-adds-two-known-exploited-vulnerabilities-catalog",
-      "related_cves": [
-        "CVE-2026-133968",
-        "CVE-2026-134624"
-      ],
-      "matched_intelligence_cves": [],
-      "score": 95,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "CISA 將兩項已知被利用的漏洞新增至目錄",
-      "summary_zh": "CISA 根據已被活躍利用的證據，在其已知被利用漏洞（KEV）目錄中新增了兩項新漏洞：CVE-2026-133968 Project MONAI MONAI Label 路徑穿越漏洞，以及 CVE-2026-134624 N-able Mail Assure (SpamExperts) 伺服器端請求偽造（SSRF）漏洞。這些類型的漏洞是常見的攻擊途徑……"
-    },
-    {
-      "id": "aaa98123dc1c8a55",
+      "id": "fed00cf74f222417",
       "event_type": "THREAT_ACTIVITY",
       "priority": "CRITICAL",
-      "published_at": "2026-11-29T08:30:58+00:00",
-      "title": "Hackers Got Into the Air Force Cloud Computing System but Critical Parts Not Impacted",
-      "summary": "The incident is under investigation with the White House’s National Security Council and Homeland Security Council. The post Hackers Got Into the Air Force Cloud Computing System but Critical Parts Not Impacted appeared first on SecurityWeek .",
-      "source_name": "SecurityWeek",
+      "published_at": "2026-12-01T13:08:08+00:00",
+      "title": "CISA orders federal agencies to patch HFS servers by Thursday",
+      "summary": "The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies on Monday to patch a critical Rejetto HFS (HTTP File Server) flaw that hackers are exploiting in the wild. [...]",
+      "source_name": "BleepingComputer",
       "source_type": "security_media",
-      "source_url": "https://www.securityweek.com/hackers-got-into-the-air-force-cloud-computing-system-but-critical-parts-not-impacted/",
+      "source_url": "https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-patch-critical-hfs-flaw-exploited-in-attacks-by-thursday/",
+      "related_cves": [
+        "CVE-2026-61500"
+      ],
+      "matched_intelligence_cves": [
+        "CVE-2026-61500"
+      ],
+      "score": 92,
+      "cve_evidence": "source_article"
+    },
+    {
+      "id": "0b0740aaeb421a03",
+      "event_type": "THREAT_ACTIVITY",
+      "priority": "CRITICAL",
+      "published_at": "2026-11-30T12:00:00+00:00",
+      "title": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+      "summary": "Purpose CISA has observed cyber threat actors using agentic offensive frameworks (AOFs), such as ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI, to increase the speed and scale of intrusions relative to traditional offensive cyber campaigns. AOFs are large language model (LLM)-driven offensive frameworks that use super intelligence (SI) agents to a...",
+      "source_name": "CISA Advisories",
+      "source_type": "official_advisory",
+      "source_url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
       "related_cves": [],
       "matched_intelligence_cves": [],
       "score": 85,
-      "cve_evidence": null,
-      "title_zh": "駭客入侵空軍雲端運算系統但關鍵部分未受影響",
-      "summary_zh": "白宮國家安全會議與國土安全會議正在調查該起事件。《駭客入侵空軍雲端運算系統但關鍵部分未受影響》文章最早發表於 SecurityWeek。"
+      "cve_evidence": null
     },
     {
-      "id": "3a8ad132bbb8c2a0",
-      "event_type": "THREAT_ACTIVITY",
-      "priority": "CRITICAL",
-      "published_at": "2026-11-24T12:00:00+00:00",
-      "title": "Danfoss AK-SM 8xxA Series",
-      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an attacker to execute arbitrary code with webserver privileges. The following versions of Danfoss AK-SM 8xxA Series are affected: AK-SM8xxA <=5.4.0 (CVE-2026-129713) CVSS Vendor Equipment v3 9.8 Danfoss AK-SM8xxA 1 Vulnerability Stack-based Buffer Overflow Background Critical Inf...",
-      "source_name": "CISA Advisories",
-      "source_type": "official_advisory",
-      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-328-03",
-      "related_cves": [
-        "CVE-2026-129713"
-      ],
-      "matched_intelligence_cves": [],
-      "score": 76,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "Danfoss AK-SM 8xxA 系列",
-      "summary_zh": "檢視 CSAF 摘要。成功利用此漏洞可能允許攻擊者以 Web 伺服器權限執行任意程式碼。以下版本的 Danfoss AK-SM 8xxA 系列受到影響：AK-SM8xxA <=5.4.0 (CVE-2026-129713) CVSS 廠商設備 v3 9.8 Danfoss AK-SM8xxA 1 個漏洞 基於堆疊的緩衝區溢位 背景 關鍵基礎設施..."
-    },
-    {
-      "id": "7b6115f8e21f6eec",
+      "id": "b381fb0862fa2230",
       "event_type": "VULNERABILITY_NEWS",
       "priority": "CRITICAL",
-      "published_at": "2026-11-24T12:00:00+00:00",
-      "title": "Schneider Electric EcoStruxure Power Build Rapsody software",
-      "summary": "View CSAF Summary Schneider Electric is aware of a vulnerability in its EcoStruxure™ Power Build Rapsody product. The EcoStruxure™ Power Build Rapsody is used to enter or import the single line diagram, to get the extensive bill of material of your switchboard, including all devices, connection items, and mounting components. Failure to apply the remediat...",
-      "source_name": "CISA Advisories",
-      "source_type": "official_advisory",
-      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-328-02",
+      "published_at": "2026-12-01T10:59:57+00:00",
+      "title": "Critical WordPress WP Rocket Vulnerability Exploited Days After Patching",
+      "summary": "Insufficient validation allows attackers to cause a website to download a malicious payload, leading to unauthenticated code execution. The post Critical WordPress WP Rocket Vulnerability Exploited Days After Patching appeared first on SecurityWeek .",
+      "source_name": "SecurityWeek",
+      "source_type": "security_media",
+      "source_url": "https://www.securityweek.com/critical-wordpress-wp-rocket-vulnerability-exploited-days-after-patching/",
       "related_cves": [
-        "CVE-2026-119055"
+        "CVE-2026-125812"
       ],
       "matched_intelligence_cves": [],
-      "score": 71,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "Schneider Electric EcoStruxure Power Build Rapsody 軟體漏洞",
-      "summary_zh": "檢視 CSAF 摘要：Schneider Electric 已意識到其 EcoStruxure™ Power Build Rapsody 產品中存在一個漏洞。EcoStruxure™ Power Build Rapsody 用於輸入或匯入單線圖，以取得配電盤的完整物料清單，包括所有裝置、連接項目和安裝組件。未套用相關修補程序..."
+      "score": 82,
+      "cve_evidence": "source_article"
     },
     {
-      "id": "79820743db7c5dda",
+      "id": "1802fe1b5386d870",
       "event_type": "DATA_BREACH",
       "priority": "HIGH",
-      "published_at": "2026-11-30T08:53:56+00:00",
-      "title": "easyDNS data breach exposes customer personal info, AWS keys",
-      "summary": "Canadian domain name registrar easyDNS says attackers stole some customers' personal information and AWS keys after breaching its AWS account last week. [...]",
+      "published_at": "2026-12-01T14:18:36+00:00",
+      "title": "Japan's largest power company JERA hacked, operations unaffected",
+      "summary": "JERA, Japan's largest power generation company, disclosed a data breach over the weekend after attackers breached its systems and stole data. [...]",
       "source_name": "BleepingComputer",
       "source_type": "security_media",
-      "source_url": "https://www.bleepingcomputer.com/news/security/easydns-data-breach-exposes-customer-personal-info-aws-keys/",
+      "source_url": "https://www.bleepingcomputer.com/news/security/japans-largest-power-company-jera-confirms-breach-operations-unaffected/",
       "related_cves": [],
       "matched_intelligence_cves": [],
       "score": 97,
-      "cve_evidence": null,
-      "title_zh": "easyDNS 資料外洩事件暴露客戶個人資訊與 AWS 金鑰",
-      "summary_zh": "加拿大網域名稱註冊商 easyDNS 表示，攻擊者在上週入侵其 AWS 帳號後，竊取了部分客戶的個人資訊與 AWS 金鑰。[...]"
+      "cve_evidence": null
     },
     {
-      "id": "cdf628ffcec0124c",
+      "id": "4287b8c80c047dab",
       "event_type": "DATA_BREACH",
       "priority": "HIGH",
-      "published_at": "2026-11-29T15:16:42+00:00",
-      "title": "New Balance Japan suffers breach exposing 3.7 million customer records",
-      "summary": "New Balance Japan has announced it suffered a third-party data breach that exposed 3.74 million customer records from its online store. [...]",
-      "source_name": "BleepingComputer",
-      "source_type": "security_media",
-      "source_url": "https://www.bleepingcomputer.com/news/security/new-balance-japan-suffers-breach-exposing-37-million-customer-records/",
-      "related_cves": [],
-      "matched_intelligence_cves": [],
-      "score": 96,
-      "cve_evidence": null,
-      "title_zh": "日本 New Balance 遭遇資料外洩導致 370 萬筆客戶記錄外露",
-      "summary_zh": "日本 New Balance 宣布遭遇第三方資料外洩事件，導致其線上商店高達 374 萬筆客戶記錄外露。[...]"
-    },
-    {
-      "id": "f5da9e15c2fe7add",
-      "event_type": "DATA_BREACH",
-      "priority": "HIGH",
-      "published_at": "2026-11-29T14:20:29+00:00",
-      "title": "Webz.io launches self-service dark web APIs with free monthly credits",
-      "summary": "Webz.io has launched five self-service dark web APIs to help security teams uncover breached accounts, stolen session cookies, exposed API keys, and underground discussions about their organizations. The APIs include $5 in free monthly credits and pay-as-you-go pricing. [...]",
-      "source_name": "BleepingComputer",
-      "source_type": "security_media",
-      "source_url": "https://www.bleepingcomputer.com/news/security/webzio-launches-self-service-dark-web-apis-with-free-monthly-credits/",
-      "related_cves": [],
-      "matched_intelligence_cves": [],
-      "score": 96,
-      "cve_evidence": null,
-      "title_zh": "Webz.io 推出自助式暗網 API 並提供每月免費額度",
-      "summary_zh": "Webz.io 推出了五款自助式暗網 API，旨在協助資安團隊發現遭外洩的帳號、被盜取的會話 cookie、暴露的 API 金鑰，以及地下論壇中關於其組織的討論。這些 API 包含每月 5 美元的免費額度，並採用按用量付費的計價方式。[...]"
-    },
-    {
-      "id": "0682af214998d416",
-      "event_type": "DATA_BREACH",
-      "priority": "HIGH",
-      "published_at": "2026-11-28T17:45:59+00:00",
-      "title": "College Board confirms data breach after unauthorized password changes",
-      "summary": "College Board has confirmed it suffered a data breach after students reported unexpected password changes on Thanksgiving, and the organization said threat actors gained access to its account registration and financial aid application systems. [...]",
-      "source_name": "BleepingComputer",
-      "source_type": "security_media",
-      "source_url": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
-      "related_cves": [],
-      "matched_intelligence_cves": [],
-      "score": 94,
-      "cve_evidence": null,
-      "title_zh": "College Board 在未授權密碼變更後確認遭遇資料外洩",
-      "summary_zh": "在學生舉報於感恩節期間出現異常密碼變更後，College Board 已確認遭遇資料外洩。該機構表示，威脅入侵者已取得其帳號註冊與財務援助申請系統的存取權限。[...]"
-    },
-    {
-      "id": "0d3b0b5ebdba7f87",
-      "event_type": "DATA_BREACH",
-      "priority": "HIGH",
-      "published_at": "2026-11-27T18:57:42+00:00",
-      "title": "New Boston Scientific data breach exposes personal, medical info",
-      "summary": "Medical technology company Boston Scientific is sending data breach notices to individuals affected by a cyberattack on the firm. [...]",
-      "source_name": "BleepingComputer",
-      "source_type": "security_media",
-      "source_url": "https://www.bleepingcomputer.com/news/security/new-boston-scientific-data-breach-exposes-personal-medical-info/",
-      "related_cves": [],
-      "matched_intelligence_cves": [],
-      "score": 92,
-      "cve_evidence": null,
-      "title_zh": "波士頓科學公司的新資料外洩事件暴露個人與醫療資訊",
-      "summary_zh": "醫療科技公司波士頓科學（Boston Scientific）正在向受該公司網路攻擊影響的個人發送資料外洩通知。[...]"
-    },
-    {
-      "id": "0b5d82f7ad3e712f",
-      "event_type": "DATA_BREACH",
-      "priority": "HIGH",
-      "published_at": "2026-11-27T15:09:40+00:00",
-      "title": "US Air Force cloud platform reportedly hacked in latest federal breach",
-      "summary": "Hackers have reportedly breached the US Air Force's Cloud One computing platform, adding to a recent wave of cyberattacks affecting US government agencies, including the FBI, CIA, and Treasury Department. [...]",
-      "source_name": "BleepingComputer",
-      "source_type": "security_media",
-      "source_url": "https://www.bleepingcomputer.com/news/security/us-air-force-cloud-platform-reportedly-hacked-in-latest-federal-breach/",
-      "related_cves": [],
-      "matched_intelligence_cves": [],
-      "score": 92,
-      "cve_evidence": null,
-      "title_zh": "據報美國空軍雲端平台遭駭，成為最新起聯邦入侵事件",
-      "summary_zh": "據報導，駭客入侵了美國空軍的 Cloud One 計算平台，使近期影響包括聯邦調查局（FBI）、中央情報局（CIA）和財政部在內的美國政府機構的一波網路攻擊事件再添一筆。[...]"
-    },
-    {
-      "id": "73f2ff30155be912",
-      "event_type": "DATA_BREACH",
-      "priority": "HIGH",
-      "published_at": "2026-11-27T09:30:54+00:00",
-      "title": "100,000 Potentially Impacted by Colorado Data Breach",
-      "summary": "Hackers breached the digital identification and document storage application myColorado and accessed user-uploaded data. The post 100,000 Potentially Impacted by Colorado Data Breach appeared first on SecurityWeek .",
+      "published_at": "2026-12-01T13:37:38+00:00",
+      "title": "easyDNS Data Breach Impacts Customer Information",
+      "summary": "The exposed information includes AWS keys, names, contact details, limited billing data, and email password hashes. The post easyDNS Data Breach Impacts Customer Information appeared first on SecurityWeek .",
       "source_name": "SecurityWeek",
       "source_type": "security_media",
-      "source_url": "https://www.securityweek.com/100000-potentially-impacted-by-colorado-data-breach/",
+      "source_url": "https://www.securityweek.com/easydns-data-breach-impacts-customer-information/",
       "related_cves": [],
       "matched_intelligence_cves": [],
-      "score": 92,
-      "cve_evidence": null,
-      "title_zh": "科羅拉多州資料洩漏事件估計影響 10 萬人",
-      "summary_zh": "駭客入侵了數位身份識別與文件儲存應用程式 myColorado，並存取了使用者上傳的資料。該文章《100,000 Potentially Impacted by Colorado Data Breach》首次發表於 SecurityWeek。"
+      "score": 97,
+      "cve_evidence": null
+    },
+    {
+      "id": "744d07f6ce5a9000",
+      "event_type": "DATA_BREACH",
+      "priority": "HIGH",
+      "published_at": "2026-11-30T21:26:26+00:00",
+      "title": "Turnitin confirms student data exposed in education platform breach",
+      "summary": "Education technology company Turnitin has issued an update on last week's cyberattack, confirming that threat actors gained unauthorized access to certain systems between October 1 and November 23. [...]",
+      "source_name": "BleepingComputer",
+      "source_type": "security_media",
+      "source_url": "https://www.bleepingcomputer.com/news/security/turnitin-confirms-student-data-exposed-in-education-platform-breach/",
+      "related_cves": [],
+      "matched_intelligence_cves": [],
+      "score": 96,
+      "cve_evidence": null
+    },
+    {
+      "id": "5eb128a773ccda53",
+      "event_type": "DATA_BREACH",
+      "priority": "HIGH",
+      "published_at": "2026-11-30T20:18:59+00:00",
+      "title": "German drugstore dm discloses Bazaarvoice customer data breach",
+      "summary": "German drugstore retailer dm informed customers that their personal information were exposed in a data breach at Bazaarvoice, a third-party service it uses to collect and manage product reviews. [...]",
+      "source_name": "BleepingComputer",
+      "source_type": "security_media",
+      "source_url": "https://www.bleepingcomputer.com/news/security/german-drugstore-dm-discloses-bazaarvoice-customer-data-breach/",
+      "related_cves": [],
+      "matched_intelligence_cves": [],
+      "score": 96,
+      "cve_evidence": null
+    },
+    {
+      "id": "015984edcf31f7f9",
+      "event_type": "THREAT_ACTIVITY",
+      "priority": "MEDIUM",
+      "published_at": "2026-12-01T11:22:16+00:00",
+      "title": "React2Keys Campaign Steals 50,000 Credentials via React2Shell Exploitation",
+      "summary": "The threat actor hit over 400 organizations, stealing, validating, and stockpiling high-value credentials. The post React2Keys Campaign Steals 50,000 Credentials via React2Shell Exploitation appeared first on SecurityWeek .",
+      "source_name": "SecurityWeek",
+      "source_type": "security_media",
+      "source_url": "https://www.securityweek.com/react2keys-campaign-steals-50000-credentials-via-react2shell-exploitation/",
+      "related_cves": [
+        "CVE-2025-55182"
+      ],
+      "matched_intelligence_cves": [],
+      "score": 87,
+      "cve_evidence": "source_article"
+    },
+    {
+      "id": "33ee4ab8eb0b1185",
+      "event_type": "THREAT_ACTIVITY",
+      "priority": "MEDIUM",
+      "published_at": "2026-12-01T10:47:28+00:00",
+      "title": "CISA warns of hackers using AI tools to target federal agencies",
+      "summary": "The US Cybersecurity and Infrastructure Security Agency (CISA) warned on Monday that attackers are using AI tools to target federal agencies' networks. [...]",
+      "source_name": "BleepingComputer",
+      "source_type": "security_media",
+      "source_url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-hackers-using-ai-tools-to-target-federal-agencies/",
+      "related_cves": [],
+      "matched_intelligence_cves": [],
+      "score": 87,
+      "cve_evidence": null
+    },
+    {
+      "id": "079c1081b62a40e6",
+      "event_type": "THREAT_ACTIVITY",
+      "priority": "MEDIUM",
+      "published_at": "2026-12-01T09:01:01+00:00",
+      "title": "Hackers Exfiltrate Data From Japanese Power Giant JERA",
+      "summary": "Japan’s largest power producer confirms hackers stole 400 records, potentially including email addresses and business partner information. The post Hackers Exfiltrate Data From Japanese Power Giant JERA appeared first on SecurityWeek .",
+      "source_name": "SecurityWeek",
+      "source_type": "security_media",
+      "source_url": "https://www.securityweek.com/hackers-exfiltrate-data-from-japanese-power-giant-jera/",
+      "related_cves": [],
+      "matched_intelligence_cves": [],
+      "score": 87,
+      "cve_evidence": null
+    },
+    {
+      "id": "db441dc58e5c8ef9",
+      "event_type": "THREAT_ACTIVITY",
+      "priority": "MEDIUM",
+      "published_at": "2026-11-30T18:55:41+00:00",
+      "title": "pCloud Says Hackers Accessed Encrypted Password Manager Data",
+      "summary": "pCloud says attackers could see user emails and an encrypted copy of pCloud Pass data but not the master passwords protecting it. The post pCloud Says Hackers Accessed Encrypted Password Manager Data appeared first on SecurityWeek .",
+      "source_name": "SecurityWeek",
+      "source_type": "security_media",
+      "source_url": "https://www.securityweek.com/pcloud-says-hackers-accessed-encrypted-password-manager-data/",
+      "related_cves": [],
+      "matched_intelligence_cves": [],
+      "score": 86,
+      "cve_evidence": null
+    },
+    {
+      "id": "e523f01cbecc3cd8",
+      "event_type": "THREAT_ACTIVITY",
+      "priority": "MEDIUM",
+      "published_at": "2026-11-30T12:39:54+00:00",
+      "title": "AI-powered React2Keys campaign steals secrets from 400 organizations",
+      "summary": "An automated AI-powered credential theft campaign dubbed \"React2Keys\" has stolen over 50,000 credentials from 19,000 hosts across 400 organizations. [...]",
+      "source_name": "BleepingComputer",
+      "source_type": "security_media",
+      "source_url": "https://www.bleepingcomputer.com/news/security/ai-powered-react2keys-campaign-steals-secrets-from-400-organizations/",
+      "related_cves": [
+        "CVE-2025-55182"
+      ],
+      "matched_intelligence_cves": [],
+      "score": 85,
+      "cve_evidence": "source_article"
     }
-  ],
-  "translation": {
-    "language": "zh-Hant-TW",
-    "status": "translated",
-    "provider": "gemini",
-    "model": "gemini-3.6-flash",
-    "models_used": [
-      "gemini-3.6-flash"
-    ],
-    "translated_items": 20,
-    "cached_items": 15,
-    "pending_items": 0,
-    "total_items": 20,
-    "attempted_items": 5,
-    "batch_size": 5,
-    "rejected_item_ids": [],
-    "fallback_reason": null,
-    "batch_fallback_reasons": []
-  }
+  ]
 }
