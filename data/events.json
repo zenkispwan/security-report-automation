@@ -1,11 +1,11 @@
 {
   "schema_version": "1.1-security-events",
-  "generated_at": "2026-12-04T01:39:09.010137+00:00",
+  "generated_at": "2026-12-05T08:38:34.025164+00:00",
   "selection": {
     "window_days": 7,
     "max_items": 20,
     "rule": "Homepage events come from current RSS/advisory sources. CVEs are shown only when the source article/advisory mentions them.",
-    "tracked_cve_count": 111
+    "tracked_cve_count": 114
   },
   "sources": [
     {
@@ -32,13 +32,51 @@
   "summary": {
     "fetched_entries": 65,
     "included_items": 20,
-    "linked_cve_items": 10,
-    "matched_intelligence_items": 2,
+    "linked_cve_items": 14,
+    "matched_intelligence_items": 1,
     "successful_sources": 4,
     "source_errors": [],
-    "preserved_translations": 1
+    "preserved_translations": 10
   },
   "items": [
+    {
+      "id": "b9e90edbbeed782f",
+      "event_type": "ACTIVE_EXPLOITATION",
+      "priority": "CRITICAL",
+      "published_at": "2026-12-04T12:00:00+00:00",
+      "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+      "summary": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-80325 Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability CVE-2026-80326 Ping Identity PingIDM Improper Preservation of Permissions Vulnerability CVE-2026-139934 Microsoft...",
+      "source_name": "CISA Advisories",
+      "source_type": "official_advisory",
+      "source_url": "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+      "related_cves": [
+        "CVE-2026-139934",
+        "CVE-2026-80325",
+        "CVE-2026-80326"
+      ],
+      "matched_intelligence_cves": [
+        "CVE-2026-139934",
+        "CVE-2026-80325",
+        "CVE-2026-80326"
+      ],
+      "score": 121,
+      "cve_evidence": "source_title_or_summary"
+    },
+    {
+      "id": "53c043e41b9fbb31",
+      "event_type": "RANSOMWARE",
+      "priority": "CRITICAL",
+      "published_at": "2026-12-04T10:42:06+00:00",
+      "title": "UK Advances Targeted Ransomware Payment Ban",
+      "summary": "Public sector organizations and critical infrastructure operators will be banned from paying ransoms, and larger firms must report attacks. The post UK Advances Targeted Ransomware Payment Ban appeared first on SecurityWeek .",
+      "source_name": "SecurityWeek",
+      "source_type": "security_media",
+      "source_url": "https://www.securityweek.com/uk-advances-targeted-ransomware-payment-ban/",
+      "related_cves": [],
+      "matched_intelligence_cves": [],
+      "score": 111,
+      "cve_evidence": null
+    },
     {
       "id": "2e6e6acf792e0293",
       "event_type": "RANSOMWARE",
@@ -51,27 +89,65 @@
       "source_url": "https://www.securityweek.com/foxconn-confirms-server-hack-amid-15-million-extortion-attempt/",
       "related_cves": [],
       "matched_intelligence_cves": [],
-      "score": 112,
+      "score": 109,
       "cve_evidence": null,
       "title_zh": "鴻海證實伺服器遭駭 涉及1500萬美元勒索企圖",
       "summary_zh": "WhiteArmor 勒索軟體組織聲稱已從鴻海（Foxconn）竊取招募與員工記錄，並要求支付贖金。這篇 Foxconn Confirms Server Hack Amid $15 Million Extortion Attempt 文章最早發表於 SecurityWeek。"
     },
     {
-      "id": "bccc3b268299070a",
-      "event_type": "RANSOMWARE",
+      "id": "1157dacd31f196fe",
+      "event_type": "ACTIVE_EXPLOITATION",
       "priority": "CRITICAL",
-      "published_at": "2026-12-03T12:01:49+00:00",
-      "title": "Accenture Responds to INC Ransomware Group’s Data Theft Claims",
-      "summary": "Accenture says the incident is limited to a service delivery environment for one client after INC claimed to steal 35 GB of data. The post Accenture Responds to INC Ransomware Group’s Data Theft Claims appeared first on SecurityWeek .",
+      "published_at": "2026-12-04T10:50:25+00:00",
+      "title": "Hackers now exploiting critical Veeam flaws patched in August",
+      "summary": "Two critical-severity Veeam vulnerabilities patched in August are now being actively exploited in attacks, according to the Canadian Centre for Cyber Security. [...]",
+      "source_name": "BleepingComputer",
+      "source_type": "security_media",
+      "source_url": "https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/",
+      "related_cves": [
+        "CVE-2024-40711",
+        "CVE-2026-58072",
+        "CVE-2026-58073"
+      ],
+      "matched_intelligence_cves": [],
+      "score": 106,
+      "cve_evidence": "source_article"
+    },
+    {
+      "id": "63c4fcac7c2dc045",
+      "event_type": "ACTIVE_EXPLOITATION",
+      "priority": "CRITICAL",
+      "published_at": "2026-12-04T08:02:45+00:00",
+      "title": "Another Acronis Backup Plugin Zero-Day Exploited in Attacks",
+      "summary": "A high-severity improper authorization flaw in the plugin could lead to sensitive information disclosure. The post Another Acronis Backup Plugin Zero-Day Exploited in Attacks appeared first on SecurityWeek .",
       "source_name": "SecurityWeek",
       "source_type": "security_media",
-      "source_url": "https://www.securityweek.com/accenture-responds-to-inc-ransomware-groups-data-theft-claims/",
-      "related_cves": [],
+      "source_url": "https://www.securityweek.com/another-acronis-backup-plugin-zero-day-exploited-in-attacks/",
+      "related_cves": [
+        "CVE-2026-87886",
+        "CVE-2026-87887"
+      ],
       "matched_intelligence_cves": [],
-      "score": 111,
-      "cve_evidence": null,
-      "title_zh": "埃森哲回應 INC 勒索軟體組織的資料竊取主張",
-      "summary_zh": "在 INC 勒索軟體組織聲稱竊取了 35 GB 資料後，埃森哲（Accenture）表示該事件僅限於單一客戶的服務交付環境。這篇 Accenture Responds to INC Ransomware Group’s Data Theft Claims 文章最早發表於 SecurityWeek。"
+      "score": 105,
+      "cve_evidence": "source_article"
+    },
+    {
+      "id": "213cace9a09f6bd0",
+      "event_type": "ACTIVE_EXPLOITATION",
+      "priority": "CRITICAL",
+      "published_at": "2026-12-04T07:37:14+00:00",
+      "title": "Hackers exploit new Acronis Backup vulnerability in the wild",
+      "summary": "Acronis has released hotfixes for an actively exploited vulnerability in its cPanel, WebHost Manager (WHM), and Plesk backup extension. [...]",
+      "source_name": "BleepingComputer",
+      "source_type": "security_media",
+      "source_url": "https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/",
+      "related_cves": [
+        "CVE-2026-87886",
+        "CVE-2026-87887"
+      ],
+      "matched_intelligence_cves": [],
+      "score": 105,
+      "cve_evidence": "source_article"
     },
     {
       "id": "d76a77e192dd094a",
@@ -86,30 +162,11 @@
       "related_cves": [
         "CVE-2026-87887"
       ],
-      "matched_intelligence_cves": [
-        "CVE-2026-87887"
-      ],
-      "score": 111,
+      "matched_intelligence_cves": [],
+      "score": 104,
       "cve_evidence": "source_title_or_summary",
       "title_zh": "CISA 新增一項已遭利用漏洞至目錄",
       "summary_zh": "根據已遭積極利用的證據，CISA 已將一項新漏洞新增至其「已知遭利用漏洞」（KEV）目錄中。CVE-2026-87887 Acronis Backup 授權不當漏洞。此類漏洞是惡意網路威脅者常見的攻擊途徑，對聯邦企業構成重大風險。約束性營運..."
-    },
-    {
-      "id": "ec420abb8ae0238d",
-      "event_type": "RANSOMWARE",
-      "priority": "CRITICAL",
-      "published_at": "2026-12-03T11:33:14+00:00",
-      "title": "UK announces ransomware payment ban for public sector orgs",
-      "summary": "The United Kingdom has announced that public sector organizations and critical national infrastructure providers will be banned from paying ransoms following ransomware attacks. [...]",
-      "source_name": "BleepingComputer",
-      "source_type": "security_media",
-      "source_url": "https://www.bleepingcomputer.com/news/security/uk-will-ban-public-sector-orgs-from-paying-ransomware-gangs/",
-      "related_cves": [],
-      "matched_intelligence_cves": [],
-      "score": 111,
-      "cve_evidence": null,
-      "title_zh": "英國宣布禁止公部門組織支付勒索軟體贖金",
-      "summary_zh": "英國已宣布，在遭受勒索軟體攻擊後，將禁止公部門組織和關鍵國家基礎設施提供者支付贖金。[...]"
     },
     {
       "id": "1a4a41cfd9dea6d0",
@@ -125,34 +182,29 @@
         "CVE-2026-125160",
         "CVE-2026-61500"
       ],
-      "matched_intelligence_cves": [
-        "CVE-2026-61500"
-      ],
-      "score": 105,
+      "matched_intelligence_cves": [],
+      "score": 98,
       "cve_evidence": "source_title_or_summary",
       "title_zh": "CISA 新增兩項已遭利用漏洞至目錄",
       "summary_zh": "根據已遭積極利用的證據，CISA 已將兩項新漏洞新增至其「已知遭利用漏洞」（KEV）目錄中。CVE-2026-61500 Rejetto HTTP File Server (HFS) 使用加密弱偽隨機數生成器（PRNG）漏洞，CVE-2026-125160 TYPO3 CMS 資訊洩露漏洞。這些類型的漏洞..."
     },
     {
-      "id": "a939823268298b23",
-      "event_type": "ACTIVE_EXPLOITATION",
+      "id": "759baee8b3a13bdf",
+      "event_type": "THREAT_ACTIVITY",
       "priority": "CRITICAL",
-      "published_at": "2026-11-27T12:00:00+00:00",
-      "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
-      "summary": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-120705 OSGeo GeoServer XML Injection Vulnerability CVE-2026-129243 OSGeo GeoServer Incorrect Authorization Vulnerability CVE-2026-136716 Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerab...",
-      "source_name": "CISA Advisories",
-      "source_type": "official_advisory",
-      "source_url": "https://www.cisa.gov/news-events/alerts/2026/11/27/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-12-04T19:18:19+00:00",
+      "title": "Critical JetBrains TeamCity flaw exploited to hijack build agents",
+      "summary": "Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents. [...]",
+      "source_name": "BleepingComputer",
+      "source_type": "security_media",
+      "source_url": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/",
       "related_cves": [
-        "CVE-2026-120705",
-        "CVE-2026-129243",
-        "CVE-2026-136716"
+        "CVE-2026-136858",
+        "CVE-2026-63077"
       ],
       "matched_intelligence_cves": [],
-      "score": 95,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "CISA 將三項已知已被利用的漏洞納入目錄",
-      "summary_zh": "CISA 根據已遭積極利用的證據，將三項新漏洞納入其已知已被利用漏洞（KEV）目錄。包括 CVE-2026-120705 OSGeo GeoServer XML 注入漏洞、CVE-2026-129243 OSGeo GeoServer 授權不當漏洞，以及 CVE-2026-136716 Drupal Core 不當檢查異常或特殊情況漏洞..."
+      "score": 86,
+      "cve_evidence": "source_title_or_summary"
     },
     {
       "id": "bf09383e586b5fbb",
@@ -168,7 +220,7 @@
         "CVE-2026-139281"
       ],
       "matched_intelligence_cves": [],
-      "score": 87,
+      "score": 84,
       "cve_evidence": "source_article",
       "title_zh": "長達 21 年的嚴重 Linux 漏洞允許駭客繞過 IPv6 防火牆規則",
       "summary_zh": "一個可追溯至近 21 年前的嚴重 Linux 核心漏洞，可能讓遠端攻擊者利用特製的 IPv6 封包繞過防火牆規則。[...]"
@@ -191,7 +243,7 @@
         "CVE-2026-61511"
       ],
       "matched_intelligence_cves": [],
-      "score": 82,
+      "score": 80,
       "cve_evidence": "source_article",
       "title_zh": "嚴重 vBulletin 漏洞允許攻擊者未登入即可執行命令",
       "summary_zh": "vBulletin 論壇軟體中的一個嚴重遠端程式碼執行漏洞，允許未經身份驗證的攻擊者僅憑對受影響伺服器發送單一請求，即可執行 PHP 函數或作業系統命令。[...]"
@@ -212,7 +264,7 @@
         "CVE-2026-128062"
       ],
       "matched_intelligence_cves": [],
-      "score": 82,
+      "score": 80,
       "cve_evidence": "source_title_or_summary",
       "title_zh": "Nextgen Healthcare Mirth Connect",
       "summary_zh": "檢視 CSAF 摘要。成功利用這些漏洞可能允許攻擊者執行任意腳本、取得憑證並冒充伺服器，從而導致中間人攻擊。以下版本的 Nextgen Healthcare Mirth Connect 受影響：BridgeLink <26.3.1 (CVE-2026-128050, CVE-2026-128061, CVE-2026-1280..."
@@ -232,7 +284,7 @@
         "CVE-2026-126500"
       ],
       "matched_intelligence_cves": [],
-      "score": 82,
+      "score": 80,
       "cve_evidence": "source_title_or_summary",
       "title_zh": "OFFIS DCMTK (DICOM Toolkit)",
       "summary_zh": "檢視 CSAF 摘要。成功利用這些漏洞可能允許攻擊者進行未授權的變更，進而影響產品的完整性與可用性。以下版本的 OFFIS DCMTK (DICOM Toolkit) 受影響：Toolkit >=3.5.4|<=3.7.0 (CVE-2026-125130, CVE-2026-126500) CVSS 廠商設備 v3 9.1 OFFIS DCMTK To..."
@@ -252,40 +304,10 @@
         "CVE-2026-88850"
       ],
       "matched_intelligence_cves": [],
-      "score": 82,
+      "score": 80,
       "cve_evidence": "source_title_or_summary",
       "title_zh": "WAGO OS Linux",
       "summary_zh": "檢視 CSAF 摘要。成功利用這些漏洞可能允許低權限的遠端攻擊者將 Shell 命令注入路由參數，或修改 root 擁有的 PROFIBUS 參數（包括裝置定址與 SSA 設定）。以下版本的 WAGO OS Linux 受影響：安裝於 CC10 的自訂 wago_os_linux <4.10.0 (70)..."
-    },
-    {
-      "id": "329a615e4c62e41b",
-      "event_type": "VULNERABILITY_NEWS",
-      "priority": "CRITICAL",
-      "published_at": "2026-12-03T10:54:19+00:00",
-      "title": "HPE Patches Critical Flaws in Central On-Premises Platform",
-      "summary": "Hardcoded credentials in the management platform could allow unauthenticated attackers to log in over SSH or obtain and/or modify sensitive information. The post HPE Patches Critical Flaws in Central On-Premises Platform appeared first on SecurityWeek .",
-      "source_name": "SecurityWeek",
-      "source_type": "security_media",
-      "source_url": "https://www.securityweek.com/hpe-patches-critical-flaws-in-central-on-premises-platform/",
-      "related_cves": [
-        "CVE-2026-137285",
-        "CVE-2026-137286",
-        "CVE-2026-137287",
-        "CVE-2026-137288",
-        "CVE-2026-137289",
-        "CVE-2026-137290",
-        "CVE-2026-137291",
-        "CVE-2026-137292",
-        "CVE-2026-137293",
-        "CVE-2026-137294",
-        "CVE-2026-137295",
-        "CVE-2026-137296"
-      ],
-      "matched_intelligence_cves": [],
-      "score": 81,
-      "cve_evidence": "source_article",
-      "title_zh": "HPE 修補 Central On-Premises 平台中的嚴重漏洞",
-      "summary_zh": "管理平台中硬編碼的憑證可能允許未經身份驗證的攻擊者透過 SSH 登入，或取得及/或修改敏感資訊。文章《HPE Patches Critical Flaws in Central On-Premises Platform》首次發表於 SecurityWeek。"
     },
     {
       "id": "0b0740aaeb421a03",
@@ -299,10 +321,40 @@
       "source_url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
       "related_cves": [],
       "matched_intelligence_cves": [],
-      "score": 80,
+      "score": 78,
       "cve_evidence": null,
       "title_zh": "防禦代理型進攻性框架的惡意使用",
       "summary_zh": "目的：CISA 觀察到網路威脅者正使用代理型進攻性框架（AOF），例如 ARTEX、Cairn、PentAGI、HexStrike 和 Cyber Strike AI，相較於傳統的網路進攻活動，這些框架能提高入侵的速度和規模。AOF 是由大型語言模型（LLM）驅動的進攻性框架，使用超級智慧（SI）代理人來..."
+    },
+    {
+      "id": "e52c7f88b242ed42",
+      "event_type": "DATA_BREACH",
+      "priority": "HIGH",
+      "published_at": "2026-12-04T11:34:01+00:00",
+      "title": "Acquia Data Breach Puts Customer Credentials at Risk",
+      "summary": "The company is urging customers to revoke and reissue any credentials stored in their Acquia environments and pipelines. The post Acquia Data Breach Puts Customer Credentials at Risk appeared first on SecurityWeek .",
+      "source_name": "SecurityWeek",
+      "source_type": "security_media",
+      "source_url": "https://www.securityweek.com/acquia-data-breach-puts-customer-credentials-at-risk/",
+      "related_cves": [],
+      "matched_intelligence_cves": [],
+      "score": 96,
+      "cve_evidence": null
+    },
+    {
+      "id": "0b41cbeabbbbc739",
+      "event_type": "DATA_BREACH",
+      "priority": "HIGH",
+      "published_at": "2026-12-04T08:38:40+00:00",
+      "title": "Woolworths discloses data breach affecting up to 14 million Australians",
+      "summary": "Woolworths Group, the largest supermarket chain in Australia and New Zealand, said today that attackers accessed a customer database containing the personal information of up to 14 million Australians. [...]",
+      "source_name": "BleepingComputer",
+      "source_type": "security_media",
+      "source_url": "https://www.bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians/",
+      "related_cves": [],
+      "matched_intelligence_cves": [],
+      "score": 96,
+      "cve_evidence": null
     },
     {
       "id": "2c2996ac7b32f567",
@@ -316,134 +368,48 @@
       "source_url": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
       "related_cves": [],
       "matched_intelligence_cves": [],
-      "score": 97,
+      "score": 95,
       "cve_evidence": null,
       "title_zh": "DoorDash 通報因 AI 驅動的網路攻擊所導致的資料外洩",
       "summary_zh": "在威脅者使用自動化 AI 工具入侵公司系統並竊取客戶資訊後，DoorDash 正向使用者通知這起資料外洩事件。[...]"
     },
     {
-      "id": "1957f2d003881b60",
-      "event_type": "DATA_BREACH",
-      "priority": "HIGH",
-      "published_at": "2026-12-03T09:08:34+00:00",
-      "title": "Port of Rotterdam Authority discloses data breach after cyberattack",
-      "summary": "The Port of Rotterdam Authority says that threat actors have gained access to employees' personal information in a recent cyberattack. [...]",
-      "source_name": "BleepingComputer",
-      "source_type": "security_media",
-      "source_url": "https://www.bleepingcomputer.com/news/security/port-of-rotterdam-authority-investigates-data-breach-exposing-employee-info/",
-      "related_cves": [],
-      "matched_intelligence_cves": [],
-      "score": 96,
-      "cve_evidence": null,
-      "title_zh": "鹿特丹港務局於網路攻擊後通報資料外洩",
-      "summary_zh": "鹿特丹港務局表示，威脅者在近期的一起網路攻擊中獲取了員工的個人資訊。[...]"
-    },
-    {
-      "id": "81010b3b6959fe5e",
-      "event_type": "DATA_BREACH",
-      "priority": "HIGH",
-      "published_at": "2026-12-02T22:32:39+00:00",
-      "title": "Osaic Wealth data breach impacts personal info of 3.3 million people",
-      "summary": "Independent broker-dealer and investment adviser Osaic Wealth is notifying customers about a security breach that exposed sensitive personal information. [...]",
-      "source_name": "BleepingComputer",
-      "source_type": "security_media",
-      "source_url": "https://www.bleepingcomputer.com/news/security/osaic-wealth-data-breach-impacts-personal-info-of-33-million-people/",
-      "related_cves": [],
-      "matched_intelligence_cves": [],
-      "score": 95,
-      "cve_evidence": null,
-      "title_zh": "Osaic Wealth 資料外洩影響 330 萬人的個人資訊",
-      "summary_zh": "獨立經紀交易商暨投資顧問 Osaic Wealth 正向客戶通知一起洩露敏感個人資訊的安全性外洩事件。[...]"
-    },
-    {
-      "id": "1a0d9d2ee122949c",
+      "id": "de833785de8e42f1",
       "event_type": "VULNERABILITY_NEWS",
       "priority": "HIGH",
-      "published_at": "2026-12-03T12:13:50+00:00",
-      "title": "Django Patches ‘Django4Shell’ Flaw Leading to RCE",
-      "summary": "Users should patch immediately, as proof-of-concept (PoC) exploit details are publicly available. The post Django Patches ‘Django4Shell’ Flaw Leading to RCE appeared first on SecurityWeek .",
+      "published_at": "2026-12-04T15:13:53+00:00",
+      "title": "In Other News: Exploited Veeam Bugs, AI-Assisted Linux Hacking, PLC2Shell Vulnerabilities",
+      "summary": "Noteworthy stories that might have slipped under the radar: Nvidia chips tied to Iran satellite AI, Perplexity fends off AI attacker, OpenEMR exploitation, Gemini CLI flaw. The post In Other News: Exploited Veeam Bugs, AI-Assisted Linux Hacking, PLC2Shell Vulnerabilities appeared first on SecurityWeek .",
       "source_name": "SecurityWeek",
       "source_type": "security_media",
-      "source_url": "https://www.securityweek.com/django-patches-django4shell-flaw-leading-to-rce/",
+      "source_url": "https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/",
       "related_cves": [
-        "CVE-2026-124827",
-        "CVE-2026-15307",
-        "CVE-2026-87890"
+        "CVE-2026-127148",
+        "CVE-2026-58072",
+        "CVE-2026-58073",
+        "CVE-2026-85259",
+        "CVE-2026-98232"
       ],
       "matched_intelligence_cves": [],
       "score": 81,
-      "cve_evidence": "source_article",
-      "title_zh": "Django 修補可能導致 RCE 的「Django4Shell」漏洞",
-      "summary_zh": "由於概念驗證 (PoC) 漏洞利用的詳細資訊已公開，使用者應立即修補。Django 修補可能導致 RCE 的「Django4Shell」漏洞文章初次發表於 SecurityWeek。"
+      "cve_evidence": "source_article"
     },
     {
-      "id": "e0ec5ace87202b96",
-      "event_type": "THREAT_ACTIVITY",
-      "priority": "MEDIUM",
-      "published_at": "2026-12-03T16:04:12+00:00",
-      "title": "GitHub History Exposes Two Years of Chinese Espionage Orders",
-      "summary": "The threat actor managed implants from public repositories, targeting victims in 23 countries with the GitDoor and GraphDoor backdoors. The post GitHub History Exposes Two Years of Chinese Espionage Orders appeared first on SecurityWeek .",
+      "id": "1efb69db99c8edac",
+      "event_type": "VULNERABILITY_NEWS",
+      "priority": "HIGH",
+      "published_at": "2026-12-04T10:51:24+00:00",
+      "title": "JetBrains TeamCity Vulnerability Exploited One Day After Disclosure",
+      "summary": "Tracked as CVE-2026-136858, the flaw allows attackers to impersonate a build agent and intercept builds assigned to it. The post JetBrains TeamCity Vulnerability Exploited One Day After Disclosure appeared first on SecurityWeek .",
       "source_name": "SecurityWeek",
       "source_type": "security_media",
-      "source_url": "https://www.securityweek.com/github-history-exposes-two-years-of-chinese-espionage-orders/",
-      "related_cves": [],
+      "source_url": "https://www.securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/",
+      "related_cves": [
+        "CVE-2026-136858"
+      ],
       "matched_intelligence_cves": [],
-      "score": 87,
-      "cve_evidence": null,
-      "title_zh": "GitHub 歷史紀錄揭露長達兩年的中國間諜活動指令",
-      "summary_zh": "該威脅主體從公開儲存庫管理植入程式，並以 GitDoor 和 GraphDoor 後門針對 23 個國家的受害者發動攻擊。GitHub 歷史紀錄揭露長達兩年的中國間諜活動指令文章初次發表於 SecurityWeek。"
-    },
-    {
-      "id": "967ac4629daa9d64",
-      "event_type": "THREAT_ACTIVITY",
-      "priority": "MEDIUM",
-      "published_at": "2026-12-03T14:14:17+00:00",
-      "title": "Device-code phishing campaign plants rogue devices in 305 Entra tenants",
-      "summary": "Hackers in an ongoing device code phishing campaign registered more than 400 rogue Windows devices in Microsoft Entra ID environments across 305 organizations. [...]",
-      "source_name": "BleepingComputer",
-      "source_type": "security_media",
-      "source_url": "https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/",
-      "related_cves": [],
-      "matched_intelligence_cves": [],
-      "score": 87,
-      "cve_evidence": null,
-      "title_zh": "裝置碼釣魚活動在 305 個 Entra 租戶中植入流氓裝置",
-      "summary_zh": "在一項進行中的裝置碼釣魚活動中，駭客在 305 個組織的 Microsoft Entra ID 環境中註冊了 400 多台流氓 Windows 裝置。[...]"
-    },
-    {
-      "id": "637eb346f6cbfbbe",
-      "event_type": "THREAT_ACTIVITY",
-      "priority": "MEDIUM",
-      "published_at": "2026-12-02T20:57:23+00:00",
-      "title": "New TZRat Android malware silently livestreams victims’ screens",
-      "summary": "A newly discovered Android remote access trojan (RAT) called TZRat can livestream everything displayed on a device without triggering a sharing prompt or showing an indicator in the status bar. [...]",
-      "source_name": "BleepingComputer",
-      "source_type": "security_media",
-      "source_url": "https://www.bleepingcomputer.com/news/security/new-tzrat-android-malware-silently-livestreams-victims-screens/",
-      "related_cves": [],
-      "matched_intelligence_cves": [],
-      "score": 85,
-      "cve_evidence": null,
-      "title_zh": "新型 TZRat Android 惡意程式靜默實況直播受害者螢幕",
-      "summary_zh": "一款名為 TZRat 的新發現 Android 遠端存取木馬 (RAT)，可以在不觸發共用提示或在狀態列顯示指示器的情況下，實況直播裝置上顯示的所有內容。[...]"
+      "score": 81,
+      "cve_evidence": "source_title_or_summary"
     }
-  ],
-  "translation": {
-    "language": "zh-Hant-TW",
-    "status": "translated",
-    "provider": "gemini",
-    "model": "gemini-3.6-flash",
-    "models_used": [
-      "gemini-3.6-flash"
-    ],
-    "translated_items": 20,
-    "cached_items": 1,
-    "pending_items": 0,
-    "total_items": 20,
-    "attempted_items": 19,
-    "batch_size": 5,
-    "rejected_item_ids": [],
-    "fallback_reason": null,
-    "batch_fallback_reasons": []
-  }
+  ]
 }
