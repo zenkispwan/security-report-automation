@@ -1,11 +1,11 @@
 {
   "schema_version": "1.1-security-events",
-  "generated_at": "2026-12-07T09:16:32.829086+00:00",
+  "generated_at": "2026-12-08T11:30:54.980545+00:00",
   "selection": {
     "window_days": 7,
     "max_items": 20,
     "rule": "Homepage events come from current RSS/advisory sources. CVEs are shown only when the source article/advisory mentions them.",
-    "tracked_cve_count": 30
+    "tracked_cve_count": 141
   },
   "sources": [
     {
@@ -33,12 +33,66 @@
     "fetched_entries": 65,
     "included_items": 20,
     "linked_cve_items": 12,
-    "matched_intelligence_items": 1,
+    "matched_intelligence_items": 4,
     "successful_sources": 4,
     "source_errors": [],
-    "preserved_translations": 15
+    "preserved_translations": 6
   },
   "items": [
+    {
+      "id": "def062cb384af964",
+      "event_type": "RANSOMWARE",
+      "priority": "CRITICAL",
+      "published_at": "2026-12-07T12:49:10+00:00",
+      "title": "US Power Giant NRG Reveals Customer Data Theft",
+      "summary": "The LockBit ransomware group claimed it hacked the systems of NRG subsidiary Direct Energy just days earlier. The post US Power Giant NRG Reveals Customer Data Theft appeared first on SecurityWeek .",
+      "source_name": "SecurityWeek",
+      "source_type": "security_media",
+      "source_url": "https://www.securityweek.com/us-power-giant-nrg-reveals-customer-data-theft/",
+      "related_cves": [],
+      "matched_intelligence_cves": [],
+      "score": 111,
+      "cve_evidence": null
+    },
+    {
+      "id": "0e3642a4ec95bde4",
+      "event_type": "ACTIVE_EXPLOITATION",
+      "priority": "CRITICAL",
+      "published_at": "2026-12-07T12:00:00+00:00",
+      "title": "CISA Adds One Known Exploited Vulnerability to Catalog",
+      "summary": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-145693 Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors an...",
+      "source_name": "CISA Advisories",
+      "source_type": "official_advisory",
+      "source_url": "https://www.cisa.gov/news-events/alerts/2026/12/07/cisa-adds-one-known-exploited-vulnerability-catalog",
+      "related_cves": [
+        "CVE-2026-145693"
+      ],
+      "matched_intelligence_cves": [
+        "CVE-2026-145693"
+      ],
+      "score": 111,
+      "cve_evidence": "source_title_or_summary"
+    },
+    {
+      "id": "ec032da732ad5af8",
+      "event_type": "ACTIVE_EXPLOITATION",
+      "priority": "CRITICAL",
+      "published_at": "2026-12-07T09:34:17+00:00",
+      "title": "CISA warns of Microsoft Azure vulnerability exploited in attacks",
+      "summary": "The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies to mitigate a Microsoft Azure API Management (APIM) flaw (tracked as CVE-2026-139934) that has been exploited to steal API credentials. [...]",
+      "source_name": "BleepingComputer",
+      "source_type": "security_media",
+      "source_url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-microsoft-azure-vulnerability-exploited-in-attacks/",
+      "related_cves": [
+        "CVE-2026-139934",
+        "CVE-2026-145693"
+      ],
+      "matched_intelligence_cves": [
+        "CVE-2026-145693"
+      ],
+      "score": 110,
+      "cve_evidence": "source_title_or_summary"
+    },
     {
       "id": "948a6179fce41629",
       "event_type": "ACTIVE_EXPLOITATION",
@@ -53,48 +107,31 @@
         "CVE-2026-145693",
         "CVE-2026-42897"
       ],
-      "matched_intelligence_cves": [],
-      "score": 107,
+      "matched_intelligence_cves": [
+        "CVE-2026-145693"
+      ],
+      "score": 110,
       "cve_evidence": "source_article",
       "title_zh": "微軟警告 Exchange Server 零日漏洞已被用於攻擊",
       "summary_zh": "週日，微軟針對一個針對 Outlook Web Access (OWA) 使用者進行跨網站指令碼 (XSS) 攻擊的 Exchange Server 嚴重等級零日漏洞，分享了相應的緩解措施。[...]"
     },
     {
-      "id": "9bdc03825a2349d4",
+      "id": "e850cf180f7a0523",
       "event_type": "ACTIVE_EXPLOITATION",
       "priority": "CRITICAL",
-      "published_at": "2026-12-07T07:48:45+00:00",
-      "title": "Microsoft Warns of Exploited Exchange Zero-Day",
-      "summary": "The flaw allows an unauthenticated attacker to read a recipient’s emails or send mail on their behalf. The post Microsoft Warns of Exploited Exchange Zero-Day appeared first on SecurityWeek .",
+      "published_at": "2026-12-07T10:49:47+00:00",
+      "title": "Critical PingIDM Vulnerabilities Exploited in Attacks",
+      "summary": "The flaws allow attackers to elevate their privileges and execute arbitrary scripts on the IDM server. The post Critical PingIDM Vulnerabilities Exploited in Attacks appeared first on SecurityWeek .",
       "source_name": "SecurityWeek",
       "source_type": "security_media",
-      "source_url": "https://www.securityweek.com/microsoft-warns-of-exploited-exchange-zero-day/",
+      "source_url": "https://www.securityweek.com/critical-pingidm-vulnerabilities-exploited-in-attacks/",
       "related_cves": [
-        "CVE-2026-145693",
-        "CVE-2026-42897"
+        "CVE-2026-80325",
+        "CVE-2026-80326"
       ],
       "matched_intelligence_cves": [],
-      "score": 107,
-      "cve_evidence": "source_article",
-      "title_zh": "微軟警告已被利用的 Exchange 零日漏洞",
-      "summary_zh": "該漏洞允許未經身分驗證的攻擊者讀取收件人的電子郵件或代表他們發送郵件。微軟警告已被利用的 Exchange 零日漏洞這篇文章首次出現在 SecurityWeek。"
-    },
-    {
-      "id": "53c043e41b9fbb31",
-      "event_type": "RANSOMWARE",
-      "priority": "CRITICAL",
-      "published_at": "2026-12-04T10:42:06+00:00",
-      "title": "UK Advances Targeted Ransomware Payment Ban",
-      "summary": "Public sector organizations and critical infrastructure operators will be banned from paying ransoms, and larger firms must report attacks. The post UK Advances Targeted Ransomware Payment Ban appeared first on SecurityWeek .",
-      "source_name": "SecurityWeek",
-      "source_type": "security_media",
-      "source_url": "https://www.securityweek.com/uk-advances-targeted-ransomware-payment-ban/",
-      "related_cves": [],
-      "matched_intelligence_cves": [],
-      "score": 107,
-      "cve_evidence": null,
-      "title_zh": "英國推進針對性勒索軟體贖金支付禁令",
-      "summary_zh": "公務機關與關鍵基礎設施營運商將被禁止支付贖金，且較大型企業必須通報攻擊。這篇文章《UK Advances Targeted Ransomware Payment Ban》首次出現於 SecurityWeek。"
+      "score": 105,
+      "cve_evidence": "source_article"
     },
     {
       "id": "b9e90edbbeed782f",
@@ -112,30 +149,10 @@
         "CVE-2026-80326"
       ],
       "matched_intelligence_cves": [],
-      "score": 102,
+      "score": 100,
       "cve_evidence": "source_title_or_summary",
       "title_zh": "CISA 將三種已知已被利用的漏洞新增至目錄",
       "summary_zh": "根據已遭積極利用的證據，CISA 已在其「已知已被利用漏洞」（KEV）目錄中新增了三個新漏洞。CVE-2026-80325 Ping Identity PingIDM 關鍵資源權限分配錯誤漏洞、CVE-2026-80326 Ping Identity PingIDM 權限保存不當漏洞、CVE-2026-139934 Microsoft..."
-    },
-    {
-      "id": "63c4fcac7c2dc045",
-      "event_type": "ACTIVE_EXPLOITATION",
-      "priority": "CRITICAL",
-      "published_at": "2026-12-04T08:02:45+00:00",
-      "title": "Another Acronis Backup Plugin Zero-Day Exploited in Attacks",
-      "summary": "A high-severity improper authorization flaw in the plugin could lead to sensitive information disclosure. The post Another Acronis Backup Plugin Zero-Day Exploited in Attacks appeared first on SecurityWeek .",
-      "source_name": "SecurityWeek",
-      "source_type": "security_media",
-      "source_url": "https://www.securityweek.com/another-acronis-backup-plugin-zero-day-exploited-in-attacks/",
-      "related_cves": [
-        "CVE-2026-87886",
-        "CVE-2026-87887"
-      ],
-      "matched_intelligence_cves": [],
-      "score": 101,
-      "cve_evidence": "source_article",
-      "title_zh": "另一個 Acronis 備份外掛程式零日漏洞在攻擊中遭利用",
-      "summary_zh": "外掛程式中一個高嚴重性的未授權存取漏洞可能會導致敏感資訊外洩。這篇文章《Another Acronis Backup Plugin Zero-Day Exploited in Attacks》首次出現於 SecurityWeek。"
     },
     {
       "id": "d76a77e192dd094a",
@@ -151,52 +168,10 @@
         "CVE-2026-87887"
       ],
       "matched_intelligence_cves": [],
-      "score": 100,
+      "score": 98,
       "cve_evidence": "source_title_or_summary",
       "title_zh": "CISA 新增一項已遭利用漏洞至目錄",
       "summary_zh": "根據已遭積極利用的證據，CISA 已將一項新漏洞新增至其「已知遭利用漏洞」（KEV）目錄中。CVE-2026-87887 Acronis Backup 授權不當漏洞。此類漏洞是惡意網路威脅者常見的攻擊途徑，對聯邦企業構成重大風險。約束性營運..."
-    },
-    {
-      "id": "1a4a41cfd9dea6d0",
-      "event_type": "ACTIVE_EXPLOITATION",
-      "priority": "CRITICAL",
-      "published_at": "2026-11-30T12:00:00+00:00",
-      "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
-      "summary": "CISA has added two new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-61500 Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability CVE-2026-125160 TYPO3 CMS Information Disclosure Vulnerability These types of vulnerabilities...",
-      "source_name": "CISA Advisories",
-      "source_type": "official_advisory",
-      "source_url": "https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog",
-      "related_cves": [
-        "CVE-2026-125160",
-        "CVE-2026-61500"
-      ],
-      "matched_intelligence_cves": [
-        "CVE-2026-61500"
-      ],
-      "score": 100,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "CISA 新增兩項已遭利用漏洞至目錄",
-      "summary_zh": "根據已遭積極利用的證據，CISA 已將兩項新漏洞新增至其「已知遭利用漏洞」（KEV）目錄中。CVE-2026-61500 Rejetto HTTP File Server (HFS) 使用加密弱偽隨機數生成器（PRNG）漏洞，CVE-2026-125160 TYPO3 CMS 資訊洩露漏洞。這些類型的漏洞..."
-    },
-    {
-      "id": "759baee8b3a13bdf",
-      "event_type": "THREAT_ACTIVITY",
-      "priority": "CRITICAL",
-      "published_at": "2026-12-04T19:18:19+00:00",
-      "title": "Critical JetBrains TeamCity flaw exploited to hijack build agents",
-      "summary": "Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents. [...]",
-      "source_name": "BleepingComputer",
-      "source_type": "security_media",
-      "source_url": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/",
-      "related_cves": [
-        "CVE-2026-136858",
-        "CVE-2026-63077"
-      ],
-      "matched_intelligence_cves": [],
-      "score": 82,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "JetBrains TeamCity 重大漏洞遭利用以劫持建置代理程式",
-      "summary_zh": "黑客正在針對 JetBrains TeamCity On-Premises 發起攻擊，利用追蹤為 CVE-2026-136858 的重大漏洞來劫持建置代理程式（build agents）。[...]"
     },
     {
       "id": "461d139653d3040a",
@@ -214,7 +189,7 @@
         "CVE-2026-128062"
       ],
       "matched_intelligence_cves": [],
-      "score": 76,
+      "score": 75,
       "cve_evidence": "source_title_or_summary",
       "title_zh": "Nextgen Healthcare Mirth Connect",
       "summary_zh": "檢視 CSAF 摘要。成功利用這些漏洞可能允許攻擊者執行任意腳本、取得憑證並冒充伺服器，從而導致中間人攻擊。以下版本的 Nextgen Healthcare Mirth Connect 受影響：BridgeLink <26.3.1 (CVE-2026-128050, CVE-2026-128061, CVE-2026-1280..."
@@ -234,7 +209,7 @@
         "CVE-2026-126500"
       ],
       "matched_intelligence_cves": [],
-      "score": 76,
+      "score": 75,
       "cve_evidence": "source_title_or_summary",
       "title_zh": "OFFIS DCMTK (DICOM Toolkit)",
       "summary_zh": "檢視 CSAF 摘要。成功利用這些漏洞可能允許攻擊者進行未授權的變更，進而影響產品的完整性與可用性。以下版本的 OFFIS DCMTK (DICOM Toolkit) 受影響：Toolkit >=3.5.4|<=3.7.0 (CVE-2026-125130, CVE-2026-126500) CVSS 廠商設備 v3 9.1 OFFIS DCMTK To..."
@@ -254,189 +229,172 @@
         "CVE-2026-88850"
       ],
       "matched_intelligence_cves": [],
-      "score": 76,
+      "score": 75,
       "cve_evidence": "source_title_or_summary",
       "title_zh": "WAGO OS Linux",
       "summary_zh": "檢視 CSAF 摘要。成功利用這些漏洞可能允許低權限的遠端攻擊者將 Shell 命令注入路由參數，或修改 root 擁有的 PROFIBUS 參數（包括裝置定址與 SSA 設定）。以下版本的 WAGO OS Linux 受影響：安裝於 CC10 的自訂 wago_os_linux <4.10.0 (70)..."
     },
     {
-      "id": "0b0740aaeb421a03",
+      "id": "21a118af5a7fd0cb",
+      "event_type": "DATA_BREACH",
+      "priority": "HIGH",
+      "published_at": "2026-12-08T09:57:06+00:00",
+      "title": "Australia Post discloses data breach affecting 5 million customers",
+      "summary": "Australia Post has disclosed a data breach after attackers stole the data of 5 million customers and 335,000 current and former employees. [...]",
+      "source_name": "BleepingComputer",
+      "source_type": "security_media",
+      "source_url": "https://www.bleepingcomputer.com/news/security/australia-post-discloses-data-breach-affecting-5-million-customers/",
+      "related_cves": [],
+      "matched_intelligence_cves": [],
+      "score": 97,
+      "cve_evidence": null
+    },
+    {
+      "id": "8ae9ca95953a109b",
+      "event_type": "DATA_BREACH",
+      "priority": "HIGH",
+      "published_at": "2026-12-08T08:57:35+00:00",
+      "title": "274 Million Emails Potentially Impacted by DoorDash Data Breach",
+      "summary": "A threat actor has published a sample of 6.9 million records allegedly stolen from DoorDash. The post 274 Million Emails Potentially Impacted by DoorDash Data Breach appeared first on SecurityWeek .",
+      "source_name": "SecurityWeek",
+      "source_type": "security_media",
+      "source_url": "https://www.securityweek.com/274-million-emails-potentially-impacted-by-doordash-data-breach/",
+      "related_cves": [],
+      "matched_intelligence_cves": [],
+      "score": 97,
+      "cve_evidence": null
+    },
+    {
+      "id": "e8500bfc9d110e58",
+      "event_type": "DATA_BREACH",
+      "priority": "HIGH",
+      "published_at": "2026-12-08T08:38:40+00:00",
+      "title": "Woolworths shuts down website, online shopping after new breach",
+      "summary": "Retail giant Woolworths, which operates Australia's largest supermarket chain, has shut down its website and online shopping after a new security breach. [...]",
+      "source_name": "BleepingComputer",
+      "source_type": "security_media",
+      "source_url": "https://www.bleepingcomputer.com/news/security/woolworths-shuts-down-website-online-shopping-after-new-breach/",
+      "related_cves": [],
+      "matched_intelligence_cves": [],
+      "score": 97,
+      "cve_evidence": null
+    },
+    {
+      "id": "20d60771357a1ad2",
+      "event_type": "DATA_BREACH",
+      "priority": "HIGH",
+      "published_at": "2026-12-07T22:15:18+00:00",
+      "title": "Hackers exploit NVIDIA driver flaws in NHN Cloud hypervisor breach",
+      "summary": "Cloud computing company NHN Cloud has confirmed that hackers compromised its infrastructure by exploiting vulnerabilities in NVIDIA GPU drivers. [...]",
+      "source_name": "BleepingComputer",
+      "source_type": "security_media",
+      "source_url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/",
+      "related_cves": [
+        "CVE-2026-47496",
+        "CVE-2026-47501",
+        "CVE-2026-47503",
+        "CVE-2026-47591",
+        "CVE-2026-47597"
+      ],
+      "matched_intelligence_cves": [],
+      "score": 96,
+      "cve_evidence": "source_article"
+    },
+    {
+      "id": "25b12c711f53d1ec",
+      "event_type": "DATA_BREACH",
+      "priority": "HIGH",
+      "published_at": "2026-12-07T18:25:28+00:00",
+      "title": "HashiCorp GitHub breach exposes keys used to publish software",
+      "summary": "Hackers compromised two HashiCorp bot accounts to run credential-stealing workflows across 12 repositories, including Vault and major Terraform providers, likely stealing release-signing credentials. [...]",
+      "source_name": "BleepingComputer",
+      "source_type": "security_media",
+      "source_url": "https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/",
+      "related_cves": [],
+      "matched_intelligence_cves": [],
+      "score": 96,
+      "cve_evidence": null
+    },
+    {
+      "id": "ba472f60314b6bc5",
+      "event_type": "DATA_BREACH",
+      "priority": "HIGH",
+      "published_at": "2026-12-07T14:51:42+00:00",
+      "title": "DoorDash hack allegedly exposed 274 million email addresses",
+      "summary": "Breach notification service Have I Been Pwned (HIBP) received 274 million unique email addresses allegedly obtained from the DoorDash hack disclosed last week. [...]",
+      "source_name": "BleepingComputer",
+      "source_type": "security_media",
+      "source_url": "https://www.bleepingcomputer.com/news/security/doordash-hack-allegedly-exposed-274-million-email-addresses/",
+      "related_cves": [],
+      "matched_intelligence_cves": [],
+      "score": 96,
+      "cve_evidence": null
+    },
+    {
+      "id": "b8d919b7dd6471d6",
+      "event_type": "DATA_BREACH",
+      "priority": "HIGH",
+      "published_at": "2026-12-07T11:18:27+00:00",
+      "title": "NRG Energy discloses data breach exposing customer information",
+      "summary": "Fortune 500 company NRG Energy has disclosed a data breach after attackers stole the personal information of an unknown number of customers. [...]",
+      "source_name": "BleepingComputer",
+      "source_type": "security_media",
+      "source_url": "https://www.bleepingcomputer.com/news/security/nrg-energy-discloses-data-breach-exposing-customer-information/",
+      "related_cves": [],
+      "matched_intelligence_cves": [],
+      "score": 95,
+      "cve_evidence": null
+    },
+    {
+      "id": "7902961a7a9a2556",
+      "event_type": "VULNERABILITY_NEWS",
+      "priority": "HIGH",
+      "published_at": "2026-12-07T12:21:42+00:00",
+      "title": "TeamViewer urges customers to patch max severity RCE chain",
+      "summary": "Remote access software company TeamViewer warned customers on Monday to immediately patch a chain of vulnerabilities that can let attackers execute code remotely on unpatched systems. [...]",
+      "source_name": "BleepingComputer",
+      "source_type": "security_media",
+      "source_url": "https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/",
+      "related_cves": [
+        "CVE-2026-125690"
+      ],
+      "matched_intelligence_cves": [
+        "CVE-2026-125690"
+      ],
+      "score": 86,
+      "cve_evidence": "source_article"
+    },
+    {
+      "id": "d1a525b5d1487ea7",
+      "event_type": "VULNERABILITY_NEWS",
+      "priority": "HIGH",
+      "published_at": "2026-12-07T11:03:36+00:00",
+      "title": "CISA Adds Exploited Azure API Management Vulnerability to KEV",
+      "summary": "Tracked as CVE-2026-139934, the flaw could allow a remote, unauthorized attacker to perform operations with admin privileges. The post CISA Adds Exploited Azure API Management Vulnerability to KEV appeared first on SecurityWeek .",
+      "source_name": "SecurityWeek",
+      "source_type": "security_media",
+      "source_url": "https://www.securityweek.com/cisa-adds-exploited-azure-api-management-vulnerability-to-kev/",
+      "related_cves": [
+        "CVE-2026-139934"
+      ],
+      "matched_intelligence_cves": [],
+      "score": 80,
+      "cve_evidence": "source_title_or_summary"
+    },
+    {
+      "id": "b4fbb2344a3a5b87",
       "event_type": "THREAT_ACTIVITY",
-      "priority": "CRITICAL",
-      "published_at": "2026-11-30T12:00:00+00:00",
-      "title": "Defending Against Malicious Use of Agentic Offensive Frameworks",
-      "summary": "Purpose CISA has observed cyber threat actors using agentic offensive frameworks (AOFs), such as ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI, to increase the speed and scale of intrusions relative to traditional offensive cyber campaigns. AOFs are large language model (LLM)-driven offensive frameworks that use super intelligence (SI) agents to a...",
-      "source_name": "CISA Advisories",
-      "source_type": "official_advisory",
-      "source_url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
-      "related_cves": [],
-      "matched_intelligence_cves": [],
-      "score": 75,
-      "cve_evidence": null,
-      "title_zh": "防禦代理型進攻性框架的惡意使用",
-      "summary_zh": "目的：CISA 觀察到網路威脅者正使用代理型進攻性框架（AOF），例如 ARTEX、Cairn、PentAGI、HexStrike 和 Cyber Strike AI，相較於傳統的網路進攻活動，這些框架能提高入侵的速度和規模。AOF 是由大型語言模型（LLM）驅動的進攻性框架，使用超級智慧（SI）代理人來..."
-    },
-    {
-      "id": "af75c21e0ebf65af",
-      "event_type": "DATA_BREACH",
-      "priority": "HIGH",
-      "published_at": "2026-12-06T21:01:30+00:00",
-      "title": "Liberty Mutual investigates data breach after hackers email customers",
-      "summary": "Liberty Mutual is investigating a data breach involving a third-party vendor after a new data extortion group known as Redwire began emailing customers, claiming to have stolen and leaked their personal information. [...]",
-      "source_name": "BleepingComputer",
-      "source_type": "security_media",
-      "source_url": "https://www.bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers/",
-      "related_cves": [],
-      "matched_intelligence_cves": [],
-      "score": 96,
-      "cve_evidence": null,
-      "title_zh": "黑客向客戶發送郵件後 Liberty Mutual 調查資料洩漏事件",
-      "summary_zh": "在名為 Redwire 的新勒索團體開始向客戶發送電子郵件，聲稱已竊取並外洩其個人資訊後，Liberty Mutual 正在調查一起涉及第三方廠商的資料洩漏事件。[...]"
-    },
-    {
-      "id": "0b5574bdcccb3625",
-      "event_type": "DATA_BREACH",
-      "priority": "HIGH",
-      "published_at": "2026-12-06T18:36:49+00:00",
-      "title": "Principal Financial Group hit by cyberattack, takes systems offline",
-      "summary": "Principal Financial Group suffered a security breach that prompted the company to take all its systems offline, causing service disruptions for customers over the past several days. [...]",
-      "source_name": "BleepingComputer",
-      "source_type": "security_media",
-      "source_url": "https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/",
-      "related_cves": [],
-      "matched_intelligence_cves": [],
-      "score": 96,
-      "cve_evidence": null,
-      "title_zh": "Principal Financial Group 遭受網路攻擊並下線系統",
-      "summary_zh": "Principal Financial Group 遭受安全漏洞攻擊，促使該公司將所有系統下線，導致過去幾天客戶的服務中斷。[...]"
-    },
-    {
-      "id": "e0730224fe35111a",
-      "event_type": "DATA_BREACH",
-      "priority": "HIGH",
-      "published_at": "2026-12-06T15:13:25+00:00",
-      "title": "Monash IVF data breach exposes fertility, patient data",
-      "summary": "Australian healthcare company Monash IVF Group said hackers breached its network and stole health and fertility treatment information about some of its patients. [...]",
-      "source_name": "BleepingComputer",
-      "source_type": "security_media",
-      "source_url": "https://www.bleepingcomputer.com/news/security/monash-ivf-data-breach-exposes-fertility-patient-data/",
-      "related_cves": [],
-      "matched_intelligence_cves": [],
-      "score": 96,
-      "cve_evidence": null,
-      "title_zh": "Monash IVF 資料洩漏暴露生育與病患資料",
-      "summary_zh": "澳洲醫療保健公司 Monash IVF Group 表示，黑客入侵了其網路，並竊取了部分病患的健康與生育治療資訊。[...]"
-    },
-    {
-      "id": "d82a403de19bd83f",
-      "event_type": "DATA_BREACH",
-      "priority": "HIGH",
-      "published_at": "2026-12-05T20:33:30+00:00",
-      "title": "Mixpanel discloses new security breach impacting customers",
-      "summary": "Analytics platform Mixpanel has disclosed a new security incident after threat actors exploited a vulnerability in third-party software to gain unauthorized access to its systems. [...]",
-      "source_name": "BleepingComputer",
-      "source_type": "security_media",
-      "source_url": "https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/",
-      "related_cves": [],
-      "matched_intelligence_cves": [],
-      "score": 94,
-      "cve_evidence": null,
-      "title_zh": "Mixpanel 揭露影響客戶的新安全漏洞事件",
-      "summary_zh": "分析平台 Mixpanel 在威脅者利用第三方軟體中的漏洞獲得其系統的未授權存取權後，揭露了一起新的安全事件。[...]"
-    },
-    {
-      "id": "2f1e07f4ee29d656",
-      "event_type": "DATA_BREACH",
-      "priority": "HIGH",
-      "published_at": "2026-12-05T15:05:15+00:00",
-      "title": "GL.iNet admits using reverse shells on routers during breach response",
-      "summary": "GL.iNet has confirmed it initiated reverse-shell connections to customer routers while responding to a November security breach, using an IP address security researchers had previously flagged as suspicious. [...]",
-      "source_name": "BleepingComputer",
-      "source_type": "security_media",
-      "source_url": "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/",
-      "related_cves": [],
-      "matched_intelligence_cves": [],
-      "score": 94,
-      "cve_evidence": null,
-      "title_zh": "GL.iNet 承認在處置入侵事件期間對路由器使用了反向 Shell",
-      "summary_zh": "GL.iNet 已證實其在處理 11 月的安全入侵事件時，對客戶的路由器發起了反向 Shell（reverse-shell）連線，並使用了資安研究人員先前標記為可疑的 IP 地址。[...]"
-    },
-    {
-      "id": "e52c7f88b242ed42",
-      "event_type": "DATA_BREACH",
-      "priority": "HIGH",
-      "published_at": "2026-12-04T11:34:01+00:00",
-      "title": "Acquia Data Breach Puts Customer Credentials at Risk",
-      "summary": "The company is urging customers to revoke and reissue any credentials stored in their Acquia environments and pipelines. The post Acquia Data Breach Puts Customer Credentials at Risk appeared first on SecurityWeek .",
+      "priority": "MEDIUM",
+      "published_at": "2026-12-08T10:30:19+00:00",
+      "title": "Nestle Investigating Potential Cyberattack as Hackers Claim Data Theft",
+      "summary": "Two hacking groups have claimed the theft of more than 987,000 employee and partner records from the company. The post Nestle Investigating Potential Cyberattack as Hackers Claim Data Theft appeared first on SecurityWeek .",
       "source_name": "SecurityWeek",
       "source_type": "security_media",
-      "source_url": "https://www.securityweek.com/acquia-data-breach-puts-customer-credentials-at-risk/",
+      "source_url": "https://www.securityweek.com/nestle-investigating-potential-cyberattack-as-hackers-claim-data-theft/",
       "related_cves": [],
       "matched_intelligence_cves": [],
-      "score": 92,
-      "cve_evidence": null,
-      "title_zh": "Acquia 資料洩漏事件導致客戶憑證面臨風險",
-      "summary_zh": "該公司正敦促客戶撤銷並重新核發儲存在其 Acquia 環境和管道中的任何憑證。「Acquia Data Breach Puts Customer Credentials at Risk」這篇文章首先出現在 SecurityWeek。"
-    },
-    {
-      "id": "de833785de8e42f1",
-      "event_type": "VULNERABILITY_NEWS",
-      "priority": "HIGH",
-      "published_at": "2026-12-04T15:13:53+00:00",
-      "title": "In Other News: Exploited Veeam Bugs, AI-Assisted Linux Hacking, PLC2Shell Vulnerabilities",
-      "summary": "Noteworthy stories that might have slipped under the radar: Nvidia chips tied to Iran satellite AI, Perplexity fends off AI attacker, OpenEMR exploitation, Gemini CLI flaw. The post In Other News: Exploited Veeam Bugs, AI-Assisted Linux Hacking, PLC2Shell Vulnerabilities appeared first on SecurityWeek .",
-      "source_name": "SecurityWeek",
-      "source_type": "security_media",
-      "source_url": "https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/",
-      "related_cves": [
-        "CVE-2026-127148",
-        "CVE-2026-58072",
-        "CVE-2026-58073",
-        "CVE-2026-85259",
-        "CVE-2026-98232"
-      ],
-      "matched_intelligence_cves": [],
-      "score": 77,
-      "cve_evidence": "source_article",
-      "title_zh": "其他新聞：遭利用的 Veeam 漏洞、AI 輔助 Linux 入侵、PLC2Shell 漏洞",
-      "summary_zh": "值得關注但可能被忽視的新聞：Nvidia 晶片與伊朗衛星 AI 相關聯、Perplexity 擊退 AI 攻擊者、OpenEMR 漏洞利用、Gemini CLI 漏洞。「In Other News: Exploited Veeam Bugs, AI-Assisted Linux Hacking, PLC2Shell Vulnerabilities」這篇文章首先出現在 SecurityWeek。"
-    },
-    {
-      "id": "1efb69db99c8edac",
-      "event_type": "VULNERABILITY_NEWS",
-      "priority": "HIGH",
-      "published_at": "2026-12-04T10:51:24+00:00",
-      "title": "JetBrains TeamCity Vulnerability Exploited One Day After Disclosure",
-      "summary": "Tracked as CVE-2026-136858, the flaw allows attackers to impersonate a build agent and intercept builds assigned to it. The post JetBrains TeamCity Vulnerability Exploited One Day After Disclosure appeared first on SecurityWeek .",
-      "source_name": "SecurityWeek",
-      "source_type": "security_media",
-      "source_url": "https://www.securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/",
-      "related_cves": [
-        "CVE-2026-136858"
-      ],
-      "matched_intelligence_cves": [],
-      "score": 77,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "JetBrains TeamCity 漏洞在揭露一天後即遭利用",
-      "summary_zh": "該漏洞追蹤為 CVE-2026-136858，允許攻擊者冒充建置代理程式並攔截分配給該代理程式的建置作業。「JetBrains TeamCity Vulnerability Exploited One Day After Disclosure」這篇文章首先出現在 SecurityWeek。"
+      "score": 87,
+      "cve_evidence": null
     }
-  ],
-  "translation": {
-    "language": "zh-Hant-TW",
-    "status": "translated",
-    "provider": "gemini",
-    "model": "gemini-3.6-flash",
-    "models_used": [
-      "gemini-3.6-flash"
-    ],
-    "translated_items": 20,
-    "cached_items": 15,
-    "pending_items": 0,
-    "total_items": 20,
-    "attempted_items": 5,
-    "batch_size": 5,
-    "rejected_item_ids": [],
-    "fallback_reason": null,
-    "batch_fallback_reasons": []
-  }
+  ]
 }
