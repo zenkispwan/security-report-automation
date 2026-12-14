@@ -1,40 +1,47 @@
 {
   "schema_version": "2.1-delta",
-  "generated_at": "2026-12-13T13:59:40.739195+00:00",
+  "generated_at": "2026-12-14T15:02:51.334586+00:00",
   "baseline": {
     "type": "state",
-    "generated_at": "2026-12-12T15:13:16.231842+00:00",
+    "generated_at": "2026-12-13T13:59:40.739195+00:00",
     "available": true
   },
   "summary": {
-    "current_snapshot_count": 1547,
-    "tracked_previous_count": 1000,
-    "epss_monitored_count": 729,
-    "meaningful_change_count": 16,
-    "included_count": 16,
+    "current_snapshot_count": 903,
+    "tracked_previous_count": 909,
+    "epss_monitored_count": 800,
+    "meaningful_change_count": 21,
+    "included_count": 21,
     "truncated": false,
     "events": {
-      "CVSS_CHANGED": 2,
-      "NEW_CVE": 14
+      "NEW_CVE": 21
     }
   },
   "items": [
     {
-      "cve": "CVE-2026-150703",
+      "cve": "CVE-2026-151073",
       "events": [
         {
           "type": "NEW_CVE",
           "from": null,
-          "to": "2026-12-12T19:19:47.927"
+          "to": "2026-12-13T16:17:49.277"
         }
       ],
       "risk": {
-        "score": 28,
-        "priority": "WATCH",
+        "score": 41,
+        "priority": "P3",
         "reasons": [
           {
             "code": "CVSS_CRITICAL",
             "points": 20
+          },
+          {
+            "code": "EPSS_ELEVATED",
+            "points": 8
+          },
+          {
+            "code": "EPSS_TOP_5_PERCENT",
+            "points": 5
           },
           {
             "code": "RECENTLY_PUBLISHED",
@@ -43,452 +50,11 @@
         ]
       },
       "facts": {
-        "cve": "CVE-2026-150703",
-        "vendor": "GitroomHQ",
-        "product": "postiz-new-support-bot",
+        "cve": "CVE-2026-151073",
+        "vendor": "D-Link",
+        "product": "DIR-820LW",
         "title": null,
-        "description": "The Postiz support bot serves the Postiz community server on Discord. Its administrator commands, its web configuration panel and its billing commands decided who may use them only by asking whether the person held the Administrator permission in the server where the command was run. The bot did not check which server that was, registered its commands in every server it joined, kept one set of settings for all of them, and did not leave servers other than the Postiz one.\n\nAnyone who held the Administrator permission in another server the bot had joined could therefore use every administrator function: change the bot's integrations and settings, add themselves to the billing dashboard's allowed users, and use the billing commands that refund payments and cancel or change subscriptions of Postiz customers.\n\nDiscord applications can be added to any server by anyone unless the application's owner turns off public installation, which is the default for a new application.",
-        "cvss": {
-          "version": "4.0",
-          "score": 9.4,
-          "severity": "CRITICAL",
-          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:L/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-          "source": "4cdc9741-f887-419a-a2fd-acbbd2729276",
-          "type": "Secondary"
-        },
-        "epss": null,
-        "epss_percentile": null,
-        "cisa_kev": {
-          "listed": false
-        },
-        "exploitation_status": {
-          "status": "unconfirmed",
-          "source": null,
-          "ssvc": null
-        },
-        "published_time": "2026-12-12T19:19:47.927",
-        "updated_time": "2026-12-12T19:19:47.927",
-        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150703",
-        "source_type": [
-          "nvd"
-        ],
-        "cwes": [
-          "CWE-863"
-        ],
-        "provenance": {
-          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-150703",
-          "cisa_kev": null,
-          "epss": null
-        }
-      }
-    },
-    {
-      "cve": "CVE-2026-150684",
-      "events": [
-        {
-          "type": "NEW_CVE",
-          "from": null,
-          "to": "2026-12-12T17:19:30.303"
-        }
-      ],
-      "risk": {
-        "score": 28,
-        "priority": "WATCH",
-        "reasons": [
-          {
-            "code": "CVSS_CRITICAL",
-            "points": 20
-          },
-          {
-            "code": "RECENTLY_PUBLISHED",
-            "points": 8
-          }
-        ]
-      },
-      "facts": {
-        "cve": "CVE-2026-150684",
-        "vendor": "lxc",
-        "product": "incus",
-        "title": null,
-        "description": "Incus before 7.7.0 contains a privilege escalation vulnerability that allows restricted CA-issued clients to bypass project restrictions when core.trust_ca_certificates is enabled. Attackers can delete or re-key their trust entry, re-encode certificate signatures, abuse metrics certificates, or call /internal/sql during startup to gain unrestricted server control.",
-        "cvss": {
-          "version": "4.0",
-          "score": 9.4,
-          "severity": "CRITICAL",
-          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-          "source": "disclosure@vulncheck.com",
-          "type": "Secondary"
-        },
-        "epss": null,
-        "epss_percentile": null,
-        "cisa_kev": {
-          "listed": false
-        },
-        "exploitation_status": {
-          "status": "unconfirmed",
-          "source": null,
-          "ssvc": null
-        },
-        "published_time": "2026-12-12T17:19:30.303",
-        "updated_time": "2026-12-12T17:19:30.457",
-        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150684",
-        "source_type": [
-          "nvd"
-        ],
-        "cwes": [
-          "CWE-863"
-        ],
-        "provenance": {
-          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-150684",
-          "cisa_kev": null,
-          "epss": null
-        }
-      }
-    },
-    {
-      "cve": "CVE-2026-150683",
-      "events": [
-        {
-          "type": "NEW_CVE",
-          "from": null,
-          "to": "2026-12-12T17:19:30.110"
-        }
-      ],
-      "risk": {
-        "score": 28,
-        "priority": "WATCH",
-        "reasons": [
-          {
-            "code": "CVSS_CRITICAL",
-            "points": 20
-          },
-          {
-            "code": "RECENTLY_PUBLISHED",
-            "points": 8
-          }
-        ]
-      },
-      "facts": {
-        "cve": "CVE-2026-150683",
-        "vendor": "lxc",
-        "product": "incus",
-        "title": null,
-        "description": "Incus before 7.7.0 contains an authentication bypass vulnerability that allows restricted TLS certificate holders to impersonate other users by supplying X-Incus-forwarded-* headers on forwarded cluster requests. Attackers can send requests targeting instances on another member with headers claiming local administrator identity, passing permission checks and gaining unrestricted cluster access.",
-        "cvss": {
-          "version": "4.0",
-          "score": 9.4,
-          "severity": "CRITICAL",
-          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-          "source": "disclosure@vulncheck.com",
-          "type": "Secondary"
-        },
-        "epss": null,
-        "epss_percentile": null,
-        "cisa_kev": {
-          "listed": false
-        },
-        "exploitation_status": {
-          "status": "unconfirmed",
-          "source": null,
-          "ssvc": null
-        },
-        "published_time": "2026-12-12T17:19:30.110",
-        "updated_time": "2026-12-12T17:19:30.267",
-        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150683",
-        "source_type": [
-          "nvd"
-        ],
-        "cwes": [
-          "CWE-290"
-        ],
-        "provenance": {
-          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-150683",
-          "cisa_kev": null,
-          "epss": null
-        }
-      }
-    },
-    {
-      "cve": "CVE-2026-150682",
-      "events": [
-        {
-          "type": "NEW_CVE",
-          "from": null,
-          "to": "2026-12-12T17:19:29.920"
-        }
-      ],
-      "risk": {
-        "score": 28,
-        "priority": "WATCH",
-        "reasons": [
-          {
-            "code": "CVSS_CRITICAL",
-            "points": 20
-          },
-          {
-            "code": "RECENTLY_PUBLISHED",
-            "points": 8
-          }
-        ]
-      },
-      "facts": {
-        "cve": "CVE-2026-150682",
-        "vendor": "lxc",
-        "product": "incus",
-        "title": null,
-        "description": "Incus from 7.3.0 before 7.7.0 contains an authorization bypass vulnerability in Router.isRestrictedTLS that treats client certificate fingerprints missing from the certificate cache as unrestricted. Clients holding a restricted TLS certificate can renew it through the trust API while another request is in flight, gaining full access to the server and host root.",
-        "cvss": {
-          "version": "4.0",
-          "score": 9.0,
-          "severity": "CRITICAL",
-          "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-          "source": "disclosure@vulncheck.com",
-          "type": "Secondary"
-        },
-        "epss": null,
-        "epss_percentile": null,
-        "cisa_kev": {
-          "listed": false
-        },
-        "exploitation_status": {
-          "status": "unconfirmed",
-          "source": null,
-          "ssvc": null
-        },
-        "published_time": "2026-12-12T17:19:29.920",
-        "updated_time": "2026-12-12T17:19:30.077",
-        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150682",
-        "source_type": [
-          "nvd"
-        ],
-        "cwes": [
-          "CWE-863"
-        ],
-        "provenance": {
-          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-150682",
-          "cisa_kev": null,
-          "epss": null
-        }
-      }
-    },
-    {
-      "cve": "CVE-2026-150681",
-      "events": [
-        {
-          "type": "NEW_CVE",
-          "from": null,
-          "to": "2026-12-12T17:19:29.733"
-        }
-      ],
-      "risk": {
-        "score": 28,
-        "priority": "WATCH",
-        "reasons": [
-          {
-            "code": "CVSS_CRITICAL",
-            "points": 20
-          },
-          {
-            "code": "RECENTLY_PUBLISHED",
-            "points": 8
-          }
-        ]
-      },
-      "facts": {
-        "cve": "CVE-2026-150681",
-        "vendor": "lxc",
-        "product": "incus",
-        "title": null,
-        "description": "Incus before 7.7.0 contains a project restriction bypass vulnerability in AllowProfileUpdate and allowInstanceUpdate that allows restricted project users to store blocked configuration by exploiting a rename race. Attackers can rename a profile away and back around a PUT/PATCH to store raw.lxc keys, running commands as root on the host or crashing the daemon.",
-        "cvss": {
-          "version": "4.0",
-          "score": 9.0,
-          "severity": "CRITICAL",
-          "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-          "source": "disclosure@vulncheck.com",
-          "type": "Secondary"
-        },
-        "epss": null,
-        "epss_percentile": null,
-        "cisa_kev": {
-          "listed": false
-        },
-        "exploitation_status": {
-          "status": "unconfirmed",
-          "source": null,
-          "ssvc": null
-        },
-        "published_time": "2026-12-12T17:19:29.733",
-        "updated_time": "2026-12-12T17:19:29.883",
-        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150681",
-        "source_type": [
-          "nvd"
-        ],
-        "cwes": [
-          "CWE-367"
-        ],
-        "provenance": {
-          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-150681",
-          "cisa_kev": null,
-          "epss": null
-        }
-      }
-    },
-    {
-      "cve": "CVE-2026-150675",
-      "events": [
-        {
-          "type": "NEW_CVE",
-          "from": null,
-          "to": "2026-12-12T17:19:28.610"
-        }
-      ],
-      "risk": {
-        "score": 28,
-        "priority": "WATCH",
-        "reasons": [
-          {
-            "code": "CVSS_CRITICAL",
-            "points": 20
-          },
-          {
-            "code": "RECENTLY_PUBLISHED",
-            "points": 8
-          }
-        ]
-      },
-      "facts": {
-        "cve": "CVE-2026-150675",
-        "vendor": "better-auth",
-        "product": "electron",
-        "title": null,
-        "description": "@better-auth/electron 1.5.0-beta.12 before 1.7.16 and 1.8.0-beta.0 before 1.8.0-beta.5 contains an authentication bypass vulnerability that lets attackers skip two-factor authentication using desktop authorization codes issued before the second factor. Attackers who know a user's password can complete the first factor in the desktop sign-in flow and exchange the code at the electron token endpoint for a full session.",
-        "cvss": {
-          "version": "4.0",
-          "score": 9.1,
-          "severity": "CRITICAL",
-          "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-          "source": "disclosure@vulncheck.com",
-          "type": "Secondary"
-        },
-        "epss": null,
-        "epss_percentile": null,
-        "cisa_kev": {
-          "listed": false
-        },
-        "exploitation_status": {
-          "status": "unconfirmed",
-          "source": null,
-          "ssvc": null
-        },
-        "published_time": "2026-12-12T17:19:28.610",
-        "updated_time": "2026-12-12T17:19:28.610",
-        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150675",
-        "source_type": [
-          "nvd"
-        ],
-        "cwes": [
-          "CWE-288"
-        ],
-        "provenance": {
-          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-150675",
-          "cisa_kev": null,
-          "epss": null
-        }
-      }
-    },
-    {
-      "cve": "CVE-2026-150674",
-      "events": [
-        {
-          "type": "NEW_CVE",
-          "from": null,
-          "to": "2026-12-12T17:19:28.417"
-        }
-      ],
-      "risk": {
-        "score": 28,
-        "priority": "WATCH",
-        "reasons": [
-          {
-            "code": "CVSS_CRITICAL",
-            "points": 20
-          },
-          {
-            "code": "RECENTLY_PUBLISHED",
-            "points": 8
-          }
-        ]
-      },
-      "facts": {
-        "cve": "CVE-2026-150674",
-        "vendor": "better-auth",
-        "product": "better-auth",
-        "title": null,
-        "description": "better-auth 1.3.7 before 1.7.16 and 1.8.0-beta.0 before 1.8.0-beta.5 contains an authentication bypass vulnerability in the emailOTP plugin that allows unauthenticated attackers to reset victims' passwords. Attackers controlling an accent-variant email address can request a reset via requestPasswordResetEmailOTP or forgetPasswordEmailOTP on accent-insensitive databases, receiving the victim's OTP to take over the account.",
-        "cvss": {
-          "version": "4.0",
-          "score": 9.1,
-          "severity": "CRITICAL",
-          "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-          "source": "disclosure@vulncheck.com",
-          "type": "Secondary"
-        },
-        "epss": null,
-        "epss_percentile": null,
-        "cisa_kev": {
-          "listed": false
-        },
-        "exploitation_status": {
-          "status": "unconfirmed",
-          "source": null,
-          "ssvc": null
-        },
-        "published_time": "2026-12-12T17:19:28.417",
-        "updated_time": "2026-12-12T17:19:28.577",
-        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150674",
-        "source_type": [
-          "nvd"
-        ],
-        "cwes": [
-          "CWE-289"
-        ],
-        "provenance": {
-          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-150674",
-          "cisa_kev": null,
-          "epss": null
-        }
-      }
-    },
-    {
-      "cve": "CVE-2026-150649",
-      "events": [
-        {
-          "type": "NEW_CVE",
-          "from": null,
-          "to": "2026-12-12T17:19:23.550"
-        }
-      ],
-      "risk": {
-        "score": 28,
-        "priority": "WATCH",
-        "reasons": [
-          {
-            "code": "CVSS_CRITICAL",
-            "points": 20
-          },
-          {
-            "code": "RECENTLY_PUBLISHED",
-            "points": 8
-          }
-        ]
-      },
-      "facts": {
-        "cve": "CVE-2026-150649",
-        "vendor": "letta-ai",
-        "product": "letta",
-        "title": null,
-        "description": "Letta through 0.16.8 contains an insecure default configuration in compose.yaml that exposes the letta_db PostgreSQL superuser on port 5432 with default letta/letta credentials. Remote unauthenticated attackers can log in to read and modify every tenant's agents, messages and secrets, and run OS commands via COPY FROM PROGRAM.",
+        "description": "D-Link DIR-820LW rev A1 firmware through 1.01ALB12 contains an os command injection vulnerability in the ncc2 mydlink dispatcher via the api_page parameter. Unauthenticated attackers can send a crafted request with api_name=login and an api_page value containing shell metacharacters to execute arbitrary commands as root.",
         "cvss": {
           "version": "4.0",
           "score": 9.3,
@@ -497,8 +63,8 @@
           "source": "disclosure@vulncheck.com",
           "type": "Secondary"
         },
-        "epss": null,
-        "epss_percentile": null,
+        "epss": 0.1015,
+        "epss_percentile": 0.95905,
         "cisa_kev": {
           "listed": false
         },
@@ -507,29 +73,30 @@
           "source": null,
           "ssvc": null
         },
-        "published_time": "2026-12-12T17:19:23.550",
-        "updated_time": "2026-12-12T17:19:23.550",
-        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150649",
+        "published_time": "2026-12-13T16:17:49.277",
+        "updated_time": "2026-12-13T16:17:49.277",
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151073",
         "source_type": [
-          "nvd"
+          "nvd",
+          "first_epss"
         ],
         "cwes": [
-          "CWE-1392"
+          "CWE-78"
         ],
         "provenance": {
-          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-150649",
+          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-151073",
           "cisa_kev": null,
-          "epss": null
+          "epss": "https://api.first.org/data/v1/epss?cve=CVE-2026-151073"
         }
       }
     },
     {
-      "cve": "CVE-2026-150458",
+      "cve": "CVE-2026-151563",
       "events": [
         {
           "type": "NEW_CVE",
           "from": null,
-          "to": "2026-12-13T02:18:03.613"
+          "to": "2026-12-14T14:17:16.920"
         }
       ],
       "risk": {
@@ -547,11 +114,202 @@
         ]
       },
       "facts": {
-        "cve": "CVE-2026-150458",
-        "vendor": "BlackVue",
-        "product": "K970X Plus",
+        "cve": "CVE-2026-151563",
+        "vendor": "xwiki",
+        "product": "XWiki Pro Macros",
         "title": null,
-        "description": "A security flaw has been discovered in BlackVue K970X Plus 1.003. Impacted is the function main of the file /res/System/www/blackvue_gps.cgi. The manipulation of the argument del results in stack-based buffer overflow. It is possible to launch the attack remotely. The exploit has been released to the public and may be used for attacks. The vendor was contacted early about this disclosure but did not respond in any way.",
+        "description": "XWiki Pro Macros is a set of macros for XWiki. Pro Macros is not bundled with XWiki Standard by default and must be installed manually; only instances where it is installed are affected.\n\n\n\nAny user, including guests, can execute arbitrary code on the server through the width parameter of the Confluence Float macro, which is not escaped.\n\n\n\nThe vulnerability has been patched in XWiki Pro Macros 1.31.3.",
+        "cvss": {
+          "version": "4.0",
+          "score": 9.3,
+          "severity": "CRITICAL",
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+          "source": "1f61831b-2240-4c56-a7ad-1df654a69a89",
+          "type": "Secondary"
+        },
+        "epss": null,
+        "epss_percentile": null,
+        "cisa_kev": {
+          "listed": false
+        },
+        "exploitation_status": {
+          "status": "unconfirmed",
+          "source": null,
+          "ssvc": null
+        },
+        "published_time": "2026-12-14T14:17:16.920",
+        "updated_time": "2026-12-14T14:17:16.920",
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151563",
+        "source_type": [
+          "nvd"
+        ],
+        "cwes": [
+          "CWE-157"
+        ],
+        "provenance": {
+          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-151563",
+          "cisa_kev": null,
+          "epss": null
+        }
+      }
+    },
+    {
+      "cve": "CVE-2026-151184",
+      "events": [
+        {
+          "type": "NEW_CVE",
+          "from": null,
+          "to": "2026-12-14T03:17:45.163"
+        }
+      ],
+      "risk": {
+        "score": 28,
+        "priority": "WATCH",
+        "reasons": [
+          {
+            "code": "CVSS_CRITICAL",
+            "points": 20
+          },
+          {
+            "code": "RECENTLY_PUBLISHED",
+            "points": 8
+          }
+        ]
+      },
+      "facts": {
+        "cve": "CVE-2026-151184",
+        "vendor": "Yurunsoft",
+        "product": "YurunHttp",
+        "title": null,
+        "description": "YurunHttp before 5.1.1 contains an improper certificate validation vulnerability in the Swoole handler that skips TLS verification for HTTP/2 requests even when isVerifyCA is enabled. SwooleHttp2ConnectionPool::createConnection() performs the TLS handshake before ssl_verify_peer and ssl_cafile settings are applied, letting network-positioned attackers present any certificate to intercept and modify HTTP/2 traffic.",
+        "cvss": {
+          "version": "4.0",
+          "score": 9.1,
+          "severity": "CRITICAL",
+          "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+          "source": "disclosure@vulncheck.com",
+          "type": "Secondary"
+        },
+        "epss": 0.00307,
+        "epss_percentile": 0.25051,
+        "cisa_kev": {
+          "listed": false
+        },
+        "exploitation_status": {
+          "status": "unconfirmed",
+          "source": null,
+          "ssvc": null
+        },
+        "published_time": "2026-12-14T03:17:45.163",
+        "updated_time": "2026-12-14T03:17:45.163",
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151184",
+        "source_type": [
+          "nvd",
+          "first_epss"
+        ],
+        "cwes": [
+          "CWE-295"
+        ],
+        "provenance": {
+          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-151184",
+          "cisa_kev": null,
+          "epss": "https://api.first.org/data/v1/epss?cve=CVE-2026-151184"
+        }
+      }
+    },
+    {
+      "cve": "CVE-2026-151181",
+      "events": [
+        {
+          "type": "NEW_CVE",
+          "from": null,
+          "to": "2026-12-14T03:17:44.623"
+        }
+      ],
+      "risk": {
+        "score": 28,
+        "priority": "WATCH",
+        "reasons": [
+          {
+            "code": "CVSS_CRITICAL",
+            "points": 20
+          },
+          {
+            "code": "RECENTLY_PUBLISHED",
+            "points": 8
+          }
+        ]
+      },
+      "facts": {
+        "cve": "CVE-2026-151181",
+        "vendor": "Yurunsoft",
+        "product": "YurunHttp",
+        "title": null,
+        "description": "YurunHttp before 5.2.0 contains an improper certificate validation vulnerability because HttpRequest::$isVerifyCA defaults to false, disabling TLS verification. Attackers in a man-in-the-middle position can present any certificate to intercept and modify HTTPS traffic, including credentials and API responses.",
+        "cvss": {
+          "version": "4.0",
+          "score": 9.1,
+          "severity": "CRITICAL",
+          "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+          "source": "disclosure@vulncheck.com",
+          "type": "Secondary"
+        },
+        "epss": 0.0029,
+        "epss_percentile": 0.22951,
+        "cisa_kev": {
+          "listed": false
+        },
+        "exploitation_status": {
+          "status": "unconfirmed",
+          "source": null,
+          "ssvc": null
+        },
+        "published_time": "2026-12-14T03:17:44.623",
+        "updated_time": "2026-12-14T03:17:44.623",
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151181",
+        "source_type": [
+          "nvd",
+          "first_epss"
+        ],
+        "cwes": [
+          "CWE-295"
+        ],
+        "provenance": {
+          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-151181",
+          "cisa_kev": null,
+          "epss": "https://api.first.org/data/v1/epss?cve=CVE-2026-151181"
+        }
+      }
+    },
+    {
+      "cve": "CVE-2026-151156",
+      "events": [
+        {
+          "type": "NEW_CVE",
+          "from": null,
+          "to": "2026-12-14T14:17:15.863"
+        }
+      ],
+      "risk": {
+        "score": 28,
+        "priority": "WATCH",
+        "reasons": [
+          {
+            "code": "CVSS_CRITICAL",
+            "points": 20
+          },
+          {
+            "code": "RECENTLY_PUBLISHED",
+            "points": 8
+          }
+        ]
+      },
+      "facts": {
+        "cve": "CVE-2026-151156",
+        "vendor": "Ruijie",
+        "product": "ReyeeOS",
+        "title": null,
+        "description": "A security vulnerability has been detected in Ruijie ReyeeOS 2.248. Impacted is an unknown function of the component Easydisc SON EasyDiscovery Discovery Daemon. Such manipulation of the argument networkId leads to os command injection. The attack can be executed remotely. The exploit has been disclosed publicly and may be used.",
         "cvss": {
           "version": "4.0",
           "score": 9.3,
@@ -570,136 +328,9 @@
           "source": null,
           "ssvc": null
         },
-        "published_time": "2026-12-13T02:18:03.613",
-        "updated_time": "2026-12-13T02:18:03.827",
-        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150458",
-        "source_type": [
-          "nvd"
-        ],
-        "cwes": [
-          "CWE-119",
-          "CWE-121"
-        ],
-        "provenance": {
-          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-150458",
-          "cisa_kev": null,
-          "epss": null
-        }
-      }
-    },
-    {
-      "cve": "CVE-2026-150454",
-      "events": [
-        {
-          "type": "NEW_CVE",
-          "from": null,
-          "to": "2026-12-13T02:18:02.543"
-        }
-      ],
-      "risk": {
-        "score": 28,
-        "priority": "WATCH",
-        "reasons": [
-          {
-            "code": "CVSS_CRITICAL",
-            "points": 20
-          },
-          {
-            "code": "RECENTLY_PUBLISHED",
-            "points": 8
-          }
-        ]
-      },
-      "facts": {
-        "cve": "CVE-2026-150454",
-        "vendor": "NASA",
-        "product": "Core Flight System",
-        "title": null,
-        "description": "A vulnerability has been found in NASA Core Flight System up to 7.0.2-rc2-oss. Affected by this issue is the function TO_LAB_ProcessGroundCommand of the file apps/to_lab/fsw/src/to_lab_dispatch.c. Such manipulation leads to improper input validation. The attack can be executed remotely. The exploit has been disclosed to the public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
-        "cvss": {
-          "version": "4.0",
-          "score": 9.3,
-          "severity": "CRITICAL",
-          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-          "source": "cna@vuldb.com",
-          "type": "Secondary"
-        },
-        "epss": null,
-        "epss_percentile": null,
-        "cisa_kev": {
-          "listed": false
-        },
-        "exploitation_status": {
-          "status": "unconfirmed",
-          "source": null,
-          "ssvc": null
-        },
-        "published_time": "2026-12-13T02:18:02.543",
-        "updated_time": "2026-12-13T02:18:02.760",
-        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150454",
-        "source_type": [
-          "nvd"
-        ],
-        "cwes": [
-          "CWE-20"
-        ],
-        "provenance": {
-          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-150454",
-          "cisa_kev": null,
-          "epss": null
-        }
-      }
-    },
-    {
-      "cve": "CVE-2026-150428",
-      "events": [
-        {
-          "type": "NEW_CVE",
-          "from": null,
-          "to": "2026-12-12T19:19:46.650"
-        }
-      ],
-      "risk": {
-        "score": 28,
-        "priority": "WATCH",
-        "reasons": [
-          {
-            "code": "CVSS_CRITICAL",
-            "points": 20
-          },
-          {
-            "code": "RECENTLY_PUBLISHED",
-            "points": 8
-          }
-        ]
-      },
-      "facts": {
-        "cve": "CVE-2026-150428",
-        "vendor": "ADSLR",
-        "product": "HV MB4P",
-        "title": null,
-        "description": "A vulnerability has been found in ADSLR HV MB4P up to 20261112. The affected element is an unknown function of the file /var/html/webserver of the component Firmware Upload Handler. Such manipulation leads to os command injection. The attack may be launched remotely. The vendor was contacted early about this disclosure but did not respond in any way.",
-        "cvss": {
-          "version": "4.0",
-          "score": 9.4,
-          "severity": "CRITICAL",
-          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-          "source": "cna@vuldb.com",
-          "type": "Secondary"
-        },
-        "epss": null,
-        "epss_percentile": null,
-        "cisa_kev": {
-          "listed": false
-        },
-        "exploitation_status": {
-          "status": "unconfirmed",
-          "source": null,
-          "ssvc": null
-        },
-        "published_time": "2026-12-12T19:19:46.650",
-        "updated_time": "2026-12-12T19:19:46.870",
-        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150428",
+        "published_time": "2026-12-14T14:17:15.863",
+        "updated_time": "2026-12-14T14:17:16.080",
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151156",
         "source_type": [
           "nvd"
         ],
@@ -708,19 +339,19 @@
           "CWE-78"
         ],
         "provenance": {
-          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-150428",
+          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-151156",
           "cisa_kev": null,
           "epss": null
         }
       }
     },
     {
-      "cve": "CVE-2026-150421",
+      "cve": "CVE-2026-151155",
       "events": [
         {
           "type": "NEW_CVE",
           "from": null,
-          "to": "2026-12-12T17:19:19.910"
+          "to": "2026-12-14T02:17:46.680"
         }
       ],
       "risk": {
@@ -738,11 +369,139 @@
         ]
       },
       "facts": {
-        "cve": "CVE-2026-150421",
-        "vendor": "WAVLINK",
-        "product": "WL-WN570HA1-B",
+        "cve": "CVE-2026-151155",
+        "vendor": "NASA",
+        "product": "SBN-Client",
         "title": null,
-        "description": "A vulnerability was found in WAVLINK WL-WN570HA1-B and WL-WN570HA2 M_V260622. This impacts an unknown function of the file /protocol.csp of the component Login Handler. The manipulation results in missing authentication. The attack can be executed remotely. The exploit has been made public and could be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+        "description": "NASA SBN-Client through v1.0_cfe_6.7 contains a stack-based buffer overflow vulnerability in recv_msg() and ingest_app_message() caused by an unchecked MsgSz header field. Attackers controlling or injecting into the SBN connection can send a header with MsgSz up to 65535 to overflow the stack buffer, crashing the client or executing code.",
+        "cvss": {
+          "version": "4.0",
+          "score": 9.2,
+          "severity": "CRITICAL",
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+          "source": "disclosure@vulncheck.com",
+          "type": "Secondary"
+        },
+        "epss": 0.00761,
+        "epss_percentile": 0.57042,
+        "cisa_kev": {
+          "listed": false
+        },
+        "exploitation_status": {
+          "status": "unconfirmed",
+          "source": null,
+          "ssvc": null
+        },
+        "published_time": "2026-12-14T02:17:46.680",
+        "updated_time": "2026-12-14T02:17:46.680",
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151155",
+        "source_type": [
+          "nvd",
+          "first_epss"
+        ],
+        "cwes": [
+          "CWE-121"
+        ],
+        "provenance": {
+          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-151155",
+          "cisa_kev": null,
+          "epss": "https://api.first.org/data/v1/epss?cve=CVE-2026-151155"
+        }
+      }
+    },
+    {
+      "cve": "CVE-2026-151154",
+      "events": [
+        {
+          "type": "NEW_CVE",
+          "from": null,
+          "to": "2026-12-14T02:17:46.480"
+        }
+      ],
+      "risk": {
+        "score": 28,
+        "priority": "WATCH",
+        "reasons": [
+          {
+            "code": "CVSS_CRITICAL",
+            "points": 20
+          },
+          {
+            "code": "RECENTLY_PUBLISHED",
+            "points": 8
+          }
+        ]
+      },
+      "facts": {
+        "cve": "CVE-2026-151154",
+        "vendor": "fusionpbx",
+        "product": "fusionpbx",
+        "title": null,
+        "description": "FusionPBX through 5.6.5 contains an OS command injection vulnerability in the inbound fax hangup hook hangup_rx.lua that allows unauthenticated remote attackers to execute commands via a crafted caller ID name. Attackers can call an inbound fax destination with a whitespace-free shell payload that bypasses quote() and shell_esc() escaping, so os.execute() runs it as the FreeSWITCH service account.",
+        "cvss": {
+          "version": "4.0",
+          "score": 9.3,
+          "severity": "CRITICAL",
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+          "source": "disclosure@vulncheck.com",
+          "type": "Secondary"
+        },
+        "epss": 0.03061,
+        "epss_percentile": 0.88288,
+        "cisa_kev": {
+          "listed": false
+        },
+        "exploitation_status": {
+          "status": "unconfirmed",
+          "source": null,
+          "ssvc": null
+        },
+        "published_time": "2026-12-14T02:17:46.480",
+        "updated_time": "2026-12-14T02:17:46.647",
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151154",
+        "source_type": [
+          "nvd",
+          "first_epss"
+        ],
+        "cwes": [
+          "CWE-78"
+        ],
+        "provenance": {
+          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-151154",
+          "cisa_kev": null,
+          "epss": "https://api.first.org/data/v1/epss?cve=CVE-2026-151154"
+        }
+      }
+    },
+    {
+      "cve": "CVE-2026-151118",
+      "events": [
+        {
+          "type": "NEW_CVE",
+          "from": null,
+          "to": "2026-12-14T14:17:15.597"
+        }
+      ],
+      "risk": {
+        "score": 28,
+        "priority": "WATCH",
+        "reasons": [
+          {
+            "code": "CVSS_CRITICAL",
+            "points": 20
+          },
+          {
+            "code": "RECENTLY_PUBLISHED",
+            "points": 8
+          }
+        ]
+      },
+      "facts": {
+        "cve": "CVE-2026-151118",
+        "vendor": "TRENDnet",
+        "product": "TEW-635BRM",
+        "title": null,
+        "description": "A vulnerability was found in TRENDnet TEW-635BRM up to 20261115. This affects the function addPortForward/delPortForward of the file /usr/sbin/upnpd. The manipulation of the argument NewInternalClient/NewProtocol/NewRemoteHost results in os command injection. The attack can be launched remotely. The exploit has been made public and could be used. The vendor was contacted early about this disclosure but did not respond in any way.",
         "cvss": {
           "version": "4.0",
           "score": 9.3,
@@ -761,30 +520,30 @@
           "source": null,
           "ssvc": null
         },
-        "published_time": "2026-12-12T17:19:19.910",
-        "updated_time": "2026-12-12T17:19:20.140",
-        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150421",
+        "published_time": "2026-12-14T14:17:15.597",
+        "updated_time": "2026-12-14T14:17:15.830",
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151118",
         "source_type": [
           "nvd"
         ],
         "cwes": [
-          "CWE-287",
-          "CWE-306"
+          "CWE-77",
+          "CWE-78"
         ],
         "provenance": {
-          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-150421",
+          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-151118",
           "cisa_kev": null,
           "epss": null
         }
       }
     },
     {
-      "cve": "CVE-2026-144982",
+      "cve": "CVE-2026-151116",
       "events": [
         {
           "type": "NEW_CVE",
           "from": null,
-          "to": "2026-12-12T19:19:46.163"
+          "to": "2026-12-14T13:17:54.030"
         }
       ],
       "risk": {
@@ -802,17 +561,17 @@
         ]
       },
       "facts": {
-        "cve": "CVE-2026-144982",
-        "vendor": "elixir-mint",
-        "product": "mint",
+        "cve": "CVE-2026-151116",
+        "vendor": "TRENDnet",
+        "product": "TEW-635BRM",
         "title": null,
-        "description": "Improper certificate validation vulnerability in elixir-mint mint allows a network attacker to impersonate any host to a client whose trust store contains an end-entity certificate, and read and modify its traffic.\n\nMint installs a default partial_chain handler that returns as the trusted anchor any certificate in the server's chain whose public key matches a certificate in the trust store. When that certificate is the server's own end-entity certificate, OTP validates an empty path from it and doesn't check the hostname. A client that trusts an end-entity certificate, for example to pin one server, therefore accepts that server for every hostname, as long as the server sends its issuer's certificate after it. The holder of that certificate's key can also sign a new certificate for any hostname with it and send the new certificate followed by the trusted one, which the handler then returns as the anchor.\n\nThis issue affects mint: from 0.1.0 before 1.12.0.",
+        "description": "A flaw has been found in TRENDnet TEW-635BRM up to 20261115. Affected by this vulnerability is an unknown functionality of the component mini_httpd. Executing a manipulation can lead to out-of-bounds write. It is possible to launch the attack remotely. The exploit has been published and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
         "cvss": {
           "version": "4.0",
-          "score": 9.1,
+          "score": 9.3,
           "severity": "CRITICAL",
-          "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-          "source": "6b3ad84c-e1a6-4bf7-a703-f496b71e49db",
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+          "source": "cna@vuldb.com",
           "type": "Secondary"
         },
         "epss": null,
@@ -825,29 +584,30 @@
           "source": null,
           "ssvc": null
         },
-        "published_time": "2026-12-12T19:19:46.163",
-        "updated_time": "2026-12-12T19:19:46.163",
-        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144982",
+        "published_time": "2026-12-14T13:17:54.030",
+        "updated_time": "2026-12-14T13:17:54.250",
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151116",
         "source_type": [
           "nvd"
         ],
         "cwes": [
-          "CWE-297"
+          "CWE-119",
+          "CWE-787"
         ],
         "provenance": {
-          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-144982",
+          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-151116",
           "cisa_kev": null,
           "epss": null
         }
       }
     },
     {
-      "cve": "CVE-2026-130877",
+      "cve": "CVE-2026-151108",
       "events": [
         {
           "type": "NEW_CVE",
           "from": null,
-          "to": "2026-12-12T19:19:44.563"
+          "to": "2026-12-14T12:17:46.383"
         }
       ],
       "risk": {
@@ -865,18 +625,18 @@
         ]
       },
       "facts": {
-        "cve": "CVE-2026-130877",
-        "vendor": "Red Hat",
-        "product": "External Secrets Operator for Red Hat OpenShift",
+        "cve": "CVE-2026-151108",
+        "vendor": "MSI",
+        "product": "Gaming App",
         "title": null,
-        "description": "A flaw was found in external-secrets-operator. This issue allows privilege escalation when an authenticated user with permissions to manage secret resources configures provider settings that force the controller to send its internal service account token to an attacker-controlled destination. An attacker can use this intercepted credential to access sensitive cluster data and obtain full cluster administrator privileges.",
+        "description": "A vulnerability was found in MSI Gaming App 6.2.0.98. The affected element is an unknown function in the library WinRing0x64.sys of the component WinRing0 Kernel Driver. The manipulation results in incorrect privilege assignment. The attack must be initiated from a local position. The vendor was contacted early about this disclosure but did not respond in any way.",
         "cvss": {
-          "version": "3.1",
-          "score": 9.9,
+          "version": "4.0",
+          "score": 9.3,
           "severity": "CRITICAL",
-          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-          "source": "secalert@redhat.com",
-          "type": "Primary"
+          "vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+          "source": "cna@vuldb.com",
+          "type": "Secondary"
         },
         "epss": null,
         "epss_percentile": null,
@@ -888,163 +648,720 @@
           "source": null,
           "ssvc": null
         },
-        "published_time": "2026-12-12T19:19:44.563",
-        "updated_time": "2026-12-12T19:19:44.710",
-        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-130877",
+        "published_time": "2026-12-14T12:17:46.383",
+        "updated_time": "2026-12-14T12:17:46.613",
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151108",
         "source_type": [
           "nvd"
         ],
         "cwes": [
-          "CWE-200"
+          "CWE-266"
         ],
         "provenance": {
-          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-130877",
+          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-151108",
           "cisa_kev": null,
           "epss": null
         }
       }
     },
     {
-      "cve": "CVE-2026-148855",
+      "cve": "CVE-2026-151106",
       "events": [
         {
-          "type": "CVSS_CHANGED",
-          "from": 7.1,
-          "to": 7.2,
-          "delta": 0.1
+          "type": "NEW_CVE",
+          "from": null,
+          "to": "2026-12-14T12:17:45.853"
         }
       ],
       "risk": {
-        "score": 30,
+        "score": 28,
         "priority": "WATCH",
         "reasons": [
           {
-            "code": "POC_AVAILABLE",
-            "points": 10
+            "code": "CVSS_CRITICAL",
+            "points": 20
           },
+          {
+            "code": "RECENTLY_PUBLISHED",
+            "points": 8
+          }
+        ]
+      },
+      "facts": {
+        "cve": "CVE-2026-151106",
+        "vendor": "BlackVue",
+        "product": "K970X Plus",
+        "title": null,
+        "description": "A flaw has been found in BlackVue K970X Plus 1.003. This issue affects the function main of the file /res/System/www/blackvue_log.cgi of the component Boa CGI. Executing a manipulation of the argument path can lead to stack-based buffer overflow. The attack can be launched remotely. The exploit has been published and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+        "cvss": {
+          "version": "4.0",
+          "score": 9.3,
+          "severity": "CRITICAL",
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+          "source": "cna@vuldb.com",
+          "type": "Secondary"
+        },
+        "epss": null,
+        "epss_percentile": null,
+        "cisa_kev": {
+          "listed": false
+        },
+        "exploitation_status": {
+          "status": "unconfirmed",
+          "source": null,
+          "ssvc": null
+        },
+        "published_time": "2026-12-14T12:17:45.853",
+        "updated_time": "2026-12-14T12:17:46.083",
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151106",
+        "source_type": [
+          "nvd"
+        ],
+        "cwes": [
+          "CWE-119",
+          "CWE-121"
+        ],
+        "provenance": {
+          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-151106",
+          "cisa_kev": null,
+          "epss": null
+        }
+      }
+    },
+    {
+      "cve": "CVE-2026-151105",
+      "events": [
+        {
+          "type": "NEW_CVE",
+          "from": null,
+          "to": "2026-12-14T11:19:38.390"
+        }
+      ],
+      "risk": {
+        "score": 28,
+        "priority": "WATCH",
+        "reasons": [
+          {
+            "code": "CVSS_CRITICAL",
+            "points": 20
+          },
+          {
+            "code": "RECENTLY_PUBLISHED",
+            "points": 8
+          }
+        ]
+      },
+      "facts": {
+        "cve": "CVE-2026-151105",
+        "vendor": "Fanvil",
+        "product": "V64",
+        "title": null,
+        "description": "A vulnerability was detected in Fanvil V64 up to 2.12.17.7/2.12.26.1. This vulnerability affects unknown code of the component XGUI Embedded Web Server. Performing a manipulation results in os command injection. The attack can be initiated remotely. The exploit is now public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+        "cvss": {
+          "version": "4.0",
+          "score": 9.3,
+          "severity": "CRITICAL",
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+          "source": "cna@vuldb.com",
+          "type": "Secondary"
+        },
+        "epss": null,
+        "epss_percentile": null,
+        "cisa_kev": {
+          "listed": false
+        },
+        "exploitation_status": {
+          "status": "unconfirmed",
+          "source": null,
+          "ssvc": null
+        },
+        "published_time": "2026-12-14T11:19:38.390",
+        "updated_time": "2026-12-14T11:19:38.870",
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151105",
+        "source_type": [
+          "nvd"
+        ],
+        "cwes": [
+          "CWE-77",
+          "CWE-78"
+        ],
+        "provenance": {
+          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-151105",
+          "cisa_kev": null,
+          "epss": null
+        }
+      }
+    },
+    {
+      "cve": "CVE-2026-151104",
+      "events": [
+        {
+          "type": "NEW_CVE",
+          "from": null,
+          "to": "2026-12-14T11:19:37.933"
+        }
+      ],
+      "risk": {
+        "score": 28,
+        "priority": "WATCH",
+        "reasons": [
+          {
+            "code": "CVSS_CRITICAL",
+            "points": 20
+          },
+          {
+            "code": "RECENTLY_PUBLISHED",
+            "points": 8
+          }
+        ]
+      },
+      "facts": {
+        "cve": "CVE-2026-151104",
+        "vendor": "Fanvil",
+        "product": "i16S",
+        "title": null,
+        "description": "A security vulnerability has been detected in Fanvil i16S up to 2.12.19. This affects an unknown part of the file /customer/bin/I10V of the component Diagnostic Endpoint. Such manipulation leads to os command injection. It is possible to launch the attack remotely. The exploit has been disclosed publicly and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+        "cvss": {
+          "version": "4.0",
+          "score": 9.3,
+          "severity": "CRITICAL",
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+          "source": "cna@vuldb.com",
+          "type": "Secondary"
+        },
+        "epss": null,
+        "epss_percentile": null,
+        "cisa_kev": {
+          "listed": false
+        },
+        "exploitation_status": {
+          "status": "unconfirmed",
+          "source": null,
+          "ssvc": null
+        },
+        "published_time": "2026-12-14T11:19:37.933",
+        "updated_time": "2026-12-14T11:19:38.303",
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151104",
+        "source_type": [
+          "nvd"
+        ],
+        "cwes": [
+          "CWE-77",
+          "CWE-78"
+        ],
+        "provenance": {
+          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-151104",
+          "cisa_kev": null,
+          "epss": null
+        }
+      }
+    },
+    {
+      "cve": "CVE-2026-151064",
+      "events": [
+        {
+          "type": "NEW_CVE",
+          "from": null,
+          "to": "2026-12-13T16:17:48.297"
+        }
+      ],
+      "risk": {
+        "score": 28,
+        "priority": "WATCH",
+        "reasons": [
+          {
+            "code": "CVSS_CRITICAL",
+            "points": 20
+          },
+          {
+            "code": "RECENTLY_PUBLISHED",
+            "points": 8
+          }
+        ]
+      },
+      "facts": {
+        "cve": "CVE-2026-151064",
+        "vendor": "q2a",
+        "product": "question2answer",
+        "title": null,
+        "description": "Question2Answer through 1.8.8 contains a weak password recovery vulnerability that allows unauthenticated attackers to take over accounts by reusing the emailcode embedded in mailing unsubscribe links. Attackers holding a forwarded or intercepted unsubscribe link can submit the uncleared emailcode with the victim's handle to reset.php, setting a new password and logging in as the victim.",
+        "cvss": {
+          "version": "4.0",
+          "score": 9.1,
+          "severity": "CRITICAL",
+          "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+          "source": "disclosure@vulncheck.com",
+          "type": "Secondary"
+        },
+        "epss": 0.00477,
+        "epss_percentile": 0.42873,
+        "cisa_kev": {
+          "listed": false
+        },
+        "exploitation_status": {
+          "status": "unconfirmed",
+          "source": null,
+          "ssvc": null
+        },
+        "published_time": "2026-12-13T16:17:48.297",
+        "updated_time": "2026-12-13T16:17:48.297",
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151064",
+        "source_type": [
+          "nvd",
+          "first_epss"
+        ],
+        "cwes": [
+          "CWE-640"
+        ],
+        "provenance": {
+          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-151064",
+          "cisa_kev": null,
+          "epss": "https://api.first.org/data/v1/epss?cve=CVE-2026-151064"
+        }
+      }
+    },
+    {
+      "cve": "CVE-2026-150795",
+      "events": [
+        {
+          "type": "NEW_CVE",
+          "from": null,
+          "to": "2026-12-14T05:19:35.413"
+        }
+      ],
+      "risk": {
+        "score": 28,
+        "priority": "WATCH",
+        "reasons": [
+          {
+            "code": "CVSS_CRITICAL",
+            "points": 20
+          },
+          {
+            "code": "RECENTLY_PUBLISHED",
+            "points": 8
+          }
+        ]
+      },
+      "facts": {
+        "cve": "CVE-2026-150795",
+        "vendor": "TOTOLINK",
+        "product": "A950RG",
+        "title": null,
+        "description": "A vulnerability was found in TOTOLINK A950RG 4.1.2cu.5204_B20210112/4.1.2cu.5268_B20221104. This affects an unknown function of the file /bin/cste_sub. The manipulation results in stack-based buffer overflow. The attack can be executed remotely. The exploit has been made public and could be used.",
+        "cvss": {
+          "version": "4.0",
+          "score": 9.3,
+          "severity": "CRITICAL",
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+          "source": "cna@vuldb.com",
+          "type": "Secondary"
+        },
+        "epss": 0.01021,
+        "epss_percentile": 0.65042,
+        "cisa_kev": {
+          "listed": false
+        },
+        "exploitation_status": {
+          "status": "unconfirmed",
+          "source": null,
+          "ssvc": null
+        },
+        "published_time": "2026-12-14T05:19:35.413",
+        "updated_time": "2026-12-14T05:19:36.203",
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150795",
+        "source_type": [
+          "nvd",
+          "first_epss"
+        ],
+        "cwes": [
+          "CWE-119",
+          "CWE-121"
+        ],
+        "provenance": {
+          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-150795",
+          "cisa_kev": null,
+          "epss": "https://api.first.org/data/v1/epss?cve=CVE-2026-150795"
+        }
+      }
+    },
+    {
+      "cve": "CVE-2026-145515",
+      "events": [
+        {
+          "type": "NEW_CVE",
+          "from": null,
+          "to": "2026-12-14T13:17:50.913"
+        }
+      ],
+      "risk": {
+        "score": 28,
+        "priority": "WATCH",
+        "reasons": [
+          {
+            "code": "CVSS_CRITICAL",
+            "points": 20
+          },
+          {
+            "code": "RECENTLY_PUBLISHED",
+            "points": 8
+          }
+        ]
+      },
+      "facts": {
+        "cve": "CVE-2026-145515",
+        "vendor": "fabrikar.com",
+        "product": "Fabrik extension for Joomla",
+        "title": null,
+        "description": "Joomla Extension - fabrikar.com - Privilege escalation via Juser plugin in Fabrik 1.0.0-4.7.9 - The Juser form plugin did not properly validate submitted input, allowing a newly registered user to obtain administrator privileges.",
+        "cvss": {
+          "version": "4.0",
+          "score": 9.2,
+          "severity": "CRITICAL",
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+          "source": "security@joomla.org",
+          "type": "Secondary"
+        },
+        "epss": null,
+        "epss_percentile": null,
+        "cisa_kev": {
+          "listed": false
+        },
+        "exploitation_status": {
+          "status": "unconfirmed",
+          "source": null,
+          "ssvc": null
+        },
+        "published_time": "2026-12-14T13:17:50.913",
+        "updated_time": "2026-12-14T13:17:50.913",
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145515",
+        "source_type": [
+          "nvd"
+        ],
+        "cwes": [
+          "CWE-915"
+        ],
+        "provenance": {
+          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-145515",
+          "cisa_kev": null,
+          "epss": null
+        }
+      }
+    },
+    {
+      "cve": "CVE-2026-145514",
+      "events": [
+        {
+          "type": "NEW_CVE",
+          "from": null,
+          "to": "2026-12-14T13:17:50.800"
+        }
+      ],
+      "risk": {
+        "score": 28,
+        "priority": "WATCH",
+        "reasons": [
+          {
+            "code": "CVSS_CRITICAL",
+            "points": 20
+          },
+          {
+            "code": "RECENTLY_PUBLISHED",
+            "points": 8
+          }
+        ]
+      },
+      "facts": {
+        "cve": "CVE-2026-145514",
+        "vendor": "fabrikar.com",
+        "product": "Fabrik extension for Joomla",
+        "title": null,
+        "description": "Joomla Extension - fabrikar.com - Unauthenticated SQL injection in form and list processing in Fabrik 1.0.0-4.7.9, 5.0.0-5.5.0 - User-controlled values were inserted into SQL statements during form and list processing without proper escaping, allowing unauthenticated users to read or modify database content.",
+        "cvss": {
+          "version": "4.0",
+          "score": 9.2,
+          "severity": "CRITICAL",
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+          "source": "security@joomla.org",
+          "type": "Secondary"
+        },
+        "epss": null,
+        "epss_percentile": null,
+        "cisa_kev": {
+          "listed": false
+        },
+        "exploitation_status": {
+          "status": "unconfirmed",
+          "source": null,
+          "ssvc": null
+        },
+        "published_time": "2026-12-14T13:17:50.800",
+        "updated_time": "2026-12-14T13:17:50.800",
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145514",
+        "source_type": [
+          "nvd"
+        ],
+        "cwes": [
+          "CWE-89"
+        ],
+        "provenance": {
+          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-145514",
+          "cisa_kev": null,
+          "epss": null
+        }
+      }
+    },
+    {
+      "cve": "CVE-2026-144899",
+      "events": [
+        {
+          "type": "NEW_CVE",
+          "from": null,
+          "to": "2026-12-14T13:17:49.513"
+        }
+      ],
+      "risk": {
+        "score": 28,
+        "priority": "WATCH",
+        "reasons": [
+          {
+            "code": "CVSS_CRITICAL",
+            "points": 20
+          },
+          {
+            "code": "RECENTLY_PUBLISHED",
+            "points": 8
+          }
+        ]
+      },
+      "facts": {
+        "cve": "CVE-2026-144899",
+        "vendor": "NACEX",
+        "product": "NACEX module for PrestaShop",
+        "title": null,
+        "description": "Exposure of sensitive information in the log files of the NACEX module for PrestaShop. The module stores NACEX service login credentials in plain text in these files, together with customers' contact and delivery details, order references and error messages. An unauthenticated remote attacker could access these files and obtain their contents.",
+        "cvss": {
+          "version": "4.0",
+          "score": 9.2,
+          "severity": "CRITICAL",
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:H/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+          "source": "cve-coordination@incibe.es",
+          "type": "Secondary"
+        },
+        "epss": null,
+        "epss_percentile": null,
+        "cisa_kev": {
+          "listed": false
+        },
+        "exploitation_status": {
+          "status": "unconfirmed",
+          "source": null,
+          "ssvc": null
+        },
+        "published_time": "2026-12-14T13:17:49.513",
+        "updated_time": "2026-12-14T13:17:49.513",
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144899",
+        "source_type": [
+          "nvd"
+        ],
+        "cwes": [
+          "CWE-532"
+        ],
+        "provenance": {
+          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-144899",
+          "cisa_kev": null,
+          "epss": null
+        }
+      }
+    },
+    {
+      "cve": "CVE-2026-142142",
+      "events": [
+        {
+          "type": "NEW_CVE",
+          "from": null,
+          "to": "2026-12-14T13:17:48.880"
+        }
+      ],
+      "risk": {
+        "score": 28,
+        "priority": "WATCH",
+        "reasons": [
+          {
+            "code": "CVSS_CRITICAL",
+            "points": 20
+          },
+          {
+            "code": "RECENTLY_PUBLISHED",
+            "points": 8
+          }
+        ]
+      },
+      "facts": {
+        "cve": "CVE-2026-142142",
+        "vendor": "fabrikar.com",
+        "product": "Fabrik extension for Joomla",
+        "title": null,
+        "description": "Joomla Extension - fabrikar.com - Remote code execution via user placeholders in evaluated templates in Fabrik 1.0.0-4.7.9, 5.0.0-5.5.0 - User placeholders such as {$my->name} were inserted into evaluated PHP and SQL templates without escaping, allowing a registered user to execute arbitrary PHP code by setting a crafted display name if an administrator uses such a placeholder in an evaluated template.",
+        "cvss": {
+          "version": "4.0",
+          "score": 9.0,
+          "severity": "CRITICAL",
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+          "source": "security@joomla.org",
+          "type": "Secondary"
+        },
+        "epss": null,
+        "epss_percentile": null,
+        "cisa_kev": {
+          "listed": false
+        },
+        "exploitation_status": {
+          "status": "unconfirmed",
+          "source": null,
+          "ssvc": null
+        },
+        "published_time": "2026-12-14T13:17:48.880",
+        "updated_time": "2026-12-14T13:17:48.880",
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142142",
+        "source_type": [
+          "nvd"
+        ],
+        "cwes": [
+          "CWE-95"
+        ],
+        "provenance": {
+          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-142142",
+          "cisa_kev": null,
+          "epss": null
+        }
+      }
+    },
+    {
+      "cve": "CVE-2026-121015",
+      "events": [
+        {
+          "type": "NEW_CVE",
+          "from": null,
+          "to": "2026-12-14T11:19:04.173"
+        }
+      ],
+      "risk": {
+        "score": 28,
+        "priority": "WATCH",
+        "reasons": [
+          {
+            "code": "CVSS_CRITICAL",
+            "points": 20
+          },
+          {
+            "code": "RECENTLY_PUBLISHED",
+            "points": 8
+          }
+        ]
+      },
+      "facts": {
+        "cve": "CVE-2026-121015",
+        "vendor": "Shiptimize",
+        "product": "Shiptimize for WooCommerce",
+        "title": null,
+        "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Shiptimize Shiptimize for WooCommerce shiptimize-for-woocommerce allows Blind SQL Injection.This issue affects Shiptimize for WooCommerce: from n/a through 3.1.86.",
+        "cvss": {
+          "version": "3.1",
+          "score": 9.3,
+          "severity": "CRITICAL",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:L",
+          "source": "audit@patchstack.com",
+          "type": "Secondary"
+        },
+        "epss": null,
+        "epss_percentile": null,
+        "cisa_kev": {
+          "listed": false
+        },
+        "exploitation_status": {
+          "status": "unconfirmed",
+          "source": null,
+          "ssvc": null
+        },
+        "published_time": "2026-12-14T11:19:04.173",
+        "updated_time": "2026-12-14T11:19:04.443",
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121015",
+        "source_type": [
+          "nvd"
+        ],
+        "cwes": [
+          "CWE-89"
+        ],
+        "provenance": {
+          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-121015",
+          "cisa_kev": null,
+          "epss": null
+        }
+      }
+    },
+    {
+      "cve": "CVE-2026-150724",
+      "events": [
+        {
+          "type": "NEW_CVE",
+          "from": null,
+          "to": "2026-12-13T16:17:47.020"
+        }
+      ],
+      "risk": {
+        "score": 20,
+        "priority": "WATCH",
+        "reasons": [
           {
             "code": "CVSS_HIGH",
             "points": 12
           },
           {
-            "code": "DELTA_CVSS_INCREASE",
+            "code": "RECENTLY_PUBLISHED",
             "points": 8
           }
         ]
       },
       "facts": {
-        "cve": "CVE-2026-148855",
-        "vendor": "openemr",
-        "product": "openemr",
+        "cve": "CVE-2026-150724",
+        "vendor": "D-Link",
+        "product": "E15",
         "title": null,
-        "description": "OpenEMR before 8.6.0 contains a path traversal vulnerability in QrdaReportController::downloadQrdaIAsZip that allows authenticated users with send_to_hie permission to manipulate file paths via report_measures[] measure IDs. Attackers can POST ../ sequences to the QRDA download action to create directories, delete files in web-writable directories, and write PHI-containing XML to web-accessible locations.",
+        "description": "A vulnerability was determined in D-Link E15 1.20. This vulnerability affects the function nf_handle_time of the file /bin/httpd of the component DHMAPI. This manipulation of the argument NTPServer causes os command injection. Remote exploitation of the attack is possible. The exploit has been publicly disclosed and may be utilized.",
         "cvss": {
           "version": "4.0",
-          "score": 7.2,
+          "score": 8.5,
           "severity": "HIGH",
-          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-          "source": "disclosure@vulncheck.com",
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+          "source": "cna@vuldb.com",
           "type": "Secondary"
         },
-        "epss": 0.01162,
-        "epss_percentile": 0.68741,
+        "epss": 0.03605,
+        "epss_percentile": 0.90065,
         "cisa_kev": {
           "listed": false
         },
         "exploitation_status": {
-          "status": "poc",
-          "source": "nvd_ssvc",
-          "ssvc": {
-            "exploitation": "poc",
-            "automatable": "no",
-            "technical_impact": "partial",
-            "timestamp": "2026-12-10T17:20:22.831284Z",
-            "role": "CISA Coordinator",
-            "version": "2.0.3"
-          }
+          "status": "unconfirmed",
+          "source": null,
+          "ssvc": null
         },
-        "published_time": "2026-12-09T20:24:28.967",
-        "updated_time": "2026-12-12T17:19:19.217",
-        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-148855",
+        "published_time": "2026-12-13T16:17:47.020",
+        "updated_time": "2026-12-13T16:17:47.250",
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150724",
         "source_type": [
           "nvd",
           "first_epss"
         ],
         "cwes": [
-          "CWE-22"
+          "CWE-77",
+          "CWE-78"
         ],
         "provenance": {
-          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-148855",
+          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-150724",
           "cisa_kev": null,
-          "epss": "https://api.first.org/data/v1/epss?cve=CVE-2026-148855"
-        }
-      }
-    },
-    {
-      "cve": "CVE-2026-147644",
-      "events": [
-        {
-          "type": "CVSS_CHANGED",
-          "from": 6.9,
-          "to": 2.4,
-          "delta": -4.5
-        }
-      ],
-      "risk": {
-        "score": 10,
-        "priority": "WATCH",
-        "reasons": [
-          {
-            "code": "POC_AVAILABLE",
-            "points": 10
-          }
-        ]
-      },
-      "facts": {
-        "cve": "CVE-2026-147644",
-        "vendor": "GitoxideLabs",
-        "product": "gitoxide",
-        "title": null,
-        "description": "gitoxide gix before 0.91.0 contains a trust bypass vulnerability that allows local attackers to override security-sensitive settings under Trust::Reduced by bypassing filter_config_section(). Attackers controlling a repository's .git/config can override core.symlinks, force submodules active, change fetch.recurseSubmodules, or set diff.ignoreSubmodules to hide modified submodule content from status.",
-        "cvss": {
-          "version": "4.0",
-          "score": 2.4,
-          "severity": "LOW",
-          "vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:P/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-          "source": "disclosure@vulncheck.com",
-          "type": "Secondary"
-        },
-        "epss": 0.00174,
-        "epss_percentile": 0.06928,
-        "cisa_kev": {
-          "listed": false
-        },
-        "exploitation_status": {
-          "status": "poc",
-          "source": "nvd_ssvc",
-          "ssvc": {
-            "exploitation": "poc",
-            "automatable": "no",
-            "technical_impact": "partial",
-            "timestamp": "2026-12-09T14:58:32.307010Z",
-            "role": "CISA Coordinator",
-            "version": "2.0.3"
-          }
-        },
-        "published_time": "2026-12-09T07:22:35.360",
-        "updated_time": "2026-12-12T17:19:18.840",
-        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147644",
-        "source_type": [
-          "nvd",
-          "first_epss"
-        ],
-        "cwes": [
-          "CWE-349"
-        ],
-        "provenance": {
-          "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-147644",
-          "cisa_kev": null,
-          "epss": "https://api.first.org/data/v1/epss?cve=CVE-2026-147644"
+          "epss": "https://api.first.org/data/v1/epss?cve=CVE-2026-150724"
         }
       }
     }
