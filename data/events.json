@@ -1,11 +1,11 @@
 {
   "schema_version": "1.1-security-events",
-  "generated_at": "2026-12-17T06:48:54.111764+00:00",
+  "generated_at": "2026-12-18T06:03:32.103169+00:00",
   "selection": {
     "window_days": 7,
     "max_items": 20,
     "rule": "Homepage events come from current RSS/advisory sources. CVEs are shown only when the source article/advisory mentions them.",
-    "tracked_cve_count": 88
+    "tracked_cve_count": 137
   },
   "sources": [
     {
@@ -33,12 +33,35 @@
     "fetched_entries": 65,
     "included_items": 20,
     "linked_cve_items": 20,
-    "matched_intelligence_items": 9,
+    "matched_intelligence_items": 10,
     "successful_sources": 4,
     "source_errors": [],
-    "preserved_translations": 14
+    "preserved_translations": 4
   },
   "items": [
+    {
+      "id": "00298a31d02f46a7",
+      "event_type": "ACTIVE_EXPLOITATION",
+      "priority": "CRITICAL",
+      "published_at": "2026-12-17T12:00:00+00:00",
+      "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+      "summary": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-133146 Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability CVE-2026-151754 Barracuda Email Security Gateway OS Command Injection Vulnerability CVE-2026-154269 Drupal Core Missing Authorizati...",
+      "source_name": "CISA Advisories",
+      "source_type": "official_advisory",
+      "source_url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+      "related_cves": [
+        "CVE-2026-133146",
+        "CVE-2026-151754",
+        "CVE-2026-154269"
+      ],
+      "matched_intelligence_cves": [
+        "CVE-2026-133146",
+        "CVE-2026-151754",
+        "CVE-2026-154269"
+      ],
+      "score": 121,
+      "cve_evidence": "source_title_or_summary"
+    },
     {
       "id": "5d490b5b0726077f",
       "event_type": "ACTIVE_EXPLOITATION",
@@ -74,56 +97,72 @@
         "CVE-2026-86934"
       ],
       "matched_intelligence_cves": [
-        "CVE-2022-0342",
-        "CVE-2022-26771",
-        "CVE-2022-32793",
         "CVE-2023-45648",
-        "CVE-2024-25608",
-        "CVE-2024-3157",
         "CVE-2024-37152",
-        "CVE-2024-38474",
-        "CVE-2025-29927",
-        "CVE-2025-4123",
         "CVE-2025-4388",
-        "CVE-2025-4576",
-        "CVE-2025-46337",
-        "CVE-2025-54249",
-        "CVE-2026-120017",
-        "CVE-2026-131524",
-        "CVE-2026-142383",
-        "CVE-2026-145705",
-        "CVE-2026-41225",
-        "CVE-2026-58072",
-        "CVE-2026-58073",
-        "CVE-2026-86934"
+        "CVE-2025-54249"
       ],
-      "score": 121,
+      "score": 119,
       "cve_evidence": "source_title_or_summary",
       "title_zh": "CISA 將 22 個已遭利用的漏洞加入目錄",
       "summary_zh": "CISA 根據已遭積極利用的證據，在其已知已遭利用漏洞（KEV）目錄中新增了 22 個新漏洞。其中包括 CVE-2022-0342 Zyxel 多款防火牆身分驗證不當漏洞、CVE-2022-26771 Apple 多款產品邊界外寫入漏洞、CVE-2022-32793 Apple 多款產品邊界外寫入漏洞……"
     },
     {
-      "id": "3e6b682001d0a82b",
-      "event_type": "ACTIVE_EXPLOITATION",
+      "id": "ca265c59c926456f",
+      "event_type": "RANSOMWARE",
       "priority": "CRITICAL",
-      "published_at": "2026-12-16T15:28:51+00:00",
-      "title": "CISA warns of critical VMware vCenter Server flaw exploited in attacks",
-      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) is warning that attackers are exploiting two critical vulnerabilities in VMware vCenter Server and ONLYOFFICE Workspace to gain unauthenticated access and execute arbitrary commands. [...]",
+      "published_at": "2026-12-17T15:01:11+00:00",
+      "title": "NemesIIS exploitation: From reconnaissance to ransomware",
+      "summary": "NemesIIS attacks have escalated from reconnaissance to ransomware deployment, highlighting the risks of returning compromised IIS servers to service. ThreatLocker examines how organizations can investigate potential compromises, verify patches, and limit the impact of exploitation. [...]",
       "source_name": "BleepingComputer",
       "source_type": "security_media",
-      "source_url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-vmware-vcenter-server-flaw-exploited-in-attacks/",
+      "source_url": "https://www.bleepingcomputer.com/news/security/nemesiis-exploitation-from-reconnaissance-to-ransomware/",
       "related_cves": [
-        "CVE-2026-123903",
-        "CVE-2026-142119"
+        "CVE-2026-105519",
+        "CVE-2026-142748"
       ],
-      "matched_intelligence_cves": [
-        "CVE-2026-123903",
-        "CVE-2026-142119"
+      "matched_intelligence_cves": [],
+      "score": 111,
+      "cve_evidence": "source_article"
+    },
+    {
+      "id": "16149837b78154fc",
+      "event_type": "ACTIVE_EXPLOITATION",
+      "priority": "CRITICAL",
+      "published_at": "2026-12-17T11:19:46+00:00",
+      "title": "Microsoft: Windows IIS2Bleed flaw now exploited in attacks",
+      "summary": "Microsoft warned customers on Wednesday that attackers are now exploiting a high-severity flaw recently patched in the Windows HTTP.sys kernel driver. [...]",
+      "source_name": "BleepingComputer",
+      "source_type": "security_media",
+      "source_url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-flags-windows-iis2bleed-flaw-as-actively-exploited/",
+      "related_cves": [
+        "CVE-2026-142748",
+        "CVE-2026-145705"
       ],
-      "score": 116,
-      "cve_evidence": "source_article",
-      "title_zh": "CISA 警告 VMware vCenter Server 關鍵漏洞已遭用於攻擊",
-      "summary_zh": "美國網路安全暨基礎設施安全局（CISA）發出警告，指出攻擊者正在利用 VMware vCenter Server 和 ONLYOFFICE Workspace 中的兩個關鍵漏洞，以取得未經身分驗證的存取權限並執行任意命令。[...]"
+      "matched_intelligence_cves": [],
+      "score": 106,
+      "cve_evidence": "source_article"
+    },
+    {
+      "id": "a2cbd62e0927b59a",
+      "event_type": "ACTIVE_EXPLOITATION",
+      "priority": "CRITICAL",
+      "published_at": "2026-12-17T10:37:49+00:00",
+      "title": "Code Execution Flaw in Cisco Firewalls Exploited in Attacks",
+      "summary": "CVE-2026-131524 allows remote attackers to execute code with root privileges on ASA and FTD firewall appliances. The post Code Execution Flaw in Cisco Firewalls Exploited in Attacks appeared first on SecurityWeek .",
+      "source_name": "SecurityWeek",
+      "source_type": "security_media",
+      "source_url": "https://www.securityweek.com/code-execution-flaw-in-cisco-firewalls-exploited-in-attacks/",
+      "related_cves": [
+        "CVE-2026-131524",
+        "CVE-2026-131525",
+        "CVE-2026-131526",
+        "CVE-2026-131527",
+        "CVE-2026-131529"
+      ],
+      "matched_intelligence_cves": [],
+      "score": 106,
+      "cve_evidence": "source_title_or_summary"
     },
     {
       "id": "4c54a2c7e8508ba1",
@@ -139,120 +178,75 @@
         "CVE-2026-123903",
         "CVE-2026-142119"
       ],
-      "matched_intelligence_cves": [
-        "CVE-2026-123903",
-        "CVE-2026-142119"
-      ],
-      "score": 114,
+      "matched_intelligence_cves": [],
+      "score": 102,
       "cve_evidence": "source_title_or_summary",
       "title_zh": "CISA 將兩個已知遭利用的漏洞加入目錄",
       "summary_zh": "CISA 根據積極利用的證據，在其已知遭利用漏洞 (KEV) 目錄中新增了兩個新漏洞：CVE-2026-123903 Broadcom VMware vCenter Server 身份驗證不當漏洞，以及 CVE-2026-142119 ONLYOFFICE Workspace 資料真實性驗證不足漏洞。這些類型的漏洞是..."
     },
     {
-      "id": "066f79af961a4047",
-      "event_type": "ACTIVE_EXPLOITATION",
+      "id": "0b800e6a66f8298d",
+      "event_type": "THREAT_ACTIVITY",
       "priority": "CRITICAL",
-      "published_at": "2026-12-16T19:04:36+00:00",
-      "title": "Cisco warns of max severity ASA, FTD firewall flaw exploited in attacks",
-      "summary": "Cisco is warning of a maximum-severity remote code execution vulnerability in its Secure Firewall ASA and FTD software that is being actively exploited and could allow hackers to take complete control of affected devices. [...]",
-      "source_name": "BleepingComputer",
-      "source_type": "security_media",
-      "source_url": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/",
-      "related_cves": [
-        "CVE-2026-131524"
-      ],
-      "matched_intelligence_cves": [
-        "CVE-2026-131524"
-      ],
-      "score": 112,
-      "cve_evidence": "source_article",
-      "title_zh": "思科警告 ASA 與 FTD 防火牆最高嚴重度漏洞已被用於攻擊",
-      "summary_zh": "思科（Cisco）針對其 Secure Firewall ASA 和 FTD 軟體中一項最高嚴重度的遠端執行程式碼漏洞發出警告，該漏洞正遭積極利用，可能允許駭客完全控制受影響的裝置。[...]"
-    },
-    {
-      "id": "c27df993569ae216",
-      "event_type": "ACTIVE_EXPLOITATION",
-      "priority": "CRITICAL",
-      "published_at": "2026-12-16T11:18:31+00:00",
-      "title": "Max-Severity SAP NetWeaver Vulnerability Exploited in Attacks",
-      "summary": "CVE-2026-120017 is a missing authentication bug that could allow unauthenticated attackers to fully compromise vulnerable systems. The post Max-Severity SAP NetWeaver Vulnerability Exploited in Attacks appeared first on SecurityWeek .",
-      "source_name": "SecurityWeek",
-      "source_type": "security_media",
-      "source_url": "https://www.securityweek.com/max-severity-sap-netweaver-vulnerability-exploited-in-attacks/",
-      "related_cves": [
-        "CVE-2026-120017"
-      ],
-      "matched_intelligence_cves": [
-        "CVE-2026-120017"
-      ],
-      "score": 111,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "最高嚴重性 SAP NetWeaver 漏洞在攻擊中遭利用",
-      "summary_zh": "CVE-2026-120017 是一個缺失身份驗證的漏洞，可能允許未經身份驗證的攻擊者完全入侵受影響的系統。這篇《Max-Severity SAP NetWeaver Vulnerability Exploited in Attacks》文章首次出現在 SecurityWeek。"
-    },
-    {
-      "id": "d9320b9b5204e122",
-      "event_type": "ACTIVE_EXPLOITATION",
-      "priority": "CRITICAL",
-      "published_at": "2026-12-16T09:30:43+00:00",
-      "title": "CISA Urges Immediate Patching of OnlyOffice Flaw Exploited as Zero-Day",
-      "summary": "The critical vulnerability allows remote, unauthenticated attackers to execute arbitrary commands. The post CISA Urges Immediate Patching of OnlyOffice Flaw Exploited as Zero-Day appeared first on SecurityWeek .",
-      "source_name": "SecurityWeek",
-      "source_type": "security_media",
-      "source_url": "https://www.securityweek.com/cisa-urges-immediate-patching-of-onlyoffice-flaw-exploited-as-zero-day/",
-      "related_cves": [
-        "CVE-2026-142119"
-      ],
-      "matched_intelligence_cves": [
-        "CVE-2026-142119"
-      ],
-      "score": 111,
-      "cve_evidence": "source_article",
-      "title_zh": "CISA 呼籲立即修補做為零日漏洞遭利用的 OnlyOffice 漏洞",
-      "summary_zh": "該重大漏洞允許遠端且未經身份驗證的攻擊者執行任意命令。這篇《CISA Urges Immediate Patching of OnlyOffice Flaw Exploited as Zero-Day》文章首次出現在 SecurityWeek。"
-    },
-    {
-      "id": "acb43ccfffaa77ff",
-      "event_type": "RANSOMWARE",
-      "priority": "CRITICAL",
-      "published_at": "2026-12-16T08:29:14+00:00",
-      "title": "CISA: Ransomware gangs now exploiting VMware auth bypass flaw",
-      "summary": "Ransomware gangs are now actively exploiting a VMware Tools authentication bypass flaw, the US Cybersecurity and Infrastructure Security Agency (CISA) warned on Tuesday. [...]",
-      "source_name": "BleepingComputer",
-      "source_type": "security_media",
-      "source_url": "https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/",
-      "related_cves": [
-        "CVE-2023-20867",
-        "CVE-2023-34048",
-        "CVE-2026-123890",
-        "CVE-2026-59310"
-      ],
-      "matched_intelligence_cves": [],
-      "score": 111,
-      "cve_evidence": "source_article",
-      "title_zh": "CISA：勒索軟體集團現正利用 VMware 驗證繞過漏洞",
-      "summary_zh": "美國網路安全暨基礎設施安全局 (CISA) 於週二警告，勒索軟體集團目前正在積極利用 VMware Tools 的驗證繞過漏洞。[...]"
-    },
-    {
-      "id": "747319368ff03fcd",
-      "event_type": "ACTIVE_EXPLOITATION",
-      "priority": "CRITICAL",
-      "published_at": "2026-12-11T12:00:00+00:00",
-      "title": "CISA Adds One Known Exploited Vulnerability to Catalog",
-      "summary": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-140097 Vite Improper Encoding or Escaping of Output Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal enterprise. Binding Ope...",
+      "published_at": "2026-12-17T12:00:00+00:00",
+      "title": "Tycon Systems TPDIN-SC48-20",
+      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to operate relays and port power without authorization, disclose stored credentials, cause a denial-of-service condition, and execute arbitrary code. The following versions of Tycon Systems TPDIN-SC48-20 are affected: TPDIN-SC48-20 V3 (switch board firmware) >=All v...",
       "source_name": "CISA Advisories",
       "source_type": "official_advisory",
-      "source_url": "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog",
+      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-09",
       "related_cves": [
-        "CVE-2026-140097"
+        "CVE-2026-149932",
+        "CVE-2026-149933",
+        "CVE-2026-149934",
+        "CVE-2026-149935",
+        "CVE-2026-149936",
+        "CVE-2026-149937"
       ],
       "matched_intelligence_cves": [
-        "CVE-2026-140097"
+        "CVE-2026-149932",
+        "CVE-2026-149933",
+        "CVE-2026-149934",
+        "CVE-2026-149936"
       ],
       "score": 101,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "CISA 將一項已知被利用的漏洞新增至目錄",
-      "summary_zh": "CISA 根據活躍利用的證據，在其已知被利用漏洞（KEV）目錄中新增了一項新漏洞。CVE-2026-140097 Vite 輸出編碼或轉義不當漏洞。此類漏洞是惡意網路攻擊者的常見攻擊向量，並對聯邦企業構成重大風險。約束性操作..."
+      "cve_evidence": "source_title_or_summary"
+    },
+    {
+      "id": "53ccede5130ce8b5",
+      "event_type": "VULNERABILITY_NEWS",
+      "priority": "CRITICAL",
+      "published_at": "2026-12-17T16:38:25+00:00",
+      "title": "PHP fixes two critical RCE flaws in Apache mod_php",
+      "summary": "The PHP development team has released security updates for multiple vulnerabilities, including two critical flaws that could allow unauthenticated attackers to remotely execute code on Apache web servers. [...]",
+      "source_name": "BleepingComputer",
+      "source_type": "security_media",
+      "source_url": "https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/",
+      "related_cves": [
+        "CVE-2024-8928",
+        "CVE-2026-128988",
+        "CVE-2026-150185",
+        "CVE-2026-150387",
+        "CVE-2026-150630",
+        "CVE-2026-150690",
+        "CVE-2026-150691",
+        "CVE-2026-150728",
+        "CVE-2026-150739",
+        "CVE-2026-151055",
+        "CVE-2026-151056",
+        "CVE-2026-151070",
+        "CVE-2026-151083",
+        "CVE-2026-151112",
+        "CVE-2026-151113"
+      ],
+      "matched_intelligence_cves": [
+        "CVE-2026-128988",
+        "CVE-2026-150630",
+        "CVE-2026-150691",
+        "CVE-2026-151070",
+        "CVE-2026-151113"
+      ],
+      "score": 96,
+      "cve_evidence": "source_article"
     },
     {
       "id": "9fa8a75a384ef94d",
@@ -268,138 +262,210 @@
         "CVE-2026-142748"
       ],
       "matched_intelligence_cves": [],
-      "score": 97,
+      "score": 95,
       "cve_evidence": "source_article",
       "title_zh": "美國司法部在 AI 駭客攻擊浪潮中確認遭受網路攻擊",
       "summary_zh": "美國司法部（DOJ）正在調查一起資料外洩事件。駭客在一場利用關鍵 NemesIIS 漏洞的 AI 驅動網路攻擊中，入侵了該部門的緊急通訊系統。[...]"
     },
     {
-      "id": "507423f05a0cbf79",
-      "event_type": "ACTIVE_EXPLOITATION",
+      "id": "0ff84fed05edda26",
+      "event_type": "THREAT_ACTIVITY",
       "priority": "CRITICAL",
-      "published_at": "2026-12-10T12:00:00+00:00",
-      "title": "Critical Vulnerabilities Impacting ASP.NET and .NET Framework Require Immediate Patching",
-      "summary": "Update December 14, 2026: CISA has updated this Alert to include new guidance from Microsoft on the exploitation of these vulnerabilities and steps to take if compromised. Update December 11, 2026 : CISA has updated this Alert to include CVE-2026-105519 and reflect its addition to the Known Exploited Vulnerabilities (KEV) Catalog on Dec. 10, 2026. Purpose...",
+      "published_at": "2026-12-17T12:00:00+00:00",
+      "title": "DPS Telecom NetGuardian832-G5",
+      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to take full control of the device. The following versions of DPS Telecom NetGuardian832-G5 are affected: NetGuardian832-G5 >=v5.0B|<=v5.6I.0093 (CVE-2026-134590, CVE-2026-134906, CVE-2026-134911, CVE-2026-140328, CVE-2026-140438, CVE-2026-140439, CVE-2026-141678, C...",
       "source_name": "CISA Advisories",
       "source_type": "official_advisory",
-      "source_url": "https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerabilities-impacting-aspnet-and-net-framework-require-immediate-patching",
+      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-02",
       "related_cves": [
-        "CVE-2026-105519",
-        "CVE-2026-142748"
-      ],
-      "matched_intelligence_cves": [],
-      "score": 95,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "影響 ASP.NET 與 .NET Framework 的重大漏洞需要立即修補",
-      "summary_zh": "2026 年 12 月 14 日更新：CISA 已更新此警報，納入 Microsoft 針對這些漏洞利用情況的新指引，以及受受害者遭入侵時應採取的步驟。2026 年 12 月 11 日更新：CISA 已更新此警報，納入 CVE-2026-105519 並反映其於 2026 年 12 月 10 日新增至已知被利用漏洞（KEV）目錄的情況。目的..."
-    },
-    {
-      "id": "f01c21f5df2ef604",
-      "event_type": "THREAT_ACTIVITY",
-      "priority": "CRITICAL",
-      "published_at": "2026-12-16T20:42:34+00:00",
-      "title": "Hackers exploit critical FortiWeb flaw to create rogue admin accounts",
-      "summary": "Hackers are exploiting a critical Fortinet FortiWeb authentication bypass vulnerability to create backdoor administrator accounts, steal device configurations, and gain access to internal applications. [...]",
-      "source_name": "BleepingComputer",
-      "source_type": "security_media",
-      "source_url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
-      "related_cves": [
-        "CVE-2026-142383"
+        "CVE-2026-134590",
+        "CVE-2026-134906",
+        "CVE-2026-134911",
+        "CVE-2026-140328",
+        "CVE-2026-140438",
+        "CVE-2026-140439",
+        "CVE-2026-141678",
+        "CVE-2026-144494",
+        "CVE-2026-144495",
+        "CVE-2026-146742",
+        "CVE-2026-146745",
+        "CVE-2026-146852",
+        "CVE-2026-147462",
+        "CVE-2026-147468",
+        "CVE-2026-147469",
+        "CVE-2026-149190"
       ],
       "matched_intelligence_cves": [
-        "CVE-2026-142383"
-      ],
-      "score": 92,
-      "cve_evidence": "source_article",
-      "title_zh": "駭客利用 FortiWeb 關鍵漏洞建立流氓管理員帳號",
-      "summary_zh": "駭客正在利用一個 Fortinet FortiWeb 身分驗證繞過關鍵漏洞來建立後門管理員帳號、竊取裝置設定，並取得內部應用程式的存取權限。[...]"
-    },
-    {
-      "id": "71b42a82d31db353",
-      "event_type": "THREAT_ACTIVITY",
-      "priority": "CRITICAL",
-      "published_at": "2026-12-16T08:18:44+00:00",
-      "title": "Critical VMware vCenter Flaw Exploited in AI-Assisted Attack",
-      "summary": "A threat actor cloned public PoC code and started exploiting the bug on November 29, five days after public disclosure. The post Critical VMware vCenter Flaw Exploited in AI-Assisted Attack appeared first on SecurityWeek .",
-      "source_name": "SecurityWeek",
-      "source_type": "security_media",
-      "source_url": "https://www.securityweek.com/critical-vmware-vcenter-flaw-exploited-in-ai-assisted-attack/",
-      "related_cves": [
-        "CVE-2026-123890",
-        "CVE-2026-123903"
-      ],
-      "matched_intelligence_cves": [
-        "CVE-2026-123903"
+        "CVE-2026-134911"
       ],
       "score": 91,
-      "cve_evidence": "source_article",
-      "title_zh": "重大 VMware vCenter 漏洞在 AI 輔助攻擊中遭利用",
-      "summary_zh": "威脅者複製了公開的 PoC 程式碼，並在公開揭露五天後的 11 月 29 日開始利用該漏洞。Critical VMware vCenter Flaw Exploited in AI-Assisted Attack 一文首次出現於 SecurityWeek。"
+      "cve_evidence": "source_title_or_summary"
     },
     {
-      "id": "4d78e6cfa35c4916",
+      "id": "43ec21d9b86599ff",
       "event_type": "THREAT_ACTIVITY",
       "priority": "CRITICAL",
-      "published_at": "2026-12-16T18:15:05+00:00",
-      "title": "24-year-old Oracle24Shell database flaw lets remote hackers run commands",
-      "summary": "A critical pre-authentication remote code execution (RCE) vulnerability hidden for 24 years in Oracle Database's default configuration could allow attackers to execute commands with system privileges. [...]",
-      "source_name": "BleepingComputer",
-      "source_type": "security_media",
-      "source_url": "https://www.bleepingcomputer.com/news/security/24-year-old-oracle24shell-database-flaw-lets-remote-hackers-run-commands/",
+      "published_at": "2026-12-17T12:00:00+00:00",
+      "title": "Crebri Technologies ERP",
+      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an unauthenticated attacker to take over user accounts. The following versions of Crebri Technologies ERP are affected: ERP vers:all/* (CVE-2026-147536) CVSS Vendor Equipment v3 9.8 Crebri Technologies ERP 1 Vulnerability Weak Password Recovery Mechanism for Forgotten Password Bac...",
+      "source_name": "CISA Advisories",
+      "source_type": "official_advisory",
+      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-01",
       "related_cves": [
-        "CVE-2026-127507"
+        "CVE-2026-147536"
+      ],
+      "matched_intelligence_cves": [
+        "CVE-2026-147536"
+      ],
+      "score": 91,
+      "cve_evidence": "source_title_or_summary"
+    },
+    {
+      "id": "43d9ac88f64477e7",
+      "event_type": "THREAT_ACTIVITY",
+      "priority": "CRITICAL",
+      "published_at": "2026-12-17T12:00:00+00:00",
+      "title": "Tenda Technology Co. HG15",
+      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to gain full administrative access to the device, alter firewall rules, and expose a root-owned telnet service. The following versions of Tenda Technology Co. HG15 are affected: Tenda HG15 AX1500 Wi-Fi VoIP XPON ONT <=4.0.0-260302 (CVE-2026-134905, CVE-2026-146410)...",
+      "source_name": "CISA Advisories",
+      "source_type": "official_advisory",
+      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-07",
+      "related_cves": [
+        "CVE-2026-134905",
+        "CVE-2026-146410"
+      ],
+      "matched_intelligence_cves": [
+        "CVE-2026-134905"
+      ],
+      "score": 91,
+      "cve_evidence": "source_title_or_summary"
+    },
+    {
+      "id": "c308a03cc405f4b4",
+      "event_type": "THREAT_ACTIVITY",
+      "priority": "CRITICAL",
+      "published_at": "2026-12-17T12:00:00+00:00",
+      "title": "Tozed Kangwei ZLT X300 5G CPE Router",
+      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an attacker to inject arbitrary commands, which would result in code execution. The following versions of Tozed Kangwei ZLT X300 5G CPE Router are affected: ZLT X300 / X300A 5G CPE Router <=V7.0.0.0 (CVE-2026-147761) CVSS Vendor Equipment v3 8.8 Tozed Kangwei ZLT X300 / X300A 5G C...",
+      "source_name": "CISA Advisories",
+      "source_type": "official_advisory",
+      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-08",
+      "related_cves": [
+        "CVE-2026-147761"
+      ],
+      "matched_intelligence_cves": [
+        "CVE-2026-147761"
+      ],
+      "score": 91,
+      "cve_evidence": "source_title_or_summary"
+    },
+    {
+      "id": "e41b7aeb875617fc",
+      "event_type": "THREAT_ACTIVITY",
+      "priority": "CRITICAL",
+      "published_at": "2026-12-17T12:00:00+00:00",
+      "title": "Netis Systems MW5360",
+      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an attacker to take full control of the device, execute arbitrary commands, or disrupt network connectivity for connected systems. The following versions of Netis Systems MW5360 are affected: MW5360 Router <=V1.0.1.7563 (CVE-2026-144285) CVSS Vendor Equipment v3 10 Netis Systems M...",
+      "source_name": "CISA Advisories",
+      "source_type": "official_advisory",
+      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-06",
+      "related_cves": [
+        "CVE-2026-144285"
+      ],
+      "matched_intelligence_cves": [
+        "CVE-2026-144285"
+      ],
+      "score": 91,
+      "cve_evidence": "source_title_or_summary"
+    },
+    {
+      "id": "652047ddf3530335",
+      "event_type": "THREAT_ACTIVITY",
+      "priority": "CRITICAL",
+      "published_at": "2026-12-17T12:00:00+00:00",
+      "title": "LPD-MAX LPD-503",
+      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an unauthenticated attacker to view and modify the device's network and Modbus configuration. The following versions of LPD-MAX LPD-503 are affected: LPD-503 vers:all/* (CVE-2026-123793) CVSS Vendor Equipment v3 9.8 LPD-MAX LPD-503 1 Vulnerability Exposed Dangerous Method or Funct...",
+      "source_name": "CISA Advisories",
+      "source_type": "official_advisory",
+      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-04",
+      "related_cves": [
+        "CVE-2026-123793"
+      ],
+      "matched_intelligence_cves": [
+        "CVE-2026-123793"
+      ],
+      "score": 91,
+      "cve_evidence": "source_title_or_summary"
+    },
+    {
+      "id": "684789a173366d8b",
+      "event_type": "THREAT_ACTIVITY",
+      "priority": "CRITICAL",
+      "published_at": "2026-12-17T12:00:00+00:00",
+      "title": "Inductive Automation Ignition",
+      "summary": "View CSAF Summary Successful exploitation of this vulnerability may allow modification of database records within the datasource account's permissions. The following versions of Inductive Automation Ignition are affected: Ignition Gateway >=8.3.0|<=8.3.10, 8.1 (CVE-2026-146833) CVSS Vendor Equipment v3 6.5 Inductive Automation Ignition Gateway 1 Vulnerabi...",
+      "source_name": "CISA Advisories",
+      "source_type": "official_advisory",
+      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03",
+      "related_cves": [
+        "CVE-2026-146833"
       ],
       "matched_intelligence_cves": [],
       "score": 86,
-      "cve_evidence": "source_article",
-      "title_zh": "潛藏 24 年的 Oracle 24Shell 資料庫漏洞可允許遠端駭客執行命令",
-      "summary_zh": "一個隱藏在 Oracle Database 預設設定中長達 24 年的嚴重身份驗證前遠端程式碼執行（RCE）漏洞，可能允許攻擊者以系統權限執行命令。[...]"
+      "cve_evidence": "source_title_or_summary"
     },
     {
-      "id": "81575871d4695b36",
+      "id": "e46525365e0547b7",
       "event_type": "THREAT_ACTIVITY",
       "priority": "CRITICAL",
-      "published_at": "2026-12-15T12:00:00+00:00",
-      "title": "Siemens Polarion",
-      "summary": "View CSAF Summary Polarion before V2512 is affected by multiple vulnerabilities that could allow attackers to extract data, cause denial of service or execute arbitrary code. Siemens has released a new version for Polarion V2506 and recommends to update to the latest version. The following versions of Siemens Polarion are affected: Polarion V2506 vers:int...",
+      "published_at": "2026-12-17T12:00:00+00:00",
+      "title": "Lantronix Inc. EDS5000",
+      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an unauthenticated attacker to make the root-privileged service create or overwrite a predictable file with attacker supplied content. The following versions of Lantronix Inc. EDS5000 are affected: EDS5000 Device Server Firmware <2.3.0.1R1 (CVE-2026-147700) CVSS Vendor Equipment v...",
       "source_name": "CISA Advisories",
       "source_type": "official_advisory",
-      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-08",
+      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05",
       "related_cves": [
-        "CVE-2026-103861",
-        "CVE-2026-103862",
-        "CVE-2026-33859",
-        "CVE-2026-33860",
-        "CVE-2026-33861"
+        "CVE-2026-147700"
       ],
       "matched_intelligence_cves": [],
-      "score": 84,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "Siemens Polarion",
-      "summary_zh": "檢視 CSAF 摘要。V2512 之前的 Polarion 受多個漏洞影響，攻擊者可利用這些漏洞擷取資料、造成阻斷服務或執行任意程式碼。Siemens 已為 Polarion V2506 發布新版本，並建議更新至最新版本。以下 Siemens Polarion 版本受影響：Polarion V2506 版本..."
+      "score": 86,
+      "cve_evidence": "source_title_or_summary"
     },
     {
-      "id": "a3776969ea757f35",
+      "id": "2996e85fd09019d5",
       "event_type": "THREAT_ACTIVITY",
       "priority": "CRITICAL",
-      "published_at": "2026-12-15T12:00:00+00:00",
-      "title": "Siemens COMOS",
-      "summary": "View CSAF Summary COMOS is affected by multiple heap-based buffer overflows in the third-party component PDFium. An attacker could exploit these vulnerabilities to achieve arbitrary code execution by tricking a user into importing or opening a crafted PDF file. Siemens has released a new version for COMOS and recommends to update to the latest version. Th...",
+      "published_at": "2026-12-17T12:00:00+00:00",
+      "title": "OFFIS DCMTK",
+      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to trigger a memory leak or cause a denial-of-service condition. The following versions of OFFIS DCMTK are affected: Toolkit <3.6.9, <3.7.1 (CVE-2026-125131, CVE-2026-44031, CVE-2026-125131, CVE-2026-44031) CVSS Vendor Equipment v3 7.5 OFFIS DCMTK Toolkit 2 Vulnerab...",
       "source_name": "CISA Advisories",
       "source_type": "official_advisory",
-      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-07",
+      "source_url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-01",
       "related_cves": [
-        "CVE-2026-2648",
-        "CVE-2026-4455",
-        "CVE-2026-6305",
-        "CVE-2026-6306",
-        "CVE-2026-6361"
+        "CVE-2026-125131",
+        "CVE-2026-44031"
       ],
       "matched_intelligence_cves": [],
-      "score": 84,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "Siemens COMOS",
-      "summary_zh": "檢視 CSAF 摘要。COMOS 受第三方元件 PDFium 中的多個堆疊緩衝區溢位漏洞影響。攻擊者可透過誘使使用者匯入或開啟精心製作的 PDF 檔案來利用這些漏洞，進而實現任意程式碼執行。Siemens 已為 COMOS 發布新版本，並建議更新至最新版本。這..."
+      "score": 86,
+      "cve_evidence": "source_title_or_summary"
+    },
+    {
+      "id": "5ec19ba68117c97e",
+      "event_type": "THREAT_ACTIVITY",
+      "priority": "CRITICAL",
+      "published_at": "2026-12-17T12:00:00+00:00",
+      "title": "Oxford Instruments Imaris Viewer",
+      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to disclosure information and execute arbitrary code. The following versions of Oxford Instruments Imaris Viewer are affected: Imaris Viewer <=11.01 (CVE-2026-155310, CVE-2026-155311) CVSS Vendor Equipment v3 7.8 Oxford Instruments Imaris Viewer 2 Vulnerabilities Ac...",
+      "source_name": "CISA Advisories",
+      "source_type": "official_advisory",
+      "source_url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-02",
+      "related_cves": [
+        "CVE-2026-155310",
+        "CVE-2026-155311"
+      ],
+      "matched_intelligence_cves": [],
+      "score": 86,
+      "cve_evidence": "source_title_or_summary"
     },
     {
       "id": "aa5e65d6468daaa0",
@@ -419,106 +485,10 @@
         "CVE-2026-81576"
       ],
       "matched_intelligence_cves": [],
-      "score": 84,
+      "score": 82,
       "cve_evidence": "source_title_or_summary",
       "title_zh": "Siemens WIBU CodeMeter Runtime",
       "summary_zh": "檢視 CSAF 摘要 WIBU Systems 發布了有關 CodeMeter Runtime 的多個漏洞及相關修復版本的資訊，CodeMeter Runtime 為 WIBU Systems 提供的產品，並用於多款 Siemens 工業產品中。Siemens 已為多款受影響產品發布新版本，並建議更新至最新版本。以下版本..."
-    },
-    {
-      "id": "01960d9d113fa0fe",
-      "event_type": "THREAT_ACTIVITY",
-      "priority": "CRITICAL",
-      "published_at": "2026-12-15T12:00:00+00:00",
-      "title": "Schneider Electric PowerLogic Engineering Suite",
-      "summary": "View CSAF Summary Schneider Electric is aware of a vulnerability in its PowerLogic Engineering Suite (PLES) product The PowerLogic Engineering Suite (PLES) product is a configuration software for digital protection, metering and control devices, providing a unified environment for configuration, integration, testing and maintenance Failure to apply the re...",
-      "source_name": "CISA Advisories",
-      "source_type": "official_advisory",
-      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-05",
-      "related_cves": [
-        "CVE-2026-132613"
-      ],
-      "matched_intelligence_cves": [],
-      "score": 84,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "Schneider Electric PowerLogic Engineering Suite",
-      "summary_zh": "檢視 CSAF 摘要 Schneider Electric 已知悉其 PowerLogic Engineering Suite (PLES) 產品存在漏洞。PowerLogic Engineering Suite (PLES) 產品是一款用於數位保護、計量與控制裝置的設定軟體，提供統一的設定、整合、測試及維護環境。未套用適當措施..."
-    },
-    {
-      "id": "88270f0824c67fde",
-      "event_type": "THREAT_ACTIVITY",
-      "priority": "CRITICAL",
-      "published_at": "2026-12-15T12:00:00+00:00",
-      "title": "Siemens SENTRON 7KT PAC1261 Data Manager",
-      "summary": "View CSAF Summary SENTRON 7KT PAC1261 Data Manager is affected by CVE-2026-98432. The vulnerability is a use-after-free in the Linux kernel’s IPv4 TCP connection handling that could allow an unauthenticated remote attacker to cause memory corruption, a denial of service, or potentially execute arbitrary code. Siemens is preparing fixes and recommends miti...",
-      "source_name": "CISA Advisories",
-      "source_type": "official_advisory",
-      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-11",
-      "related_cves": [
-        "CVE-2026-98432"
-      ],
-      "matched_intelligence_cves": [],
-      "score": 84,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "Siemens SENTRON 7KT PAC1261 Data Manager",
-      "summary_zh": "檢視 CSAF 摘要 SENTRON 7KT PAC1261 Data Manager 受 CVE-2026-98432 影響。該漏洞是 Linux 核心 IPv4 TCP 連線處理中的 Use-After-Free 漏洞，可能允許未經身份驗證的遠端攻擊者導致記憶體損壞、拒絕服務，或潛在執行任意程式碼。Siemens 正在準備修復程式並建議採取緩解措施..."
-    },
-    {
-      "id": "8c92ee27ddf085f6",
-      "event_type": "THREAT_ACTIVITY",
-      "priority": "CRITICAL",
-      "published_at": "2026-12-15T12:00:00+00:00",
-      "title": "Siemens SIMATIC S7 PLCs Web Server",
-      "summary": "View CSAF Summary SIMATIC S7-1500 devices contain multiple vulnerabilities in the integrated web server that could allow remote attackers to retain unauthorized access through active sessions or perform unintended PLC variable writes through cross-site request forgery. Successful exploitation could compromise the confidentiality, integrity, and availabili...",
-      "source_name": "CISA Advisories",
-      "source_type": "official_advisory",
-      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-13",
-      "related_cves": [
-        "CVE-2026-133110",
-        "CVE-2026-135681",
-        "CVE-2026-136204"
-      ],
-      "matched_intelligence_cves": [],
-      "score": 84,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "Siemens SIMATIC S7 PLCs 網頁伺服器",
-      "summary_zh": "檢視 CSAF 摘要 SIMATIC S7-1500 裝置的內建網頁伺服器包含多個漏洞，可能允許遠端攻擊者透過活動工作階段維持未授權的存取，或透過跨站請求偽造 (CSRF) 進行未預期的 PLC 變數寫入。成功利用這些漏洞可能會損害機密性、完整性和可用性..."
-    },
-    {
-      "id": "0e57901bc8fe5af7",
-      "event_type": "THREAT_ACTIVITY",
-      "priority": "CRITICAL",
-      "published_at": "2026-12-15T12:00:00+00:00",
-      "title": "Schneider Electric Modicon, PacDrive, EcoStruxure Microgrid, Battery Energy Storage System",
-      "summary": "View CSAF Summary Schneider Electric is aware of a critical vulnerability CVE-2026-127148, part of the PLC2Shell research project, affecting the CODESYS Control runtime and affecting multiple Schneider Electric products. Failure to apply mitigations provided below may risk unauthenticated remote code execution which could result in disruption of normal sy...",
-      "source_name": "CISA Advisories",
-      "source_type": "official_advisory",
-      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-04",
-      "related_cves": [
-        "CVE-2026-127148"
-      ],
-      "matched_intelligence_cves": [],
-      "score": 84,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "Schneider Electric Modicon、PacDrive、EcoStruxure Microgrid、Battery Energy Storage System",
-      "summary_zh": "檢視 CSAF 摘要 Schneider Electric 已知悉影響 CODESYS Control 執行階段並影響多款 Schneider Electric 產品的重大漏洞 CVE-2026-127148（PLC2Shell 研究專案的一部分）。若未套用以下提供的緩解措施，可能會面臨未經身份驗證的遠端執行程式碼風險，進而導致正常系統中斷..."
     }
-  ],
-  "translation": {
-    "language": "zh-Hant-TW",
-    "status": "translated",
-    "provider": "gemini",
-    "model": "gemini-3.6-flash",
-    "models_used": [
-      "gemini-3.6-flash"
-    ],
-    "translated_items": 20,
-    "cached_items": 14,
-    "pending_items": 0,
-    "total_items": 20,
-    "attempted_items": 6,
-    "batch_size": 5,
-    "rejected_item_ids": [],
-    "fallback_reason": null,
-    "batch_fallback_reasons": []
-  }
+  ]
 }
