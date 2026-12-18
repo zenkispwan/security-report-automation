@@ -1,96 +1,18 @@
 {
   "schema_version": "1.1-cve-zh-enrichment",
-  "generated_at": "2026-12-17T06:55:46.497977+00:00",
+  "generated_at": "2026-12-18T06:06:04.192178+00:00",
   "language": "zh-Hant-TW",
   "selection": {
     "rule": "Translate only CVEs referenced by current security events and present in intelligence.json; reuse translations only when source title/description fingerprints are unchanged.",
-    "linked_cve_count": 53,
-    "matched_intelligence_cves": 25
+    "linked_cve_count": 87,
+    "matched_intelligence_cves": 7
   },
   "items": [
     {
-      "cve": "CVE-2026-86934",
-      "title_zh": "Claris FileMaker Server 使用者可控金鑰導致授權繞過漏洞",
-      "description_zh": "Claris FileMaker Server 存在授權繞過漏洞，該漏洞可能允許包含擴充權限標頭（extended privilege header）的請求繞過已停用的 XML 自訂網頁發佈（Custom Web Publishing with XML）設定，並存取 XML 網頁發佈介面。",
-      "source_fingerprint": "a112028bfcca7b339757187ee2d9d8d3599494fc4c17cae5d046d01100d4b86a"
-    },
-    {
-      "cve": "CVE-2026-58073",
-      "title_zh": "Veeam Service Provider Console 使用替代路徑或通道導致身份驗證繞過漏洞",
-      "description_zh": "Veeam Service Provider Console 存在使用替代路徑或通道導致身份驗證繞過的漏洞，可能允許未經身份驗證的攻擊者冒充受管理的代理程式（managed agent），並取得該代理程式的憑證。",
-      "source_fingerprint": "d4ba1788d0099c4e5902370604692f42a25a191b6fa40eb5dcba71c2ea97b7af"
-    },
-    {
-      "cve": "CVE-2026-58072",
-      "title_zh": "Veeam Service Provider Console 路徑遍歷漏洞",
-      "description_zh": "Veeam Service Provider Console 存在路徑遍歷漏洞，可能允許攻擊者寫入任意檔案至管理伺服器，進而潛在導致遠端執行程式碼。",
-      "source_fingerprint": "30e9a56b38f8b73c861a189123df6beaeff78a0faf5e098f0aecd6852aa1ff4c"
-    },
-    {
-      "cve": "CVE-2026-145705",
-      "title_zh": "Microsoft Windows 越界讀取漏洞",
-      "description_zh": "Microsoft Windows 的 HTTP.sys 中存在越界讀取漏洞，允許未經身份驗證的遠端攻擊者透過傳送精心製作的 HTTP 請求來洩露敏感記憶體。",
-      "source_fingerprint": "1c01476a046aafd7ba9dce88af8443da9956848fba36d5bc2f5b863f1d9039c4"
-    },
-    {
-      "cve": "CVE-2026-142383",
-      "title_zh": "Fortinet FortiWeb 路徑遍歷漏洞",
-      "description_zh": "Fortinet FortiWeb 的 GUI 中存在路徑遍歷漏洞，可能允許未經身份驗證的遠端攻擊者繞過身份驗證並以管理員身份執行請求。",
-      "source_fingerprint": "1705057304fb248884b4b5bc328ed74f3a1879a19fd0d944a7782aa03272c42d"
-    },
-    {
-      "cve": "CVE-2026-131524",
-      "title_zh": "Cisco Secure Firewall Adaptive Security Appliance (ASA) 軟體與 Secure Firewall Threat Defense (FTD) 軟體堆疊緩衝區溢位漏洞",
-      "description_zh": "Cisco Secure Firewall ASA 軟體與 Secure Firewall FTD 軟體存在堆疊緩衝區溢位漏洞，未經身份驗證的遠端攻擊者可利用此漏洞在受影響的裝置上執行任意程式碼。",
-      "source_fingerprint": "664a322d05b0bc6b1e68af06c59bff6cdd426178323f8f64d7bddc4fa749bc3f"
-    },
-    {
-      "cve": "CVE-2026-120017",
-      "title_zh": "SAP NetWeaver AS ABAP 與 ABAP Platform 加密簽章不當驗證漏洞",
-      "description_zh": "SAP NetWeaver AS ABAP 與 ABAP Platform 存在加密簽章不當驗證漏洞，在特定組態下，未經身份驗證的攻擊者可利用此漏洞繞過身份驗證並冒充使用者（包含特權帳號）。成功利用此漏洞可能導致系統完全遭妥協，並可能影響連接的系統。",
-      "source_fingerprint": "775bfb9aebf1fd88c9d6c67e3551b6fda168e524d08945a2a8e68abdd4b1b4b6"
-    },
-    {
-      "cve": "CVE-2025-46337",
-      "title_zh": "ADOdb SQL 注入漏洞",
-      "description_zh": "ADOdb 存在 SQL 注入漏洞。當應用程式連接至 PostgreSQL 資料庫並將使用者提供的資料傳遞至受影響的 pg_insert_id() 方法時，攻擊者可利用此漏洞執行任意 SQL 語句。",
-      "source_fingerprint": "6fb428001a61c1aa2ac9e4c3c687435a4e82c5649fd7eaacbd7c2a5a82e931ed"
-    },
-    {
-      "cve": "CVE-2025-4123",
-      "title_zh": "Grafana 跨網站指令碼與開放式重定向漏洞",
-      "description_zh": "Grafana 存在包含用戶端路徑遍歷的跨網站指令碼漏洞以及開放式重定向漏洞。攻擊者可將使用者重定向至託管惡意前端外掛程式的網站，從而在使用者的瀏覽器中執行任意 JavaScript。若安裝了 Grafana Image Renderer 外掛程式，該開放式重定向漏洞還可能引發伺服器端請求偽造（SSRF）並導致未經授權讀取資源。",
-      "source_fingerprint": "65a701e6b58575e6b71afa62394af0ccfdf2d722720964b743193cd13113308b"
-    },
-    {
-      "cve": "CVE-2025-29927",
-      "title_zh": "Vercel Next.js 授權不當漏洞",
-      "description_zh": "Vercel Next.js 存在授權不當漏洞。當應用程式依賴 Next.js 中間件（middleware）來執行授權檢查時，攻擊者可利用此漏洞繞過授權檢查，從而未經授權存取受保護的應用程式資源。",
-      "source_fingerprint": "0254939857c2681b64ed654c97b0d728ec0a6046e6489a15c7a3df8e060e5ceb"
-    },
-    {
-      "cve": "CVE-2024-38474",
-      "title_zh": "Apache HTTP Server 輸出編碼或脫逸不當漏洞",
-      "description_zh": "Apache HTTP Server 中的 mod_rewrite 存在輸出編碼或脫逸不當漏洞，可能允許攻擊者在伺服器設定允許但 URL 無法直接存取的目錄中執行指令稿，或是洩漏預期作為 CGI 執行的指令稿原始碼。可利用性取決於伺服器的重寫規則與設定。",
-      "source_fingerprint": "ec25e543658cec52f9c6600ede2349d9c7b071934076574a5ae54285a59296fc"
-    },
-    {
-      "cve": "CVE-2024-3157",
-      "title_zh": "Google Chromium 邊界外寫入漏洞",
-      "description_zh": "Google Chromium 的 Compositing 元件中存在邊界外寫入漏洞，可能允許已入侵 GPU 程序的大遠端攻擊者透過特定的 UI 手勢逃脫沙盒。此漏洞可能會影響多款使用 Chromium 的網頁瀏覽器，包括但不限於 Google Chrome、Microsoft Edge 與 Opera。",
-      "source_fingerprint": "3508b3b54b5e23f0488fabd2c790d006b47bca3474023ae7fb8d9c8c7862ee4a"
-    },
-    {
-      "cve": "CVE-2022-0342",
-      "title_zh": "Zyxel 多款防火牆身份驗證不當漏洞",
-      "description_zh": "Zyxel USG/ZyWALL、USG FLEX、ATP、VPN 及 NSG 系列防火牆因缺乏適當的存取控制機制，導致其 CGI 程式中存在身份驗證不當漏洞。未經身份驗證的遠端攻擊者可利用此漏洞繞過 Web 身份驗證，並取得受影響設備的管理員存取權限。",
-      "source_fingerprint": "7970e15527b59fb7524956f91d6f46ceb2ef35bc6bc5a8857d2c16e09c123889"
-    },
-    {
-      "cve": "CVE-2026-41225",
-      "title_zh": "F5 BIG-IP 特權 API 使用不當漏洞",
-      "description_zh": "F5 BIG-IP 的 iControl REST 中存在特權 API 使用不當漏洞，可能允許具備至少 Manager 角色的高特權已身份驗證攻擊者建立執行任意命令的設定物件。",
-      "source_fingerprint": "c02d2bfd48c3bd2193cee1c6718377385929c05f06812aedfa5ca2b2da8e4c0c"
+      "cve": "CVE-2025-54249",
+      "title_zh": "Adobe Experience Manager 伺服器端請求偽造漏洞",
+      "description_zh": "Adobe Experience Manager 存在伺服器端請求偽造（SSRF）漏洞，可能允許低權限的攻擊者操縱伺服器端請求、繞過安全控制並取得未授權的讀取存取權限。",
+      "source_fingerprint": "3d125dbb181ec1ad062db9514ab88a26a9b76a2f177682210c7bd9cb1be051c1"
     },
     {
       "cve": "CVE-2024-37152",
@@ -103,48 +25,22 @@
       "title_zh": "Apache Tomcat 輸入驗證不當漏洞",
       "description_zh": "Apache Tomcat 在解析 HTTP trailer 標頭時存在輸入驗證不當漏洞。未經身份驗證的遠端攻擊者可以傳送特製的無效 trailer 標頭，這可能導致 Tomcat 將單一請求視為多個請求，當 Tomcat 部署於反向代理後方時，可能導致 HTTP 請求走私（HTTP request smuggling）。",
       "source_fingerprint": "495830e8e373a26ebc9ab2941a7858412b1255bc90d27623792620927ef94e97"
-    },
-    {
-      "cve": "CVE-2022-32793",
-      "title_zh": "Apple 多款產品邊界外寫入漏洞",
-      "description_zh": "Apple iOS、iPadOS、macOS、tvOS 和 watchOS 的 GPU 驅動程式組件中存在邊界外寫入漏洞，可能允許應用程式洩漏核心記憶體。",
-      "source_fingerprint": "2696a0988f7399d6fe370cb5fd80d20912af187fb93cbe2e551afac26456c172"
-    },
-    {
-      "cve": "CVE-2022-26771",
-      "title_zh": "Apple 多款產品邊界外寫入漏洞",
-      "description_zh": "Apple iOS、iPadOS、watchOS 和 tvOS 存在記憶體損壞漏洞，可能允許惡意應用程式以核心權限執行任意程式碼。Apple 將受影響的組件識別為 IOSurfaceAccelerator。",
-      "source_fingerprint": "b75f578ace1066f91aa39b33a67b77a5def86fb151fcc00bf923449c518e118a"
-    },
-    {
-      "cve": "CVE-2025-54249",
-      "title_zh": "Adobe Experience Manager 伺服器端請求偽造漏洞",
-      "description_zh": "Adobe Experience Manager 存在伺服器端請求偽造（SSRF）漏洞，可能允許低權限的攻擊者操縱伺服器端請求、繞過安全控制並取得未授權的讀取存取權限。",
-      "source_fingerprint": "3d125dbb181ec1ad062db9514ab88a26a9b76a2f177682210c7bd9cb1be051c1"
-    },
-    {
-      "cve": "CVE-2025-4576",
-      "title_zh": "Liferay Portal 與 DXP 跨網站指令碼漏洞",
-      "description_zh": "Liferay Portal 和 Liferay DXP 的網誌（blogs）組件中存在反射型跨網站指令碼（XSS）漏洞，可能允許未經身份驗證的遠端攻擊者將 JavaScript 注入至網誌條目的封面圖片說明中。該指令碼可在使用者的瀏覽器中執行。",
-      "source_fingerprint": "fa5beecda7cf0f0979d8705978a980f65e6e544ecb5adb9e7b22202a7fc59ca9"
     }
   ],
   "translation": {
     "provider": "gemini",
-    "model": "gemini-3.6-flash",
-    "models_used": [
-      "gemini-3.6-flash"
-    ],
-    "cached_items": 0,
-    "attempted_items": 25,
-    "newly_translated_items": 20,
-    "translated_items": 20,
-    "pending_items": 5,
+    "model": null,
+    "models_used": [],
+    "cached_items": 3,
+    "attempted_items": 4,
+    "newly_translated_items": 0,
+    "translated_items": 3,
+    "pending_items": 4,
     "batch_size": 5,
     "rejected_cves": [],
     "fallback_reason": "partial_translation",
     "batch_fallback_reasons": [
-      "translation_failed"
+      "translation_timeout"
     ]
   }
 }
