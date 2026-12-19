@@ -1,45 +1,60 @@
 {
   "schema_version": "1.1-cve-zh-enrichment",
-  "generated_at": "2026-12-18T06:06:04.192178+00:00",
+  "generated_at": "2026-12-19T05:56:13.175973+00:00",
   "language": "zh-Hant-TW",
   "selection": {
     "rule": "Translate only CVEs referenced by current security events and present in intelligence.json; reuse translations only when source title/description fingerprints are unchanged.",
-    "linked_cve_count": 87,
-    "matched_intelligence_cves": 7
+    "linked_cve_count": 86,
+    "matched_intelligence_cves": 13
   },
   "items": [
     {
-      "cve": "CVE-2025-54249",
-      "title_zh": "Adobe Experience Manager 伺服器端請求偽造漏洞",
-      "description_zh": "Adobe Experience Manager 存在伺服器端請求偽造（SSRF）漏洞，可能允許低權限的攻擊者操縱伺服器端請求、繞過安全控制並取得未授權的讀取存取權限。",
-      "source_fingerprint": "3d125dbb181ec1ad062db9514ab88a26a9b76a2f177682210c7bd9cb1be051c1"
+      "cve": "CVE-2026-146888",
+      "title_zh": "Mitel MiCollab 作業系統命令注入漏洞",
+      "description_zh": "Mitel MiCollab 存在作業系統命令注入漏洞。由於對攻擊者控制的輸入驗證不足，未經身份驗證的遠端攻擊者可利用此漏洞在受影響的系統上執行任意命令。",
+      "source_fingerprint": "7d37164d9afb7d259c107bfabc81835dcb18dec5b0705e653a879c008f2cfe69"
     },
     {
-      "cve": "CVE-2024-37152",
-      "title_zh": "Argo Project Argo CD 身份驗證不當漏洞",
-      "description_zh": "Argo CD 存在身份驗證不當漏洞，可能允許未經身份驗證的攻擊者透過 /api/v1/settings 端點存取設定。受影響的回應會隱藏其他敏感設定，但會暴露 passwordPattern 設定。",
-      "source_fingerprint": "6719b3072c3f1db773cd2f3b362acc4d78b52c3c9efc8094f1dca9287397eb3f"
+      "cve": "CVE-2026-146868",
+      "title_zh": "Mitel MiCollab 與 MiVoice 無限制上傳危險類型檔案漏洞",
+      "description_zh": "Mitel MiCollab 與 MiVoice Business Solution Virtual Instance (MiVB SVI) 的 MiCollab Client Service 元件中存在無限制上傳危險類型檔案的漏洞。由於對上傳內容的驗證不足，經身份驗證的遠端攻擊者可利用此漏洞上傳特製檔案。成功利用此漏洞可在 Web 伺服器的上下文中執行任意程式碼，從而可能導致未授權存取敏感資訊、修改系統設定與應用程式資料，以及服務中斷。",
+      "source_fingerprint": "e2366ac6acd520b5f582e156484b5ea534f3dc285c4e8335ab87dbd7086d1484"
     },
     {
-      "cve": "CVE-2023-45648",
-      "title_zh": "Apache Tomcat 輸入驗證不當漏洞",
-      "description_zh": "Apache Tomcat 在解析 HTTP trailer 標頭時存在輸入驗證不當漏洞。未經身份驗證的遠端攻擊者可以傳送特製的無效 trailer 標頭，這可能導致 Tomcat 將單一請求視為多個請求，當 Tomcat 部署於反向代理後方時，可能導致 HTTP 請求走私（HTTP request smuggling）。",
-      "source_fingerprint": "495830e8e373a26ebc9ab2941a7858412b1255bc90d27623792620927ef94e97"
+      "cve": "CVE-2026-146859",
+      "title_zh": "Mitel MiCollab 作業系統命令注入漏洞",
+      "description_zh": "Mitel MiCollab 的 Audio, Web and Video Conferencing (AWV) 元件中存在作業系統命令注入漏洞。由於對使用者控制的輸入處理不當，具有管理權限的經身份驗證遠端攻擊者可利用此漏洞在系統上下文中執行任意命令。成功利用此漏洞可進行遠端程式碼執行，進而可能影響系統的機密性、完整性和可用性。",
+      "source_fingerprint": "b4d2a8197b17e98c7b153adc04aec68eef0462459d457addf4dc81c26663b3c3"
+    },
+    {
+      "cve": "CVE-2026-146857",
+      "title_zh": "Mitel MiCollab SQL 注入漏洞",
+      "description_zh": "Mitel MiCollab 的 Audio, Web and Video Conferencing (AWV) 元件中存在 SQL 注入漏洞。由於輸入驗證不足，具有管理權限的經身份驗證遠端攻擊者可利用此漏洞進行 SQL 注入攻擊。成功利用此漏洞可允許攻擊者執行任意作業系統命令，進而可能影響系統的機密性、完整性和可用性。",
+      "source_fingerprint": "de7323f7f4a3488dcc38fcea3878f1324a49bab85b173b9c628a87ca09a91b6e"
+    },
+    {
+      "cve": "CVE-2026-146879",
+      "title_zh": "Mitel MiCollab 使用硬編碼憑證漏洞",
+      "description_zh": "Mitel MiCollab 的 Audio, Web and Video Conferencing (AWV) 元件中存在使用硬編碼憑證的漏洞。由於內嵌了服務帳號憑證，未經身份驗證的遠端攻擊者可利用此漏洞取得會議功能的未授權存取權。成功利用此漏洞可允許攻擊者建立及排程會議，導致會議資源被未授權使用以及對會議元資料的存取。",
+      "source_fingerprint": "b2eb46286669cb71a9cfdc43d69411e811ae053515c63cb3b9fcf6c11dd3803b"
     }
   ],
   "translation": {
     "provider": "gemini",
-    "model": null,
-    "models_used": [],
-    "cached_items": 3,
-    "attempted_items": 4,
-    "newly_translated_items": 0,
-    "translated_items": 3,
-    "pending_items": 4,
+    "model": "gemini-3.6-flash",
+    "models_used": [
+      "gemini-3.6-flash"
+    ],
+    "cached_items": 0,
+    "attempted_items": 13,
+    "newly_translated_items": 5,
+    "translated_items": 5,
+    "pending_items": 8,
     "batch_size": 5,
     "rejected_cves": [],
     "fallback_reason": "partial_translation",
     "batch_fallback_reasons": [
+      "translation_timeout",
       "translation_timeout"
     ]
   }
