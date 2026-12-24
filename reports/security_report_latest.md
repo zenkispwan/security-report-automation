@@ -4,1781 +4,1653 @@
 
 ## 執行摘要
 
-- Daily Delta：**158** 筆符合目前門檻的重要變化；事件統計：EXPLOITATION_CHANGED=1、NEW_CVE=155、NEW_KEV=2。
-- Intelligence 候選：**30** 筆；P1 **2**、P2 **0**、P3 **11**、WATCH **17**。
-- Baseline：state / generated_at=2026-12-22T07:11:38.315769+00:00 / available=true。
-- 目前排序最前的 P1：CVE-2026-145459、CVE-2026-138442。此排序直接沿用 deterministic risk score，不由本報告重新評分。
+- Daily Delta：**144** 筆符合目前門檻的重要變化；事件統計：NEW_CVE=140、NEW_KEV=4。
+- Intelligence 候選：**30** 筆；P1 **4**、P2 **0**、P3 **2**、WATCH **24**。
+- Baseline：state / generated_at=2026-12-23T06:46:38.895183+00:00 / available=true。
+- 目前排序最前的 P1：CVE-2026-156441、CVE-2026-144980、CVE-2026-125615、CVE-2026-156442。此排序直接沿用 deterministic risk score，不由本報告重新評分。
 
 ## Daily Delta｜自上一份報告的重要變化
 
-本次共有 **158** 筆 delta item；以下欄位直接取自 `data/delta.json`。
+本次共有 **144** 筆 delta item；以下欄位直接取自 `data/delta.json`。
 
-### 1. CVE-2026-145459｜Apple / iOS and iPadOS
-- **Delta event**：NEW_KEV (from=false; to=true)
-- **Risk**：P1 / score 100；reasons：CISA_KEV(+45)、ACTIVE_OR_KNOWN_EXPLOITATION(+25)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)、DELTA_NEW_KEV(+15)
-- **CVSS**：v3.1 7.0 (HIGH)
-- **EPSS**：0.00355 / percentile=0.30893
-- **CISA KEV**：listed=true / date_added=2026-12-22 / due_date=2026-12-25
-- **Exploitation status**：status=known_exploited / source=cisa_kev
-- **Known ransomware campaign use**：Unknown
-- **Published / Updated**：2026-12-21T21:18:02.827 / 2026-12-23T05:19:51.723
-- **官方描述（原文）**：Apple iOS and iPadOS contain a SQL injection vulnerability in MobileBackup in which processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution.
-
-### 2. CVE-2026-138442｜ServiceNow / ServiceNow AI Platform
+### 1. CVE-2026-156441｜Quantum / CatDV
 - **Delta event**：NEW_KEV (from=false; to=true)
 - **Risk**：P1 / score 100；reasons：CISA_KEV(+45)、ACTIVE_OR_KNOWN_EXPLOITATION(+25)、CVSS_CRITICAL(+20)、DELTA_NEW_KEV(+15)
-- **CVSS**：v4.0 9.3 (CRITICAL)
-- **EPSS**：0.01582 / percentile=0.7693
-- **CISA KEV**：listed=true / date_added=2026-12-22 / due_date=2026-12-25
+- **CVSS**：v3.1 9.1 (CRITICAL)
+- **EPSS**：0.00817 / percentile=0.59096
+- **CISA KEV**：listed=true / date_added=2026-12-23 / due_date=2026-12-26
 - **Exploitation status**：status=known_exploited / source=cisa_kev
 - **Known ransomware campaign use**：Unknown
-- **Published / Updated**：2026-12-17T20:18:10.357 / 2026-12-23T05:19:46.783
-- **官方描述（原文）**：ServiceNow AI Platform contains a use of externally-controlled input to select classes or code (“unsafe reflection”) vulnerability that allows an unauthenticated remote attacker to bypass script sandbox restrictions and execute arbitrary code on an affected instance.
+- **Published / Updated**：2026-12-21T15:38:26.247 / 2026-12-24T05:19:00.290
+- **官方描述（原文）**：Quantum CatDV Server contains a missing authentication for critical function vulnerability that allows a remote unauthenticated attacker to create a user account, including an administrator account, and use the account to obtain authenticated access to the application.
 
-### 3. CVE-2026-98432｜Linux / Linux
-- **Delta event**：EXPLOITATION_CHANGED (from=unconfirmed; to=none)
-- **Risk**：P3 / score 60；reasons：CVSS_CRITICAL(+20)、EPSS_VERY_HIGH(+20)、EPSS_TOP_5_PERCENT(+5)、DELTA_EXPLOIT_ESCALATION(+15)
-- **CVSS**：v3.1 9.8 (CRITICAL)
-- **EPSS**：0.85109 / percentile=0.99718
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-10-15T13:17:13.987 / 2026-12-23T05:20:02.433
-- **官方描述（原文）**：In the Linux kernel, the following vulnerability has been resolved: ipv4: free inet_opt and ireq_opt after an RCU grace period tcp_v4_syn_recv_sock() transfers ownership of ireq->ireq_opt to the child socket (newinet->inet_opt) without copying it. Another cpu can concurrently process a retransmitted SYN for the same request socket, and send a SYNACK from tcp_check_req(). tcp_v4_send_synack() and inet_csk_route_req() read ireq->ireq_opt under rcu_read_lock() only, and ip_build_and_send_pkt() and ip_options_build() then read opt->optlen twice. Note that the SYNACK timer itself is not an issue: it holds a reference on its request socket, and inet_csk_reqsk_queue_drop() calls timer_delete_sync() before the child can be freed. Since commit 079096f103fa ("tcp/dccp: install syn_recv requests into ehash table"), request sockets are processed without holding the listener lock, so nothing prevents the child socket from being freed while the SYNACK is still being built. TCP child sockets do not have SOCK_RCU_FREE, and inet_sock_destruct() frees inet_opt with a plain kfree(), leading to a use-after-free in ip_options_build(). A similar issue exists with request socket migration (net.ipv4.tcp_migrate_req=1, or a BPF_SK_REUSEPORT_SELECT_OR_MIGRATE program). reqsk_timer_handler() clones the request socket with inet_reqsk_clone(), so that the old request socket and its clone share the same ireq_opt, then reqsk_migrate_reset() clears the pointer in the old one. Another cpu holding a reference on the old request socket can still be using these options (sending a SYNACK, or creating a child in tcp_v4_syn_recv_sock()) when the clone is freed, and tcp_v4_reqsk_destructor() also uses a plain kfree(). Readers already use RCU, and other paths replacing inet_opt (do_ip_setsockopt(), cipso_v4_sock_setattr()...) already use kfree_rcu(). Use kfree_rcu() in inet_sock_destruct() and tcp_v4_reqsk_destructor() as well. IPv6 is not affected by the first issue, because tcp_v6_syn_recv_sock() duplicates the options. tcp_v6_reqsk_destructor() has the same migration issue with ipv6_opt, which is only set by CALIPSO. This will be addressed in a separate patch.
-
-### 4. CVE-2026-157999｜fabric-testbed / AMHandlers
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T17:19:14.487)
-- **Risk**：P3 / score 38；reasons：POC_AVAILABLE(+10)、CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.4 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T17:19:14.487 / 2026-12-22T21:57:21.360
-- **官方描述（原文）**：AMHandlers provides resource handlers for the FABRIC testbed. From version 1.5.0 through 2.0.2, its CPU pinning and NUMA tuning operational actions pass caller-supplied values to an Ansible shell task without adequate validation. An authenticated user authorized to perform one of these actions on a provisioned resource can cause commands to run on the worker node under the account used by the Aggregate Manager. Version 2.1.0 fixes the issue
-
-### 5. CVE-2026-157907｜bpatrik / pigallery2
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T16:24:13.213)
-- **Risk**：P3 / score 38；reasons：POC_AVAILABLE(+10)、CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.2 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T16:24:13.213 / 2026-12-22T17:07:59.697
-- **官方描述（原文）**：PiGallery2 3.5.2 before 4.0.0 contains an improper authentication vulnerability in OIDCAuthService that maps OIDC logins to local users by the email local-part. Attackers holding an account at the configured OpenID Connect provider with a matching email local-part can complete login at the oidc callback endpoint to impersonate local users, including administrators.
-
-### 6. CVE-2026-157312｜Proxmox Server Solutions GmbH / spiceterm
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T14:20:25.067)
-- **Risk**：P3 / score 38；reasons：POC_AVAILABLE(+10)、CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.4 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T14:20:25.067 / 2026-12-22T16:23:56.580
-- **官方描述（原文）**：Proxmox VE spiceterm before 3.4.3 contains an integer overflow in init_spiceterm() that allows users with VM.Console permission to overflow the heap by sending unclamped terminal dimensions. Attackers can send a crafted VD_AGENT_MONITORS_CONFIG message over a SPICE console to wrap the cell buffer size and execute commands as root on the host.
-
-### 7. CVE-2026-157279｜doobidoo / mcp-memory-service
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T14:20:18.640)
-- **Risk**：P3 / score 38；reasons：POC_AVAILABLE(+10)、CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.3 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T14:20:18.640 / 2026-12-22T16:23:44.587
-- **官方描述（原文）**：mcp-memory-service before 11.15.0 contains a missing authentication vulnerability in the mcp-memory-server streamable HTTP entry point that ignores configured API key or OAuth settings. When bound to a non-loopback address via MCP_HTTP_HOST, unauthenticated network attackers can call store_memory, retrieve_memory, list_memories and delete_memory to read, plant and delete memories.
-
-### 8. CVE-2026-157278｜doobidoo / mcp-memory-service
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T14:20:18.447)
-- **Risk**：P3 / score 38；reasons：POC_AVAILABLE(+10)、CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.3 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T14:20:18.447 / 2026-12-22T15:18:43.380
-- **官方描述（原文）**：mcp-memory-service 5.0.4 before 13.0.0 contains a use of default credentials vulnerability in tools/docker/docker-compose.http.yml that sets MCP_API_KEY to a documented placeholder value. Unauthenticated network attackers can present the documented key to the HTTP API exposed on port 8000 to read, modify, and delete stored memories.
-
-### 9. CVE-2026-156912｜Edimax / BR-6428NS
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T16:23:37.973)
-- **Risk**：P3 / score 38；reasons：POC_AVAILABLE(+10)、CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.3 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T16:23:37.973 / 2026-12-22T19:18:44.377
-- **官方描述（原文）**：A vulnerability was determined in Edimax BR-6428NS 1.16. Affected is the function formUploadConfig of the file /bin/webs of the component Web Interface. This manipulation causes missing authentication. Remote exploitation of the attack is possible. The exploit has been publicly disclosed and may be utilized. The vendor was contacted early about this disclosure but did not respond in any way.
-
-### 10. CVE-2026-156911｜Edimax / BR-6428nS
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T16:23:36.777)
-- **Risk**：P3 / score 38；reasons：POC_AVAILABLE(+10)、CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.3 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T16:23:36.777 / 2026-12-22T16:23:37.937
-- **官方描述（原文）**：A vulnerability was found in Edimax BR-6428nS 1.16. This impacts the function formUpload of the file /bin/webs of the component Web Server. The manipulation of the argument binary results in improper verification of cryptographic signature. The attack may be launched remotely. The exploit has been made public and could be used. The vendor was contacted early about this disclosure but did not respond in any way.
-
-### 11. CVE-2026-156354｜D-Link / DCS-933L
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T13:19:22.483)
-- **Risk**：P3 / score 38；reasons：POC_AVAILABLE(+10)、CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.3 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T13:19:22.483 / 2026-12-22T13:19:22.733
-- **官方描述（原文）**：A flaw has been found in D-Link DCS-933L 1.14.11. This affects the function landap_change_idpassword of the component lanconfig. This manipulation causes os command injection. The attack can be initiated remotely. The exploit has been published and may be used.
-
-### 12. CVE-2026-102659｜pheditor / pheditor
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T18:19:21.147)
-- **Risk**：P3 / score 38；reasons：POC_AVAILABLE(+10)、CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v3.1 10.0 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T18:19:21.147 / 2026-12-22T19:18:05.917
-- **官方描述（原文）**：Pheditor is a single-file editor and file manager written in PHP. In versions 2.0.1 and earlier, Pheditor's forced password-change flow checks whether the stored administrator password is still the default but does not verify the current password supplied by the requester. On an instance still using the default, an unauthenticated attacker can replace the administrator password and obtain an authenticated session without knowing the existing password. Instances no longer using the default do not meet the stated prerequisite. Version 2.0.8 fixes the issue.
-
-### 13. CVE-2020-37293｜keymetrics / vizion
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T11:18:27.770)
-- **Risk**：P3 / score 38；reasons：POC_AVAILABLE(+10)、CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.3 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T11:18:27.770 / 2026-12-22T15:52:21.850
-- **官方描述（原文）**：Keymetrics vizion before 2.1.0 contains an OS command injection vulnerability in git.revert() that concatenates the revertTo() revision value into a git reset command. Attackers controlling the revision argument can inject shell metacharacters like semicolons, backticks, or $() to execute operating system commands with Node.js process privileges.
-
-### 14. CVE-2026-77861｜basho / riak_core
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T17:19:16.340)
-- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+### 2. CVE-2026-144980｜Six Apart / Movable Type
+- **Delta event**：NEW_KEV (from=false; to=true)
+- **Risk**：P1 / score 100；reasons：CISA_KEV(+45)、ACTIVE_OR_KNOWN_EXPLOITATION(+25)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)、DELTA_NEW_KEV(+15)
 - **CVSS**：v4.0 8.7 (HIGH)
-- **EPSS**：0.01856 / percentile=0.80378
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T17:19:16.340 / 2026-12-22T21:58:10.757
-- **官方描述（原文）**：Deserialization of Untrusted Data vulnerability in the partition handoff receiver of riak_core, as shipped in riak_core_lite, OpenRiak riak_core, riak_core_ng and riak_core_ng_up, allows an unauthenticated remote attacker to crash a node via a crafted handoff frame. The handoff listener accepts TCP connections on the configured handoff port and hands each socket to riak_core_handoff_receiver, which decodes the payload of PT_MSG_BATCH, PT_MSG_VERIFY_NODE and PT_MSG_CONFIGURE frames with binary_to_term/1 and the PT_MSG_OLDSYNC payload with binary_to_atom/2 before any authentication takes place. A single frame that names enough previously unseen atoms fills the atom table and aborts the virtual machine, taking down the node and every application on it. This issue affects riak_core_ng_up: from 1.0.0 onward; riak_core_ng: from 1.0.0 onward; riak_core: before 3.4.2; riak_core_lite: from 0.9.0 before 0.11.2 and from 1.0.0 onward.
+- **EPSS**：0.00759 / percentile=0.5719
+- **CISA KEV**：listed=true / date_added=2026-12-23 / due_date=2026-12-26
+- **Exploitation status**：status=known_exploited / source=cisa_kev
+- **Known ransomware campaign use**：Unknown
+- **Published / Updated**：2026-12-23T06:18:08.963 / 2026-12-24T05:18:59.607
+- **官方描述（原文）**：Six Apart Movable Type contains an observable discrepancy vulnerability in its Data API that allows a remote, unauthenticated attacker to obtain sensitive information through list endpoints.
 
-### 15. CVE-2026-157915｜ikaros-dev / ikaros
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T16:24:17.607)
-- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 8.8 (HIGH)
+### 3. CVE-2026-125615｜Six Apart / Movable Type
+- **Delta event**：NEW_KEV (from=false; to=true)
+- **Risk**：P1 / score 100；reasons：CISA_KEV(+45)、ACTIVE_OR_KNOWN_EXPLOITATION(+25)、CVSS_CRITICAL(+20)、EPSS_HIGH(+14)、EPSS_TOP_5_PERCENT(+5)、DELTA_NEW_KEV(+15)
+- **CVSS**：v4.0 9.3 (CRITICAL)
+- **EPSS**：0.26413 / percentile=0.98109
+- **CISA KEV**：listed=true / date_added=2026-12-23 / due_date=2026-12-26
+- **Exploitation status**：status=known_exploited / source=cisa_kev
+- **Known ransomware campaign use**：Unknown
+- **Published / Updated**：2026-12-01T08:17:13.447 / 2026-12-24T05:18:56.207
+- **官方描述（原文）**：Six Apart Movable Type contains an OS command injection vulnerability in mt-wizard.cgi that allows an unauthenticated remote attacker to execute arbitrary operating system commands by sending a specially crafted request.
+
+### 4. CVE-2026-156442｜Quantum / CatDV
+- **Delta event**：NEW_KEV (from=false; to=true)
+- **Risk**：P1 / score 97；reasons：CISA_KEV(+45)、ACTIVE_OR_KNOWN_EXPLOITATION(+25)、CVSS_HIGH(+12)、DELTA_NEW_KEV(+15)
+- **CVSS**：v3.1 8.1 (HIGH)
+- **EPSS**：0.00457 / percentile=0.41259
+- **CISA KEV**：listed=true / date_added=2026-12-23 / due_date=2026-12-26
+- **Exploitation status**：status=known_exploited / source=cisa_kev
+- **Known ransomware campaign use**：Unknown
+- **Published / Updated**：2026-12-21T15:38:27.427 / 2026-12-24T05:19:00.493
+- **官方描述（原文）**：Quantum CatDV Server contains an improper neutralization of special elements used in an SQL command vulnerability that allows a highly privileged authenticated user to impact application confidentiality and integrity over the network.
+
+### 5. CVE-2026-158539｜D-Link / DIR-823X
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T17:18:15.987)
+- **Risk**：P3 / score 38；reasons：POC_AVAILABLE(+10)、CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v4.0 9.3 (CRITICAL)
 - **EPSS**：未確認
 - **CISA KEV**：listed=false
 - **Exploitation status**：status=poc / source=nvd_ssvc
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T16:24:17.607 / 2026-12-22T20:19:32.250
-- **官方描述（原文）**：Ikaros 1.2.1 before 1.2.7 contains a missing authentication vulnerability in the Subsonic-compatible /rest/** API because DefaultSubsonicService.authenticate() accepts any credentials. Unauthenticated attackers can call getArtists, search, stream, and getCoverArt to download the media library, or createPlaylist and deletePlaylist as the administrator.
+- **Published / Updated**：2026-12-23T17:18:15.987 / 2026-12-23T17:18:16.217
+- **官方描述（原文）**：A vulnerability has been found in D-Link DIR-823X 250416. This impacts an unknown function of the file /usr/sbin/goahead. Such manipulation of the argument sessionid leads to missing authentication. The attack may be launched remotely. The exploit has been disclosed to the public and may be used.
 
-### 16. CVE-2026-157865｜Arize-ai / phoenix
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T15:18:46.647)
-- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 8.7 (HIGH)
+### 6. CVE-2026-14284｜keras-team / keras-team/keras
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:28.467)
+- **Risk**：P3 / score 38；reasons：POC_AVAILABLE(+10)、CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 9.8 (CRITICAL)
 - **EPSS**：未確認
 - **CISA KEV**：listed=false
 - **Exploitation status**：status=poc / source=nvd_ssvc
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T15:18:46.647 / 2026-12-22T16:24:05.723
-- **官方描述（原文）**：Arize Phoenix 5.0.0 through 23.2.0 contains a password reset poisoning vulnerability in _initiate_password_reset() that builds reset links from the client-supplied Referer header. Unauthenticated attackers can send POST /auth/password-reset-email with a malicious Referer, capturing the victim's reset token when clicked to take over accounts, including administrators.
+- **Published / Updated**：2026-12-23T14:19:28.467 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：A vulnerability in keras-team/keras versions prior to 3.12.3 and 3.15.0 allows for arbitrary code execution when deserializing attacker-controlled configurations using keras.Model.from_config() or keras.Sequential.from_config(). Specifically, a Lambda layer configuration that omits the 'module' key is routed to a legacy deserializer, which fails to enforce safe-mode protections. This results in the execution of marshalled Python bytecode during model graph construction. The issue arises because the safe_mode parameter defaults to None, which is treated as falsy, allowing the deserialization to proceed without safeguards. Other deserialization methods, such as keras.saving.load_model() and keras.models.model_from_json(), are not affected as they establish a SafeModeScope(True).
 
-### 17. CVE-2026-157324｜busybox / busybox
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T14:20:30.657)
+### 7. CVE-2026-18339｜keras-team / keras-team/keras
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:45.303)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.5 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:45.303 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：A vulnerability in keras-team/keras version 3.14.1 allows an attacker to cause memory exhaustion in the KerasFileEditor by opening a maliciously crafted weights or model file. The vulnerability arises due to the file editor's unbounded memory allocation when processing untrusted files. The issue stems from the absence of decompression-ratio checks, lack of cumulative memory budget enforcement, and an integer overflow in size computation. This can lead to the allocation of gigabytes of memory from a small malicious file, potentially causing a denial-of-service (DoS) condition. This vulnerability impacts workflows that involve inspecting untrusted model files before loading them, as well as any tooling or continuous integration systems that process uploaded models.
+
+### 8. CVE-2026-158991｜jez500 / PriceBuddy
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T18:19:27.527)
 - **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
 - **CVSS**：v4.0 8.3 (HIGH)
 - **EPSS**：未確認
 - **CISA KEV**：listed=false
 - **Exploitation status**：status=poc / source=nvd_ssvc
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T14:20:30.657 / 2026-12-22T16:24:01.267
-- **官方描述（原文）**：BusyBox httpd 1.31.0 through 1.38.0 contains an environment variable injection vulnerability that allows unauthenticated remote attackers to set HTTP_PROXY for CGI scripts via a Proxy request header. Attackers can send a Proxy header to CGI endpoints whose scripts make outbound HTTP requests, redirecting those requests and their credentials to an attacker-controlled proxy.
+- **Published / Updated**：2026-12-23T18:19:27.527 / 2026-12-23T19:18:29.890
+- **官方描述（原文）**：PriceBuddy 1.0.50 before 1.1.2 contains a server-side request forgery vulnerability in POST /api/meta-extraction that allows authenticated token holders to reach internal hosts. Attackers can submit a public URL that redirects or DNS-rebinds to loopback, internal services, or cloud metadata, reading responses via caller-supplied regex, xpath, or json scrape strategies.
 
-### 18. CVE-2026-157291｜doobidoo / mcp-memory-service
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T14:20:20.980)
-- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 7.7 (HIGH)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T14:20:20.980 / 2026-12-22T16:23:49.047
-- **官方描述（原文）**：mcp-memory-service before 13.2.1 contains an origin validation error in the mcp-memory-server entry point that skips Host and Origin validation when bound to 127.0.0.0/8 addresses other than 127.0.0.1. Attackers can use DNS rebinding from a malicious web page to send unauthenticated JSON-RPC requests and call memory tools to read, store, and delete memories.
-
-### 19. CVE-2026-157290｜doobidoo / mcp-memory-service
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T14:20:20.783)
-- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 7.1 (HIGH)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T14:20:20.783 / 2026-12-22T15:18:44.033
-- **官方描述（原文）**：mcp-memory-service 12.4.0 before 12.9.0 contains a missing authorization vulnerability in the handle_get_prompt() prompts/get handler, which skips OAuth store scope checks. Attackers holding a token scoped to a single store can request memory_analysis, knowledge_export, memory_review or memory_cleanup prompts to read memories from unauthorized stores.
-
-### 20. CVE-2026-157282｜doobidoo / mcp-memory-service
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T14:20:19.220)
-- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 8.7 (HIGH)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T14:20:19.220 / 2026-12-22T16:23:45.683
-- **官方描述（原文）**：mcp-memory-service before 12.10.0 contains a user interface misrepresentation vulnerability in the OAuth authorize page that hides the requesting client, redirect URI and scope. Unauthenticated attackers can register a client via open Dynamic Client Registration and phish the owner's API key consent to obtain admin-scoped tokens that read, modify and delete memories.
-
-### 21. CVE-2026-157269｜rConfig / rConfig Core
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T14:20:16.707)
-- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 7.1 (HIGH)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T14:20:16.707 / 2026-12-22T15:52:21.850
-- **官方描述（原文）**：rConfig Core 8.0.0 before 8.3.7 and rConfig Pro 8.0.0 before 8.5.1 contain an information disclosure vulnerability because MASK_DEVICE_CREDENTIALS is applied only in DeviceController. Attackers with a non-administrative User role can query CategoryController, TaskController, or DeviceCredentialsController endpoints to read decrypted credentials for managed routers, switches and firewalls.
-
-### 22. CVE-2026-157267｜rConfig / rConfig Core
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T14:20:16.317)
-- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 7.1 (HIGH)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T14:20:16.317 / 2026-12-22T16:23:40.050
-- **官方描述（原文）**：rConfig Core 8.0.0 before 8.3.7 contains an information disclosure vulnerability that allows authenticated users to read decrypted credentials through settings API show actions. Attackers with a non-administrative User role can request /api/settings/email/1 or /api/settings/banner/1 to obtain SMTP and default device and enable passwords in cleartext.
-
-### 23. CVE-2026-156913｜Edimax / BR-6428nS
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T17:19:12.000)
-- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 7.7 (HIGH)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T17:19:12.000 / 2026-12-22T17:19:12.220
-- **官方描述（原文）**：A vulnerability was identified in Edimax BR-6428nS 1.16. Affected by this vulnerability is the function setWAN of the file /bin/webs of the component goform. Such manipulation of the argument pppUserName leads to out-of-bounds write. The attack can be executed remotely. The exploit is publicly available and might be used. The vendor was contacted early about this disclosure but did not respond in any way.
-
-### 24. CVE-2026-156910｜Edimax / IC-5150W
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T16:23:36.490)
+### 9. CVE-2026-158943｜rohitg00 / agentmemory
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T17:18:22.620)
 - **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
 - **CVSS**：v4.0 8.6 (HIGH)
 - **EPSS**：未確認
 - **CISA KEV**：listed=false
 - **Exploitation status**：status=poc / source=nvd_ssvc
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T16:23:36.490 / 2026-12-22T20:19:22.910
-- **官方描述（原文）**：A vulnerability has been found in Edimax IC-5150W, IC-5160GC, IC-7113W and IC-3140W up to 3.10. This affects an unknown function of the file /camera-cgi/private/factory.cgi. The manipulation of the argument host leads to os command injection. The attack may be initiated remotely. The exploit has been disclosed to the public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.
+- **Published / Updated**：2026-12-23T17:18:22.620 / 2026-12-23T17:18:22.620
+- **官方描述（原文）**：agentmemory before 0.9.18 contains an origin validation error in the viewer server that allows remote attackers to reach the authenticated REST API proxy by never validating the Host header. Attackers can lure users to a malicious page and use DNS rebinding to point a hostname at 127.0.0.1, reading the full memory store or invoking write routes via proxyToRestApi().
 
-### 25. CVE-2026-156903｜Qihoo 360 / S5 Robot Vacuum
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T15:18:36.633)
+### 10. CVE-2026-158886｜Osmocom / libosmocore
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T15:18:55.967)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v4.0 8.7 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T15:18:55.967 / 2026-12-23T17:18:19.337
+- **官方描述（原文）**：Osmocom libosmocore 1.13.0 through 1.14.2 contains a NULL pointer dereference vulnerability in iofd_handle_segmented_read() in src/core/osmo_io.c that passes a NULL message buffer to read callbacks. Remote unauthenticated attackers can crash osmo-bsc by sending a 3-octet IPA header declaring an oversized payload to its Abis/IP OML or RSL port.
+
+### 11. CVE-2026-158880｜tirth8205 / code-review-graph
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T15:18:54.737)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v4.0 7.1 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T15:18:54.737 / 2026-12-23T17:18:18.943
+- **官方描述（原文）**：code-review-graph before 2.4.0 contains a path traversal vulnerability in get_review_context() that allows attackers to read arbitrary files by supplying traversal sequences or absolute paths in changed_files. Attackers can steer the MCP tool call through instructions planted in a reviewed repository to read SSH keys, tokens and configuration files returned in source_snippets.
+
+### 12. CVE-2026-158544｜TOTOLINK / A950RG
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T17:18:16.777)
 - **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
 - **CVSS**：v4.0 8.5 (HIGH)
 - **EPSS**：未確認
 - **CISA KEV**：listed=false
 - **Exploitation status**：status=poc / source=nvd_ssvc
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T15:18:36.633 / 2026-12-22T16:23:35.283
-- **官方描述（原文）**：A vulnerability was detected in Qihoo 360 S5 Robot Vacuum up to 1.8.9.2976. The affected element is an unknown function of the file /app/watchDoge of the component USB Update Routine. Performing a manipulation results in os command injection. The attack is only possible with local access. The exploit is now public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.
+- **Published / Updated**：2026-12-23T17:18:16.777 / 2026-12-23T18:19:23.920
+- **官方描述（原文）**：A vulnerability was determined in TOTOLINK A950RG 4.1.2cu.5268_B20221104. The impacted element is the function setWiFiWdsAddConfig of the file /lib/cste_modules/wireless.so. Executing a manipulation of the argument wdsList can lead to stack-based buffer overflow. The attack may be launched remotely. The exploit has been publicly disclosed and may be utilized.
 
-### 26. CVE-2026-156340｜TOTOLINK / A950RG
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T19:18:39.960)
-- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 8.5 (HIGH)
-- **EPSS**：0.01052 / percentile=0.66097
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T19:18:39.960 / 2026-12-22T19:18:40.213
-- **官方描述（原文）**：A vulnerability was determined in TOTOLINK A950RG up to 4.1.2cu.5268_B20221104. Affected is the function setWiFiWdsAddConfig of the file wireless.so. Executing a manipulation of the argument wdsList can lead to stack-based buffer overflow. The attack can be launched remotely. The exploit has been publicly disclosed and may be utilized.
-
-### 27. CVE-2026-156339｜TOTOLINK / A950RG
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T13:19:21.017)
-- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 8.5 (HIGH)
-- **EPSS**：0.01171 / percentile=0.6915
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T13:19:21.017 / 2026-12-22T13:19:21.277
-- **官方描述（原文）**：A vulnerability was found in TOTOLINK A950RG 4.1.2cu.5268_B20221104. This impacts the function setIPv6LanCfg.set_DhcpSParam in the library /lib/cste_modules/ipv6.so. Performing a manipulation of the argument interfacenameds results in stack-based buffer overflow. The attack can be initiated remotely. The exploit has been made public and could be used.
-
-### 28. CVE-2026-156337｜TOTOLINK / A950RG
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T19:18:39.697)
-- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 8.5 (HIGH)
-- **EPSS**：0.01509 / percentile=0.75866
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T19:18:39.697 / 2026-12-22T19:18:39.923
-- **官方描述（原文）**：A flaw has been found in TOTOLINK A950RG 4.1.2cu.5268_B20221104. The impacted element is the function setWiFiRepeaterConfig in the library /lib/cste_modules/wireless.so. This manipulation of the argument apcliKey causes stack-based buffer overflow. It is possible to initiate the attack remotely. The exploit has been published and may be used.
-
-### 29. CVE-2026-156255｜Linksys / Velop LN1100
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T19:18:38.630)
+### 13. CVE-2026-158536｜TOTOLINK / N300RT
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T15:18:45.590)
 - **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
 - **CVSS**：v4.0 8.6 (HIGH)
-- **EPSS**：0.01165 / percentile=0.69027
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T19:18:38.630 / 2026-12-22T19:18:38.850
-- **官方描述（原文）**：A security vulnerability has been detected in Linksys Velop LN1100 1.0.9.216616. This impacts an unknown function of the file /cgi-bin/container.cgi?CMD=install of the component Web Interface CGI Handler. Such manipulation of the argument c_name leads to path traversal. It is possible to launch the attack remotely. The exploit has been disclosed publicly and may be used. The vendor was contacted early about this disclosure but did not respond in any way.
-
-### 30. CVE-2026-156254｜Linksys / Velop LN1100
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T14:20:02.710)
-- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 8.5 (HIGH)
-- **EPSS**：0.04274 / percentile=0.91594
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T14:20:02.710 / 2026-12-22T14:20:02.940
-- **官方描述（原文）**：A weakness has been identified in Linksys Velop LN1100 1.0.9.216616. This affects the function ExecSysCommand of the component JNAP Diagnostics. This manipulation of the argument cmd/param causes os command injection. It is possible to initiate the attack remotely. The exploit has been made available to the public and could be used for attacks. The vendor was contacted early about this disclosure but did not respond in any way.
-
-### 31. CVE-2026-155820｜PHPCRM / StudERP
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T17:19:02.250)
-- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 8.7 (HIGH)
 - **EPSS**：未確認
 - **CISA KEV**：listed=false
 - **Exploitation status**：status=poc / source=nvd_ssvc
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T17:19:02.250 / 2026-12-22T21:58:10.757
-- **官方描述（原文）**：StudERP 17.1.1 contains an unrestricted file upload vulnerability in the photo field of the guru/profile/update teacher profile endpoint, which does not validate the extension or content of uploaded files and stores them in a web-accessible location where the web server executes them. Authenticated attackers with a teacher account can upload a PHP file as their profile photo and request its stored path to execute arbitrary code on the server.
+- **Published / Updated**：2026-12-23T15:18:45.590 / 2026-12-23T17:18:15.767
+- **官方描述（原文）**：A security vulnerability has been detected in TOTOLINK N300RT V3.4.0-B20201026.2033/V3.4.0-B20250430.1049. The affected element is the function formSiteSurveyProfile of the component Boa Web Server. The manipulation of the argument ssid0 leads to os command injection. The attack can be initiated remotely. The exploit has been disclosed publicly and may be used.
 
-### 32. CVE-2026-150083｜benoitc / hackney
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T08:19:03.110)
+### 14. CVE-2026-158533｜TOTOLINK / N350RT
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T13:18:23.120)
 - **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 8.2 (HIGH)
-- **EPSS**：0.00593 / percentile=0.49895
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T08:19:03.110 / 2026-12-22T18:19:36.433
-- **官方描述（原文）**：Inefficient Algorithmic Complexity vulnerability in hackney_altsvc in benoitc hackney allows an HTTP server to consume the CPU of the client node via an Alt-Svc response header of malformed entries. hackney_altsvc:parse_entries/2 checks that the parser made progress with Rest =:= Stripped, which compares the whole remaining header by content for each entry that starts with a non-token byte. The cost of a value such as !,!,!, grows with the square of its length. hackney_altsvc:parse_and_cache/3 runs in the connection process on every response, with default options. HTTP/1.1 limits the header section to 1 MiB. HTTP/2 has no limit on the decoded header list, and Alt-Svc fields repeated through the HPACK dynamic table decode to megabytes from a header block of a few kilobytes. A client that requests such a server repeatedly stops completing its other requests. This issue affects hackney: from 4.0.1 before 4.14.0.
-
-### 33. CVE-2026-147783｜benoitc / hackney
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T08:19:02.867)
-- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 8.2 (HIGH)
-- **EPSS**：0.00593 / percentile=0.49895
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T08:19:02.867 / 2026-12-22T19:18:28.630
-- **官方描述（原文）**：Improperly Controlled Sequential Memory Allocation vulnerability in hackney_ws in benoitc hackney allows a WebSocket server to exhaust the memory of the client node via empty non-final fragments. hackney_ws:parse_payload/9 and hackney_ws:parse_active_payload/8 keep each non-final fragment as one element of frag_buffer and count only its payload bytes against max_message_size. A fragment without payload adds an element and adds 0 to the count, so the limit is never reached, whatever its value. A server that the client connected to with hackney:ws_connect/2 can send two-byte continuation frames and never send a final frame. The hackney_ws process grows with each frame, and the application receives no message and no error. This issue affects hackney: from 4.0.1 before 4.14.0.
-
-### 34. CVE-2026-141131｜benoitc / hackney
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T08:19:01.387)
-- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 8.2 (HIGH)
-- **EPSS**：0.00593 / percentile=0.49895
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T08:19:01.387 / 2026-12-22T19:18:21.917
-- **官方描述（原文）**：Allocation of Resources Without Limits or Throttling vulnerability in hackney_conn and hackney_altsvc in benoitc hackney allows an HTTP/2 server to exhaust the memory of the client node via a response with repeated Alt-Svc header fields. hackney starts the h2 connection without max_header_list_size, so the decoded header list of an HTTP/2 response has no limit. A header block that adds one alt-svc field to the HPACK dynamic table and then references it many times decodes to megabytes of field values from a few kilobytes on the wire. hackney_altsvc:parse_and_cache/3 runs in the connection process on every response, with default options. It joins all Alt-Svc values into one binary, with a copy of the joined tail for each field, and then trims, lower-cases and parses the whole value. One such response makes the client use gigabytes of memory, and the operating system can stop the node. This issue affects hackney: from 4.0.0 before 4.14.0.
-
-### 35. CVE-2026-135639｜elixir-plug / plug
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T14:19:28.637)
-- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 8.7 (HIGH)
+- **CVSS**：v4.0 8.6 (HIGH)
 - **EPSS**：未確認
 - **CISA KEV**：listed=false
 - **Exploitation status**：status=poc / source=nvd_ssvc
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T14:19:28.637 / 2026-12-22T19:18:19.200
-- **官方描述（原文）**：Allocation of Resources Without Limits or Throttling vulnerability in plug_multipart in elixir-plug plug allows an unauthenticated remote attacker to exhaust memory via a multipart request whose parts carry many short header lines. Plug.Conn.read_part_headers/2 limits the header block of a part in bytes and does not limit its number of lines. Each parsed header holds more memory than its line occupies in the request. In src/plug_multipart.erl, :plug_multipart.parse_headers/2 builds each header name and value by appending to an empty binary, which allocates at least 256 bytes for each. Plug.Parsers.MULTIPART charges each header against its :length limit at less than the memory the header holds, and subtracts the charge only after the whole block is parsed. Any endpoint that uses Plug.Parsers with the :multipart parser is reachable. This issue affects plug: from 1.4.0-rc.0 before 1.20.5.
+- **Published / Updated**：2026-12-23T13:18:23.120 / 2026-12-23T13:18:23.357
+- **官方描述（原文）**：A vulnerability was identified in TOTOLINK N350RT 9.3.5u.6466_B20250825. This vulnerability affects the function setPasswordCfg of the file cstecgi.cgi. Such manipulation of the argument admpass leads to stack-based buffer overflow. The attack may be performed from remote. The exploit is publicly available and might be used.
 
-### 36. CVE-2026-130409｜elixir-plug / plug
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T14:19:26.973)
+### 15. CVE-2026-158317｜karakeep-app / karakeep
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T16:19:48.437)
 - **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 8.7 (HIGH)
+- **CVSS**：v3.1 8.1 (HIGH)
 - **EPSS**：未確認
 - **CISA KEV**：listed=false
 - **Exploitation status**：status=poc / source=nvd_ssvc
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T14:19:26.973 / 2026-12-22T19:18:16.773
-- **官方描述（原文）**：Allocation of Resources Without Limits or Throttling vulnerability in Plug.Conn.Query in elixir-plug plug allows an unauthenticated remote attacker to exhaust memory via a single request with many short, deeply nested parameter keys. The decoder allocates memory in proportion to the number of key segments in the input, not its size in bytes, and it does not limit the total number of parameters. A 1 MB urlencoded body of 10,000 keys with 32 nesting levels each, which is within the default :length limit, peaks at 217 MB of process heap. In lib/plug/conn/query.ex, Plug.Conn.Query.decode_each/2 stores every prefix of each key as its own entry in one intermediate map, and Plug.Conn.Query.decode_done/2 builds the result while that map is still live. Plug.Parsers.URLENCODED, Plug.Parsers.MULTIPART and Plug.Conn.fetch_query_params/2 pass request data to this decoder. This issue affects plug: from 1.15.0 before 1.20.5.
+- **Published / Updated**：2026-12-23T16:19:48.437 / 2026-12-23T17:18:15.450
+- **官方描述（原文）**：Karakeep is a self-hostable bookmarking app. Before 0.35.0, avatar cleanup can pass an unvalidated image value stored during email signup to the local filesystem asset store. On installations with self-registration enabled, a low-privileged user can cause deletion outside the user’s asset directory, including other users’ files and the application’s SQLite database. S3-backed installations are not affected by this filesystem traversal. Version 0.35.0 fixes the issue.
 
-### 37. CVE-2026-123636｜OpenRiak / riak_kv
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T17:18:39.453)
+### 16. CVE-2026-156610｜SolDevelo / Worklogs - Time Tracking and Reports for Jira Data Center
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T18:19:21.877)
 - **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 8.7 (HIGH)
-- **EPSS**：0.01211 / percentile=0.70092
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T17:18:39.453 / 2026-12-22T21:58:10.757
-- **官方描述（原文）**：Deserialization of Untrusted Data vulnerability in the handoff data handler of OpenRiak riak_kv allows a remote attacker to crash a node via a crafted handoff object. riak_kv_vnode:handle_handoff_data/2 decodes each object it receives during partition handoff with binary_to_term/1 in decode_binary_object/1, and again in riak_object:from_binary/3, without the safe option. The riak_core handoff receiver forwards PT_MSG_OBJ frames to the vnode without decoding them, so this decode is reachable even where the receiver's own decoding is safe, and the receiver checks no peer before forwarding unless handoff_ssl_options is set. A single object that names enough previously unseen atoms fills the atom table and aborts the virtual machine. The try/catch in handle_handoff_data/2 does not prevent this, because the atoms are interned before any pattern match fails. This issue affects riak_kv: before 3.4.2.
-
-### 38. CVE-2026-102651｜danieleteti / delphimvcframework
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T18:19:20.570)
-- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v3.1 8.2 (HIGH)
+- **CVSS**：v4.0 7.1 (HIGH)
 - **EPSS**：未確認
 - **CISA KEV**：listed=false
 - **Exploitation status**：status=poc / source=nvd_ssvc
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T18:19:20.570 / 2026-12-22T21:58:10.757
-- **官方描述（原文）**：DelphiMVCFramework is an open-source framework for building RESTful services, JSON-RPC APIs, web applications and MCP servers with Delphi. In versions 3.5.0-silicon-rc4 and earlier, the JWT middleware uses a publicly known signing secret when an application enables it without providing its own secret. An unauthenticated remote attacker can forge a token accepted by those deployments and impersonate users or assume their roles. The default is present in the middleware's convenience API as well as constructors. Version 3.5.0-silicon-rc5 fixes the issue.
+- **Published / Updated**：2026-12-23T18:19:21.877 / 2026-12-23T19:18:11.833
+- **官方描述（原文）**：SolDevelo Worklogs 1.6.9-jira11 for Jira Data Center allows an authenticated user to request worklogs by issue ID through POST /rest/com.soldevelo.apps.worklogs/1.0/issue/worklogs without a per-issue Browse Projects authorization check. Worklogs from restricted projects may be returned, including comments and author information.
 
-### 39. CVE-2026-77229｜Camunda / Camunda 8
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T20:19:35.260)
+### 17. CVE-2026-15364｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:45.140)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.5 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:45.140 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：NLTK versions up to 3.10.0-rc1 are affected by a vulnerability in the GDFA symmetrization routine for word alignments. The routine rescans the entire source-length-by-target-length grid on every growth round, and performs another full grid scan during a second pass. The grid dimensions are independent integer parameters that are not validated against the actual alignment contents, allowing attackers to supply large integers and trivial alignment data to force quadratic-time iterations. This can result in seconds to minutes of CPU usage per request, potentially blocking concurrent requests and taking the service offline. The vulnerability is classified under CWE-407: Inefficient Algorithmic Complexity.
+
+### 18. CVE-2026-15363｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:44.963)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.5 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:44.963 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：NLTK version 3.10.0-rc1 contains a vulnerability in its categorized Markdown corpus reader, specifically in the blockquote and list readers. These readers perform quadratic-time operations when processing Markdown documents due to inefficient algorithmic complexity (CWE-407). For each top-level block in a document, the readers perform two full-list scans of the token list, which grows with the document size. This makes the processing time proportional to the square of the document size. A service that uses these readers to process untrusted or user-supplied Markdown can be subjected to a denial-of-service (DoS) attack, where crafted documents cause significant CPU usage, potentially taking the service offline. This vulnerability is exploitable without authentication, special configuration, or large payloads, making it a realistic threat for services handling user-generated Markdown content.
+
+### 19. CVE-2026-14599｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:30.757)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.5 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:30.757 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：A vulnerability in the `Expression.simplify` function of the semantic module in nltk/nltk version 3.10.0-rc1 allows for uncontrolled resource consumption. The issue arises during the simplification of logic and lambda-calculus expressions by beta reduction. When the lambda body references its bound variable more than once, the argument is duplicated, leading to an exponentially large normal form. This results in exponential CPU and memory consumption, potentially causing a denial of service (DoS) by exhausting system resources. The vulnerability can be exploited via the public parse-and-simplify interface without requiring authentication or user interaction.
+
+### 20. CVE-2026-14598｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:30.590)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.5 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:30.590 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：A vulnerability in NLTK version 3.10.0-rc1 allows for a Regular Expression Denial of Service (ReDoS) attack in the `Text.findall` token search functionality. The issue arises from the transformation of token-regex queries into regular expressions with quantified groups, which are applied multi-position over a corpus. When processing a crafted input with a long run of quantified tokens and no following match, the engine performs quadratic rescans, leading to excessive CPU consumption. This vulnerability can be exploited to cause a denial of service in applications that expose the token-regex search or concordance over user-supplied text or queries. No authentication or user interaction is required for exploitation.
+
+### 21. CVE-2026-14597｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:30.433)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.5 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:30.433 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：NLTK version 3.10.0-rc1 contains a vulnerability in the Hungarian Snowball stemmer where an uncaught index error occurs when processing an empty string. This issue arises because the Hungarian Snowball stemmer does not include an empty-string guard, unlike other Snowball languages. An attacker could exploit this vulnerability to crash an application stemming Hungarian text derived from untrusted input, where an empty token can result from tokenization. This vulnerability does not require authentication or user interaction and is considered a low-severity edge-case robustness issue.
+
+### 22. CVE-2026-14595｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:30.280)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.5 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:30.280 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：NLTK version 3.10.0-rc1 contains a vulnerability in the skip-gram generator where the number of skip-grams per window grows polynomially in the skip distance and combinatorially in the gram size. This behavior, combined with the lack of parameter bounds or validation against sequence length, allows a tiny token list with a modest gram size and skip distance to produce an excessive number of tuples, leading to CPU and memory exhaustion. This vulnerability can be exploited by passing user-influenced skip parameters or a fixed large skip distance with attacker-controlled text into the generator, resulting in a denial-of-service condition. No authentication or user interaction is required to exploit this issue.
+
+### 23. CVE-2026-14594｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:30.127)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.5 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:30.127 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：NLTK version 3.10.0-rc1 contains a vulnerability in the `Tree.un_chomsky_normal_form` method. The un-binarization process involves recursive structural comparisons for removing artificial Chomsky-normal-form nodes, leading to quadratic time complexity. This inefficiency can be exploited by an attacker supplying a small normal-form tree, causing the un-binarization pass to consume excessive CPU resources. This results in a denial of service (DoS) condition, where a worker core can be pinned for seconds or minutes depending on the input size. The vulnerability requires the application to un-binarize a parse tree or normal-form treebank entry derived from untrusted input, with no authentication or user interaction required.
+
+### 24. CVE-2026-14593｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:29.957)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.5 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:29.957 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：NLTK version 3.10.0-rc1 contains a vulnerability in its segmentation metrics, specifically in the window-difference and pk metrics. The implementation involves sliding a window across the segmentation and counting boundary symbols over the window slice, which is linear in the window size and runs once per position. With the window size proportional to half the segmentation length, the total computational complexity becomes quadratic in the segmentation length. Additionally, the per-position slice count is recomputed from scratch each time rather than being maintained incrementally, leading to inefficiency. This vulnerability can result in a denial of service, as processing large segmentations (e.g., about a megabyte) can consume significant CPU resources, potentially pinning a worker. The issue arises when these metrics are computed on segmentation output derived from untrusted text, without requiring authentication or user interaction.
+
+### 25. CVE-2026-14591｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:29.787)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.5 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:29.787 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：NLTK version 3.10.0-rc1 contains a divide-by-zero vulnerability in the pk segmentation metric. When the window size is not supplied, the metric calculates it by dividing the length by twice the count of the boundary symbol in the reference. If the reference contains no boundary symbol, this results in a zero divisor, causing an uncaught divide-by-zero error. This issue can lead to a denial of service when processing segmentation output derived from untrusted text. No authentication or user interaction is required to exploit this vulnerability.
+
+### 26. CVE-2026-14590｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:29.623)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.5 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:29.623 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：In nltk/nltk version 3.10.0-rc1, the NomBank instance parser fails to validate the sentence-number, word-number, and predicate fields in corpus lines. This results in an uncaught exception when processing malformed lines, causing the parser to abort iteration over the entire corpus. This vulnerability can be exploited by providing a single malformed line in a NomBank file, leading to a denial of service. No authentication or user interaction is required to trigger this issue.
+
+### 27. CVE-2026-14589｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:29.453)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.5 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:29.453 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：In nltk/nltk version 3.10.0-rc1, the PropBank instance parser fails to validate the sentence-number and word-number fields, as well as arguments split on a separator. This results in an uncaught exception when processing malformed corpus lines. The issue causes the entire corpus iteration to abort if a single malformed line is encountered. This vulnerability can be exploited when an application processes user-supplied or third-party data in the PropBank format, requiring no authentication or user interaction.
+
+### 28. CVE-2026-14588｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:29.283)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.5 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:29.283 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：In NLTK version 3.10.0-rc1, the LEPOR word aligner contains two vulnerabilities. First, an uncaught error occurs when a hypothesis token appears two or more times in the reference, leading to an out-of-range error due to improper initialization of a match-flag list. Second, the aligner exhibits quadratic complexity, as it counts occurrences of each hypothesis token in the reference in a manner that scales poorly with input length. These issues can result in a denial of service (DoS) when processing untrusted hypothesis text. No authentication or user interaction is required to exploit these vulnerabilities.
+
+### 29. CVE-2026-14579｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:29.110)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.5 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:29.110 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：NLTK version 3.10.0-rc1 is vulnerable to a Denial of Service (DoS) issue in its CoNLL and CMUdict corpus readers. These readers fail to validate the shape of a corpus line before splitting or indexing it, leading to an uncaught exception when encountering a malformed line. This exception propagates out of the standard public reader method, aborting iteration over the entire corpus. The vulnerability can be triggered by a single malformed line in a corpus file, provided the application reads user-supplied or third-party data in these formats. No authentication or user interaction is required to exploit this issue.
+
+### 30. CVE-2026-14578｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:28.947)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.5 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:28.947 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：A vulnerability in NLTK version 3.10.0-rc1 allows a denial of service (DoS) condition in the CHILDESCorpusReader.convert_age method. The issue arises from a NULL pointer dereference caused by an uncaught NoneType dereference when the method processes malformed age strings. Specifically, the method matches input strings against a rigid pattern and immediately dereferences the match result without verifying its success. If the match fails, an uncaught attribute error is raised, leading to a crash. This vulnerability can be exploited if an application calls the helper method on attacker-controlled strings. No authentication or user interaction is required to exploit this issue. The internal corpus walk is unaffected and does not crash.
+
+### 31. CVE-2026-14577｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:28.797)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.5 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:28.797 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：A vulnerability in the phonetic alignment function of nltk/nltk version 3.10.0-rc1 allows for a denial of service (DoS) attack. The function uses a similarity matrix with quadratic complexity relative to the input length and a recursive helper function without a depth bound. An attacker can exploit this by providing long input strings, causing excessive CPU consumption and eventually triggering an uncaught recursion error that crashes the application. This issue requires no authentication or user interaction and is classified as a secondary-severity vulnerability.
+
+### 32. CVE-2026-14576｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:28.633)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.5 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:28.633 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：NLTK version 3.10.0-rc1 contains a vulnerability in its first-order theorem provers, specifically in the `prove` method of the resolution and tableau provers. The `prove` method lacks iteration caps, clause or branch limits, and timeouts, allowing attacker-supplied formulas to drive unbounded proof searches. This results in a denial-of-service condition: the resolution prover saturates an ever-growing clause list, pinning a CPU core indefinitely, while the tableau prover either crashes with an uncaught recursion error or hangs indefinitely depending on the stack size. This vulnerability can be exploited in services that process untrusted logical input, such as natural-language-inference back-ends or semantic search systems, where a single malicious request can stall or crash the worker. No authentication or user interaction is required to exploit this issue.
+
+### 33. CVE-2026-13263｜keras-team / keras-team/keras
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:27.993)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.0 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:27.993 / 2026-12-23T17:18:05.160
+- **官方描述（原文）**：In keras-team/keras version 3.15.0, the dataset loaders `keras.datasets.imdb.load_data` and `keras.datasets.reuters.load_data` use `np.load` with `allow_pickle=True`, which can lead to arbitrary code execution when loading maliciously crafted `.npz` files. This issue arises because these loaders rely on object-dtype arrays, which are serialized as pickle blobs. While similar vulnerabilities were addressed in other dataset loaders (e.g., mnist, boston_housing, california_housing) by setting `allow_pickle=False`, this fix cannot be directly applied to imdb and reuters due to their reliance on pickled object arrays. The vulnerability is classified as Low to Moderate severity, as the default configuration includes a pinned SHA256 hash that mitigates straightforward substitution attacks. However, the exposure remains in scenarios where the hash does not protect, such as compromised upstream artifacts or downstream wrappers that bypass the hash gate.
+
+### 34. CVE-2026-13123｜keras-team / keras-team/keras
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:27.673)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 8.8 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:27.673 / 2026-12-23T17:18:05.013
+- **官方描述（原文）**：In keras 3.15.0, the functions keras.utils.get_file with extract=True and keras.utils.extract_archive are vulnerable to a symlink directory traversal issue. The containment check for extracted files is implemented incorrectly, allowing an attacker to craft a malicious TAR archive containing a symlink and a file path that traverses outside the intended extraction directory. This vulnerability can be exploited to write files to arbitrary locations, potentially leading to remote code execution by placing files in auto-executed locations such as Python .pth files, shell rc files, or autostart entries.
+
+### 35. CVE-2026-12929｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:26.063)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.5 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:26.063 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：NLTK version 3.10.0-rc1 contains a vulnerability in the METEOR scoring implementation. The word aligner compares every hypothesis token against every reference token, and when the hypothesis and reference share no tokens, the shrink step does not execute. This results in a nested loop running the full product of the hypothesis length and the reference length. Additionally, two subsequent stages rerun the same full scan over the leftover lists, with one stage also performing synonym lookups. This inefficient algorithmic complexity (CWE-407) allows an attacker to cause a denial of service (DoS) by submitting low-overlap text, which ties up a worker core for tens of seconds per scoring request. Repeated requests can exhaust the worker pool. No authentication or user interaction is required to exploit this vulnerability.
+
+### 36. CVE-2026-12928｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:25.890)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.5 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:25.890 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：NLTK version 3.10.0-rc1 contains a vulnerability in the NgramCounter component where memory allocation is unbounded during the training of a language model on attacker-controlled corpora. The n-gram counter stores every n-gram of every order in a nested dictionary tree without a cap on the number of entries. This allows an attacker to supply a corpus with a high number of distinct tokens, causing memory allocation proportional to the number of distinct n-grams. This can lead to memory exhaustion, triggering the out-of-memory killer and potentially taking down the worker and co-located processes on the host. The vulnerability requires no authentication or user interaction and is triggered when the model's fit method is called on the attacker-supplied corpus.
+
+### 37. CVE-2026-12886｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:25.123)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.5 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:25.123 / 2026-12-23T17:18:04.513
+- **官方描述（原文）**：NLTK version 3.10.0-rc1 is vulnerable to uncontrolled resource consumption in its ChartParser and its subclasses. When parsing a token sequence against a context-free grammar, a highly ambiguous grammar can cause the number of parses to grow exponentially with the sentence length. This results in unbounded runtime or memory exhaustion, leading to a denial of service. The vulnerability can be exploited by providing a tiny, untrusted grammar and a short sentence as input. This issue affects any endpoint that parses user-supplied sentences with user-supplied grammars, requiring no authentication, user interaction, or non-default configuration.
+
+### 38. CVE-2026-12873｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:24.963)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.5 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:24.963 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：NLTK version 3.10.0-rc1 is vulnerable to a quadratic time and memory Denial of Service (DoS) in the `resolve_anaphora` function of the Discourse Representation Theory (DRT) module. The vulnerability arises from the function's inefficient handling of pronoun conditions and discourse referents, where each pronoun condition scans all referents and builds a candidate list, leading to time and memory usage proportional to the square of the number of referents. This allows a small structured input string to consume excessive CPU and memory resources, potentially causing out-of-memory errors or process pinning. The issue can be exploited through the public parse-and-resolve interface without requiring authentication, user interaction, or non-default configurations.
+
+### 39. CVE-2026-12871｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:24.807)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.0 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:24.807 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：A vulnerability in the `data.retrieve` function of nltk/nltk version 3.10.0-rc1 allows an attacker to bypass the file-access sandbox and perform arbitrary file writes. The function uses the built-in `open` for output paths instead of routing writes through the library's centralized file-access sentinel. This bypass neutralizes the file-access enforcement policy, enabling the creation of arbitrary local files outside the allowed data roots. An attacker can control both the destination path and the content, potentially leading to remote code execution through planted auto-executed files.
+
+### 40. CVE-2026-12870｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:24.640)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.5 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:24.640 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：A vulnerability in the `phrase_extraction` function of NLTK versions up to 3.10.0-rc1 allows for a denial of service (DoS) attack due to inefficient algorithmic complexity. The function extracts all consistent phrase pairs from a source and target sentence and a word alignment, with the maximum phrase length defaulting to the full sentence length. This results in a quadratic number of phrase pairs being enumerated, each storing a phrase string proportional to the sentence length, leading to cubic total work and memory usage. A modest sentence pair (a few hundred to a thousand words) can consume significant CPU time and memory, potentially causing the process to be pinned or terminated due to out-of-memory conditions. This vulnerability requires no authentication, user interaction, or non-default configuration to exploit.
+
+### 41. CVE-2026-12861｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:23.990)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.5 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:23.990 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：In NLTK version 3.10.0-rc1, the `everygrams` utility in the `nltk.util` module is vulnerable to a denial of service due to improper validation of the default `max_len` parameter. By default, the `max_len` parameter expands to the full sequence length, causing the utility to generate all n-grams of every length up to the input length. Materializing the output results in memory allocation proportional to the cube of the input length. A small input of a few thousand tokens can exhaust system memory, leading to a denial of service. This vulnerability can be triggered without authentication, user interaction, or non-default configuration.
+
+### 42. CVE-2026-12840｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:23.827)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.5 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:23.827 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：NLTK version 3.10.0-rc1 is vulnerable to a denial-of-service (DoS) attack due to inefficient algorithmic complexity in its semantic model evaluation. The evaluate method processes logic formulas with recursive satisfaction checking, where nested quantifiers iterate over the entire domain and recurse into sub-formulas. This results in computational work proportional to the domain size raised to the power of the nesting depth. An attacker can craft a small formula with deeply nested quantifiers to exhaust CPU resources, causing unbounded computation. This vulnerability is exploitable without authentication, user interaction, or non-default configurations.
+
+### 43. CVE-2026-12839｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:23.653)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.5 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:23.653 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：NLTK version 3.10.0-rc1 contains a vulnerability in the ConfusionMatrix type where a short input sequence with all-distinct values can cause a quadratic memory allocation. The ConfusionMatrix constructor builds and retains a dense matrix whose dimensions are determined by the number of distinct values across the reference and test sequences. This results in memory exhaustion and a denial of service (DoS) when the number of distinct values is large, as the memory usage grows quadratically with the distinct-value count. This issue can be triggered without authentication, user interaction, or non-default configuration.
+
+### 44. CVE-2026-12838｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:23.490)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.5 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:23.490 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：NLTK version 3.10.0-rc1 is vulnerable to a quadratic-memory denial-of-service (DoS) in the `edit_distance` function. The function allocates a dynamic-programming matrix proportional to the product of the lengths of the two input strings, leading to excessive memory consumption. This vulnerability can be exploited by providing two moderately-long attacker-controlled strings, resulting in memory exhaustion and a denial-of-service condition. The issue arises because the function unnecessarily materializes the full matrix instead of using a more memory-efficient approach, such as two rolling rows. No authentication, user interaction, or non-default configuration is required to exploit this vulnerability.
+
+### 45. CVE-2026-12837｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:23.317)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.5 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:23.317 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：A vulnerability in the alignment type parsing of word-alignment strings in the GIZA interchange format in nltk/nltk version 3.10.0-rc1 allows for unbounded memory allocation. The left index of each pair is converted with an unbounded integer conversion, and the maximum left index is used as the size of a dense list. This can result in a multi-gigabyte allocation from a single crafted pair with a large left index, leading to a denial of service. The issue is caused by the allocation of dense lists sized by the largest left index rather than the number of pairs, resulting in significant memory amplification. This vulnerability can be exploited without authentication, user interaction, or non-default configuration.
+
+### 46. CVE-2026-12836｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:23.157)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.5 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:23.157 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：NLTK versions up to 3.10.0-rc1 are vulnerable to an exponential Regular Expression Denial of Service (ReDoS) in the XMLCorpusView module. The vulnerability arises from the use of a regular expression with catastrophic backtracking in the `_VALID_XML_RE` pattern. This pattern is used to validate fragments of XML corpus files read by the engine. An attacker can exploit this by providing a maliciously crafted corpus file, causing the validation process to consume excessive CPU resources. A single 250-byte malicious file can monopolize a CPU core indefinitely, leading to a denial of service. This issue affects applications that process untrusted corpora using the standard reader API, without requiring authentication, user interaction, or non-default configurations.
+
+### 47. CVE-2026-12833｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:22.833)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.5 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:22.833 / 2026-12-23T16:19:43.637
+- **官方描述（原文）**：NLTK versions up to 3.10.0-rc1 are vulnerable to a Regular Expression Denial of Service (ReDoS) in the CCG lexicon parser. The parser processes combinatory categorial grammar lexicons and uses a module-level regular expression that exhibits quadratic complexity when parsing lines containing long runs of equals or dash characters without a closing arrow character. This results in excessive backtracking, causing significant CPU consumption. An attacker can exploit this vulnerability by supplying a specially crafted CCG lexicon, leading to a denial of service condition. No authentication, user interaction, or non-default configuration is required to exploit this issue.
+
+### 48. CVE-2026-12830｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:22.513)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.5 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:22.513 / 2026-12-23T16:19:43.293
+- **官方描述（原文）**：NLTK version 3.10.0-rc1 is vulnerable to a Denial of Service (DoS) attack due to an inefficient algorithmic complexity in the RIBES machine-translation metric. The vulnerability arises from the eager materialization of n-grams and subsequent operations that result in a worst-case quartic time complexity. This allows an attacker to send a small, unauthenticated request to any RIBES-scoring endpoint, consuming significant CPU resources and exhausting memory. This can lead to service unavailability or worker crashes. No authentication, user interaction, or non-default configuration is required to exploit this vulnerability.
+
+### 49. CVE-2026-12829｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:22.350)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.5 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:22.350 / 2026-12-23T16:19:43.143
+- **官方描述（原文）**：A vulnerability in the VADER sentiment analyzer of nltk/nltk version 3.10.0-rc1 allows for a remote denial of service (DoS) attack. The issue arises from the algorithmic complexity of the scoring function, which processes user-supplied text. The function's core loop performs a linear index lookup for each token in a token list, resulting in quadratic time complexity. An attacker can exploit this by sending a moderate-sized HTTP request containing a few hundred kilobytes of distinct words, which ties up a CPU core for several seconds. Multiple concurrent requests can exhaust the worker pool, rendering the service offline. This vulnerability does not require authentication, user interaction, or non-default configurations.
+
+### 50. CVE-2026-12678｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:21.587)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.0 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:21.587 / 2026-12-23T16:19:42.563
+- **官方描述（原文）**：A vulnerability in NLTK version 3.10.0-rc1 allows arbitrary native code execution when the Boxer module is configured with a relative bin_dir. Boxer locates its external candc and boxer executables from the caller-supplied bin_dir constructor argument and executes them using a subprocess call. If bin_dir is a relative path, the resulting program path contains a path separator, leading to the execution of binaries in the current working directory instead of consulting PATH. An attacker who can place malicious files named candc and boxer in the application's current working directory can exploit this behavior to execute arbitrary code as the user running the application. This vulnerability requires the application to construct Boxer with a relative bin_dir and for the attacker to have write access to the application's current working directory.
+
+### 51. CVE-2026-12677｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:21.423)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.0 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:21.423 / 2026-12-23T16:19:42.413
+- **官方描述（原文）**：A vulnerability in the NLTK library, version 3.10.0-rc1, allows for arbitrary native code execution due to an untrusted search path issue in the Senna pipeline. The pipeline constructs the path to the external Senna executable by combining a caller-supplied directory with a fixed platform-specific binary name and executes it using a subprocess call. If the caller-supplied directory is a relative path, such as the current working directory, an attacker can place a malicious executable with the platform's Senna binary name in the application's current working directory. This executable will be executed as a native program, leading to arbitrary code execution. The vulnerability requires the application to construct the Senna pipeline with a relative directory argument and for the attacker to have write access to the application's current working directory.
+
+### 52. CVE-2026-12676｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:21.270)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.0 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:21.270 / 2026-12-23T16:19:42.280
+- **官方描述（原文）**：A vulnerability in NLTK version 3.10.0-rc1 allows for arbitrary code execution due to an untrusted search path in the Weka classifier module. The module prioritizes the current working directory when searching for the weka.jar file, allowing an attacker to place a malicious weka.jar in the working directory. This malicious file is executed by the Java Virtual Machine (JVM) when the Weka classifier is used for classification or training. The vulnerability does not require any environment variable or non-default argument, making it a genuine untrusted search path and unverified code load issue. Exploitation requires the attacker to have write access to the application's current working directory.
+
+### 53. CVE-2026-12675｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:21.110)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.0 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:21.110 / 2026-12-23T16:19:42.147
+- **官方描述（原文）**：NLTK version 3.10.0-rc1 contains a vulnerability in the ReppTokenizer module where an untrusted search path is used to execute an external REPP binary. The program path is constructed by joining a chosen directory and a fixed subpath, which includes a separator. This causes the subprocess call to execute the binary relative to the current working directory instead of searching the PATH. An attacker with the ability to write an executable at the specified subpath within the application's current working directory can achieve arbitrary code execution.
+
+### 54. CVE-2026-12674｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:20.943)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.5 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:20.943 / 2026-12-23T16:19:42.000
+- **官方描述（原文）**：NLTK version 3.10.0-rc1 contains a vulnerability in its downloader module where a lexical containment check fails to resolve symbolic links. This allows an attacker to create a symlink within the download directory that points outside of it, enabling arbitrary file writes with attacker-controlled content. The vulnerability can lead to remote code execution by writing malicious content to sensitive files such as shell startup files, SSH authorized-keys files, cron files, or autostart entries. The issue arises because the lexical check does not use realpath to resolve symlinks, unlike the ZIP extraction path, which is hardened against such attacks.
+
+### 55. CVE-2026-12641｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:20.633)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.0 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:20.633 / 2026-12-23T16:19:40.993
+- **官方描述（原文）**：A vulnerability in NLTK version 3.10.0 allows for remote code execution due to the way the MaltParser component handles the current working directory search path. Specifically, the application collects all JAR files in the current working directory and adds them to the Java classpath before executing the MaltParser main class. An attacker with the ability to write to the application's current working directory can introduce malicious JAR files with specific names (e.g., log4j, libsvm, liblinear, maltparser) that are loaded and executed in the Java Virtual Machine (JVM). This vulnerability can be exploited in scenarios where writable working directories are used, such as web-application working directories, data-pipeline scratch directories, upload-staging directories, or shared multi-user directories.
+
+### 56. CVE-2026-12637｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:19.990)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.5 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:19.990 / 2026-12-23T16:19:40.437
+- **官方描述（原文）**：A Regular Expression Denial of Service (ReDoS) vulnerability exists in the TextTilingTokenizer component of nltk version 3.10.0. The tokenize() method of TextTilingTokenizer uses a paragraph-break regex to identify paragraph breaks in input text. When processing input containing a long run of horizontal whitespace without a blank line, the regex's finditer function exhibits quadratic backtracking behavior. This results in O(n^2) complexity, where n is the length of the input. An attacker can exploit this vulnerability by providing specially crafted input, causing significant CPU exhaustion and denial of service. This issue affects applications that use TextTilingTokenizer for topic segmentation on untrusted input.
+
+### 57. CVE-2026-12499｜huggingface / huggingface/transformers
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:19.823)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.8 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:19.823 / 2026-12-23T16:19:40.293
+- **官方描述（原文）**：In huggingface/transformers versions prior to 5.12.0, a vulnerability in the `generate()` function allows arbitrary code execution when the `custom_generate` parameter is set to a local directory. The function imports and executes the `custom_generate/generate.py` file from the specified directory without requiring the `trust_remote_code` flag to be set to `True`. This bypasses the documented security control that is intended to prevent execution of untrusted code. The issue arises due to a combination of defects in the `load_custom_generate` function, including improper handling of local paths, a trust resolver that does not raise errors for local code, and the discarding of the resolver's return value. An attacker with control over the directory content can exploit this vulnerability to execute arbitrary OS commands, access in-process secrets, and perform other malicious actions within the victim's process.
+
+### 58. CVE-2026-10614｜huggingface / huggingface/transformers
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:17.440)
+- **Risk**：WATCH / score 30；reasons：POC_AVAILABLE(+10)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 7.8 (HIGH)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:17.440 / 2026-12-23T17:18:03.440
+- **官方描述（原文）**：huggingface/transformers v5.9.0 contains a vulnerability in the `compressed-tensors` quantization configuration. Specifically, the `sparsity_config.format` field in `config.json` is attacker-controlled and passed without validation to the `compressed_tensors` registry. This allows an attacker to specify a `"<file_path>:<attribute>"` plugin spec, leading to arbitrary file execution via the `exec_module` function during quantizer setup. This vulnerability enables remote code execution in the victim's process when loading a model repository using the `AutoModelForCausalLM.from_pretrained` API, even with `trust_remote_code` set to False. No valid model weights are required for exploitation, as the attack occurs before weights are loaded.
+
+### 59. CVE-2026-19495｜IBM / Security Verify Access
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T16:19:52.577)
 - **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.2 (CRITICAL)
+- **CVSS**：v3.1 9.1 (CRITICAL)
 - **EPSS**：未確認
 - **CISA KEV**：listed=false
-- **Exploitation status**：status=unconfirmed / source=未確認
+- **Exploitation status**：status=none / source=nvd_ssvc
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T20:19:35.260 / 2026-12-22T20:19:35.420
-- **官方描述（原文）**：Camunda 8.9.0 before 8.9.18 and 8.10.0-alpha4 through 8.10.0-alpha5 contain an insecure deserialization vulnerability in the Zeebe cluster transport, where Namespaces.BASIC registers Kryo's JavaSerializer for the map entry type returned by Guava's Maps.immutableEntry. JavaSerializer delegates to java.io.ObjectInputStream, which ignores Kryo's registration allowlist, so any object graph nested in a map entry key or value is reconstructed despite setRegistrationRequired(true) on the SWIM gossip, cluster event, unicast and Raft paths. Attackers able to reach the unauthenticated cluster ports can send a crafted message that deserializes arbitrary classes and, combined with a gadget chain such as the bundled Commons Collections 3.1-RC1 library, can lead to code execution as the broker service account.
+- **Published / Updated**：2026-12-23T16:19:52.577 / 2026-12-23T17:18:27.127
+- **官方描述（原文）**：IBM Security Verify Access 10.0 through 10.0.9.4 Interim Fix 001 and IBM Verify Identity Access 11.0 through 11.0.3.2 Interim Fix 001 Appliance could allow a remote attacker to forge security tokens due to improper authentication.
 
-### 40. CVE-2026-67467｜NVIDIA / Dynamo
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T14:21:18.843)
+### 60. CVE-2026-19235｜Mysoft Dijital Dönüşüm A.Ş. / Kargo CRM
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:45.507)
 - **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
 - **CVSS**：v3.1 9.8 (CRITICAL)
 - **EPSS**：未確認
 - **CISA KEV**：listed=false
 - **Exploitation status**：status=none / source=nvd_ssvc
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T14:21:18.843 / 2026-12-22T19:18:55.513
-- **官方描述（原文）**：NVIDIA Dynamo for Linux contains a vulnerability where an unauthenticated network attacker could cause deserialization of untrusted data. A successful exploit of this vulnerability might lead to code execution, data tampering, denial of service, and information disclosure.
+- **Published / Updated**：2026-12-23T14:19:45.507 / 2026-12-23T17:18:26.980
+- **官方描述（原文）**：Improper neutralization of special elements used in an SQL command ('SQL injection') vulnerability in Mysoft Dijital Dönüşüm A.Ş. Kargo CRM allows SQL Injection. This issue affects Kargo CRM: from 03.045 before 04.0268.
 
-### 41. CVE-2026-47607｜NVIDIA / UFM Enterprise - GA
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T14:21:17.243)
+### 61. CVE-2026-19180｜XONA / CSG
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T15:18:58.907)
+- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v4.0 9.4 (CRITICAL)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=none / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T15:18:58.907 / 2026-12-23T16:19:52.463
+- **官方描述（原文）**：Missing authentication for critical function vulnerability in XONA CSG. This issue affects CSG: 5.3.0.
+
+### 62. CVE-2026-17205｜IBM / Security Verify Access
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T16:19:51.510)
+- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.1 9.8 (CRITICAL)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=none / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T16:19:51.510 / 2026-12-24T05:19:02.343
+- **官方描述（原文）**：IBM Security Verify Access 10.0 through 10.0.9.4 Interim Fix 001 and IBM Verify Identity Access 11.0 through 11.0.3.2 Interim Fix 001 Appliance could allow a remote attacker to bypass authentication due to improper authentication and certificate validation.
+
+### 63. CVE-2026-16995｜IBM / Security Verify Access
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T16:19:51.320)
 - **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
 - **CVSS**：v3.1 9.0 (CRITICAL)
 - **EPSS**：未確認
 - **CISA KEV**：listed=false
 - **Exploitation status**：status=none / source=nvd_ssvc
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T14:21:17.243 / 2026-12-22T19:18:54.333
-- **官方描述（原文）**：NVIDIA UFM Enterprise for InfiniBand platforms contains a vulnerability in the SHARP_AM component, where a user on the compute node could cause a stack-based buffer overflow by sending crafted messages. A successful exploit of this vulnerability might lead to code execution.
+- **Published / Updated**：2026-12-23T16:19:51.320 / 2026-12-24T05:19:02.170
+- **官方描述（原文）**：IBM Security Verify Access 10.0 through 10.0.9.4 Interim Fix 001 and IBM Verify Identity Access 11.0 through 11.0.3.2 Interim Fix 001 Appliance could allow a remote attacker to execute arbitrary code due to unsafe deserialization of Java objects.
 
-### 42. CVE-2026-158336｜twentyhq / twenty
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T00:19:03.670)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.1 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=unconfirmed / source=未確認
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-23T00:19:03.670 / 2026-12-23T00:19:03.833
-- **官方描述（原文）**：Twenty before 2.74.0 contains an improper authentication vulnerability in workspace invitation handling that allows unauthenticated attackers to claim pending invitations by registering the invitee's email when email verification is not required. Attackers can obtain the personalInviteToken from signUp, signIn or currentUser responses and redeem it via signUpInWorkspace or password sign-in to join the workspace with the invitation's role.
-
-### 43. CVE-2026-158298｜OpenVoiceOS / ovos-tts-plugin-cotovia
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T23:18:41.493)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.3 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=unconfirmed / source=未確認
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T23:18:41.493 / 2026-12-22T23:18:41.493
-- **官方描述（原文）**：ovos-tts-plugin-cotovia before 0.5.1a1 contains an OS command injection vulnerability in CotoviaTTSPlugin.get_tts() that interpolates the text to synthesize into a shell command run with subprocess.call(shell=True). Attackers who control spoken text, such as unauthenticated ovos-tts-server clients, can include $() or backtick command substitution to execute commands as the TTS process user.
-
-### 44. CVE-2026-158278｜avitorio / outstatic
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T23:18:37.670)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.3 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=unconfirmed / source=未確認
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T23:18:37.670 / 2026-12-22T23:18:37.670
-- **官方描述（原文）**：Outstatic 1.5.0-canary.0 before 2.2.6 contains a cross-site scripting vulnerability in the /api/outstatic/media/* route that serves fetched GitHub files without Content-Type or CSP headers. Attackers can send signed-in editors a media link to attacker-hosted HTML or SVG files, executing script that steals the editor's session and repo-scoped GitHub token.
-
-### 45. CVE-2026-158271｜rConfig / rConfig Core
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T23:18:36.217)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.3 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=unconfirmed / source=未確認
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T23:18:36.217 / 2026-12-22T23:18:36.217
-- **官方描述（原文）**：rConfig Core 8.0.0 before 8.3.10 and rConfig Pro 8.0.0 before 8.5.1 contain a cross-site scripting vulnerability via client-side Vue template injection on sign-in pages, allowing attackers to execute script in victims' browsers. Authenticated users can store Vue expressions in the login banner via PATCH /api/settings/banner/1, and unauthenticated attackers can craft /password/reset/{token} links to steal sign-in credentials and act within victim sessions.
-
-### 46. CVE-2026-158270｜rConfig / rConfig Core
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T23:18:36.010)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.1 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=unconfirmed / source=未確認
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T23:18:36.010 / 2026-12-22T23:18:36.177
-- **官方描述（原文）**：rConfig Core 8.0.0 before 8.3.9 contains an improper certificate validation vulnerability in SocialiteController::redirect() that disables TLS verification when downloading SAML2 identity provider metadata. Network-positioned attackers can serve metadata containing a signing certificate they control to forge SAML sign-ins as any SSO-linked account, including administrators.
-
-### 47. CVE-2026-158251｜Proxmox Server Solutions GmbH / libpve-network-api-perl
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T23:18:32.437)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.4 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=unconfirmed / source=未確認
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T23:18:32.437 / 2026-12-22T23:18:32.437
-- **官方描述（原文）**：Proxmox VE libpve-network-api-perl before 1.6.16 contains an OS command injection vulnerability that allows SDN administrators to execute root commands by abusing inconsistent subnet identifier parsing. Attackers holding the PVESDNAdmin role can create a subnet with shell metacharacters interpolated into ifupdown2 route or SNAT lines, executing commands as root on every cluster node.
-
-### 48. CVE-2026-158243｜kalcaddle / kodbox
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T23:18:30.987)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.3 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=unconfirmed / source=未確認
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T23:18:30.987 / 2026-12-22T23:18:30.987
-- **官方描述（原文）**：Kodbox before 1.71.04 contains an authentication bypass vulnerability in KodSSO::checkToken() that allows unauthenticated attackers to forge identities by spoofing the Host header. Attackers can point the Host, X-Forwarded-Host, or X-Forwarded-Server header at a controlled server returning forged administrator JSON to reach the bundled Adminer database manager.
-
-### 49. CVE-2026-158192｜Red Hat / Confidential Compute Attestation
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T21:18:10.877)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v3.1 9.9 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=unconfirmed / source=未確認
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T21:18:10.877 / 2026-12-22T21:18:11.030
-- **官方描述（原文）**：Source review identified potential unauthenticated cross-namespace access through Agent Sandbox's router. In the reviewed allow-all configuration, a caller able to reach the router can name another tenant's sandbox and proxy requests into it, including sandbox process-execution requests. This may bypass the sandbox network isolation that trusts the router as an authorized ingress source.
-
-### 50. CVE-2026-158189｜Red Hat / Multicluster Global Hub
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T20:19:33.263)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v3.1 9.9 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=unconfirmed / source=未確認
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T20:19:33.263 / 2026-12-22T20:19:33.437
-- **官方描述（原文）**：Source review identified potential privilege escalation during Multicluster Global Hub initialization. A tenant-created MulticlusterGlobalHub or MulticlusterGlobalHubAgent can be selected as the singleton instance and cause ServiceAccounts in the tenant's namespace to receive broad cluster permissions. Additional resources can also disrupt reconciliation of an existing instance. The escalation path can expose Secrets or RBAC authority if the generated identities are usable by the tenant.
-
-### 51. CVE-2026-158040｜Amazon / djl
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T20:19:32.890)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.3 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=unconfirmed / source=未確認
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T20:19:32.890 / 2026-12-22T21:57:21.360
-- **官方描述（原文）**：Inclusion of functionality from an untrusted control sphere in the model loading component in Amazon Deep Java Library before 0.39.0 might allow a context-dependent actor to execute arbitrary code in the process that loads the model via a model package that bundles precompiled Java classes or JAR files. To remediate this issue, users should upgrade to version 0.39.0 or later. In 0.39.0 and later, classes bundled in a model package are loaded only when DJL_LOAD_BUNDLED_CLASSES or -Dai.djl.load_bundled_classes is set, which should be enabled only for models from trusted sources.
-
-### 52. CVE-2026-157933｜teamhanko / hanko
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T16:24:22.477)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.3 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T16:24:22.477 / 2026-12-22T16:24:23.583
-- **官方描述（原文）**：Hanko before 3.1.0 contains an improper authentication vulnerability in LinkAccount() that skips the email verification check for Flow API OAuth/OIDC logins. Unauthenticated attackers can sign in at a configured provider with an unverified victim email to link the identity and receive a login token for the victim's account.
-
-### 53. CVE-2026-157914｜lucee / Lucee
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T16:24:17.410)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.3 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=unconfirmed / source=未確認
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T16:24:17.410 / 2026-12-22T17:07:37.763
-- **官方描述（原文）**：Lucee before 5.4.4.22 and 6.0 before 6.0.1.1 contains a missing authentication vulnerability in the Admin.cfc invoke() method that lets unauthenticated attackers reach the cfadmin schedule action before password checks. Attackers can call Admin.cfc invoke with any password to create a scheduled task that writes attacker-controlled .cfm files under the web root, then request them to execute code.
-
-### 54. CVE-2026-157894｜cypht-org / cypht
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T16:24:06.967)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.1 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T16:24:06.967 / 2026-12-22T19:18:53.300
-- **官方描述（原文）**：Cypht before 2.15.0 contains an improper certificate validation vulnerability because Hm_SMTP, Hm_IMAP and Hm_Discover_Services disable verify_peer and verify_peer_name for TLS connections. Attackers positioned between the Cypht server and a mail server can present any certificate to intercept TLS sessions and capture mail credentials and message content.
-
-### 55. CVE-2026-157866｜LibVNC / LibVNCServer
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T15:18:46.830)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.3 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=unconfirmed / source=未確認
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T15:18:46.830 / 2026-12-22T15:52:00.910
-- **官方描述（原文）**：LibVNCServer through 0.9.15 contains a heap-based buffer overflow in the Tight encoder that allows connected VNC clients to read and write past buffer bounds via an inconsistent pixel format. Attackers can send SetPixelFormat with 8 or 16 bits per pixel and depth 24, select Tight or TightPNG encoding, and request framebuffer updates to leak heap memory, crash the server, or execute code.
-
-### 56. CVE-2026-157298｜Axigen / Axigen Mail Server
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T14:20:22.360)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.1 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T14:20:22.360 / 2026-12-22T20:19:30.167
-- **官方描述（原文）**：Axigen Mail Server before 10.6.43 and 10.7.6 contains a weak pseudo-random number generator vulnerability that exposes generator output used for security tokens to unauthenticated clients. Remote unauthenticated attackers can observe the exposed output to predict future password recovery tokens and take over accounts with a recovery method configured.
-
-### 57. CVE-2026-157283｜doobidoo / mcp-memory-service
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T14:20:19.417)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.3 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T14:20:19.417 / 2026-12-22T20:19:29.663
-- **官方描述（原文）**：mcp-memory-service before 13.6.0 contains a stored cross-site scripting vulnerability in the web dashboard app.js, where showDocumentChunks() and viewDocumentMemory() insert page labels without encoding. Attackers with write access to the memory store can save memories with HTML in page labels to execute script when users open document views, exposing API keys or OAuth tokens in localStorage.
-
-### 58. CVE-2026-157281｜doobidoo / mcp-memory-service
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T14:20:19.027)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.3 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T14:20:19.027 / 2026-12-22T15:18:43.547
-- **官方描述（原文）**：mcp-memory-service 8.5.7 before 12.1.1 contains a stored cross-site scripting vulnerability in the web dashboard app.js that inserts memory tags and types without encoding. Attackers with write access to the memory store can save memories with HTML-laden tags that execute script in Tag Management or Analytics views, exposing API keys or OAuth tokens in localStorage.
-
-### 59. CVE-2026-157280｜doobidoo / mcp-memory-service
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T14:20:18.830)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.3 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T14:20:18.830 / 2026-12-22T20:19:29.493
-- **官方描述（原文）**：mcp-memory-service 7.2.1 before 12.1.0 contains a stored cross-site scripting vulnerability in the web dashboard app.js because escapeHtml() does not encode quote characters. Attackers with memory store write access can save tags that break out of data-tag attributes and inject event handlers, stealing API keys or OAuth tokens from localStorage.
-
-### 60. CVE-2026-157277｜doobidoo / mcp-memory-service
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T14:20:18.257)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.3 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T14:20:18.257 / 2026-12-22T20:19:29.340
-- **官方描述（原文）**：mcp-memory-service before 11.11.0 contains a missing authentication vulnerability in _handle_client_credentials_grant() that issues read-write tokens to any registered confidential client without the owner's API key. Unauthenticated attackers can register a client_credentials client via /oauth/register when MCP_DCR_REGISTRATION_KEY is unset, then obtain tokens to read, modify and delete stored memories.
-
-### 61. CVE-2026-157276｜doobidoo / mcp-memory-service
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T14:20:18.063)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.3 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T14:20:18.063 / 2026-12-22T16:23:43.480
-- **官方描述（原文）**：mcp-memory-service before 11.11.0 contains a missing authentication vulnerability in the SSE transport started by run_sse() that serves /sse and /messages/ without API key or OAuth checks. When MCP_SSE_HOST binds to a non-loopback address, unauthenticated network attackers can call every MCP tool, including memory_harvest and memory_ingest, to read, store, delete memories and read host files.
-
-### 62. CVE-2026-157275｜doobidoo / mcp-memory-service
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T14:20:17.857)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.3 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T14:20:17.857 / 2026-12-22T15:18:43.217
-- **官方描述（原文）**：mcp-memory-service 10.20.0 before 11.8.2 contains an incorrect authorization vulnerability in _handle_client_credentials_grant() that issues read write tokens without validating client grant types. Unauthenticated attackers can register a client via open Dynamic Client Registration, exchange its credentials for a bearer token, and read, modify, or delete stored memories.
-
-### 63. CVE-2026-157272｜cms-sw / cmssw
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T14:20:17.270)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.3 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T14:20:17.270 / 2026-12-22T15:52:00.910
-- **官方描述（原文）**：CMSSW through CMSSW_20_0_0_patch2 contains an OS command injection vulnerability in the ECAL CondDB web application's plot.php via the run parameter. Unauthenticated attackers can inject shell metacharacters that reach popen() through get_rootplot_handle() unquoted, executing commands with web server privileges.
-
-### 64. CVE-2026-157253｜Hamlib / Hamlib
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T12:19:24.340)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.3 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T12:19:24.340 / 2026-12-22T20:19:28.527
-- **官方描述（原文）**：Hamlib before 4.7.0 contains a stack-based buffer overflow vulnerability in ampctl_parse() that allows remote unauthenticated attackers to overwrite stack memory via unbounded scanf reads. Attackers connected to the ampctld TCP port can send overlong whitespace-free arguments exceeding the 128-byte arg buffers to crash the daemon or potentially execute code.
-
-### 65. CVE-2026-157252｜Hamlib / Hamlib
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T12:19:24.143)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.3 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T12:19:24.143 / 2026-12-22T14:20:15.040
-- **官方描述（原文）**：Hamlib before 4.7.0 contains a stack-based buffer overflow vulnerability in rotctl_parse() that allows remote unauthenticated attackers to overwrite the rotctld stack via unbounded scanf reads. Attackers can send an overlong whitespace-free command argument to the rotctld TCP port, overflowing 128-byte buffers to crash the daemon or potentially execute code.
-
-### 66. CVE-2026-157251｜Hamlib / Hamlib
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T12:19:23.943)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.3 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T12:19:23.943 / 2026-12-22T20:19:28.333
-- **官方描述（原文）**：Hamlib before 4.7.0 contains a stack-based buffer overflow in rigctl_parse() that allows remote unauthenticated attackers to overwrite stack buffers via unbounded scanf reads. Attackers can send overlong whitespace-free command names or arguments to the rigctld TCP port before password checks to crash the daemon or execute code.
-
-### 67. CVE-2026-157089｜Four-Faith / F-NR100
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T20:19:25.900)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.3 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=unconfirmed / source=未確認
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T20:19:25.900 / 2026-12-22T20:19:27.683
-- **官方描述（原文）**：A vulnerability was identified in Four-Faith F-NR100 2.0. This issue affects some unknown processing. Such manipulation leads to hard-coded credentials. The attack can be executed remotely. The exploit is publicly available and might be used. The vendor was contacted early about this disclosure but did not respond in any way.
-
-### 68. CVE-2026-156901｜GL.iNet / GL-MT3000
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T15:18:35.953)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.3 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=unconfirmed / source=未確認
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T15:18:35.953 / 2026-12-22T15:18:36.190
-- **官方描述（原文）**：A weakness has been identified in GL.iNet GL-MT3000, GL-MT6000, GL-MG1300, GL-E5800, GL-BE3600, GL-BE9300, GL-BE14000, GL-BE6500, GL-MT3600BE, GL-MT5000, GL-BE10000, GL-AX1800, GL-SFT1200, GL-X3000, GL-XE3000, GL-AXT1800, GL-X2000, GL-MT2500, GL-MT2500A, GL-A1300, GL-X300B, GL-AR750, GL-AR300M, GL-AR300M16, GL-E750, GL-E750V2, GL-MT300N-V2, GL-XE300, GL-AR750S-EXT, GL-B1300, GL-MT1300, GL-X750, GL-AP1300, RM1, RM1V2, RM10, RM10RC, RM1PE, RM4PE and RMQ1. This issue affects the function commands.astrowarp.virtual_ip_info of the file cloud/astrowarp.lua of the component AstroWarp. This manipulation causes os command injection. It is possible to initiate the attack remotely. The exploit has been made available to the public and could be used for attacks. The affected component should be upgraded. The vendor was contacted early about this disclosure.
-
-### 69. CVE-2026-156898｜GL.iNet / GL-MT3000
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T14:20:11.770)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.0 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T14:20:11.770 / 2026-12-22T20:19:22.617
-- **官方描述（原文）**：A vulnerability was identified in GL.iNet GL-MT3000, GL-MT6000, GL-MG1300, GL-E5800, GL-BE3600, GL-BE9300, GL-BE14000, GL-BE6500, GL-MT3600BE, GL-MT5000, GL-BE10000, GL-AX1800, GL-SFT1200, GL-X3000, GL-XE3000, GL-AXT1800, GL-X2000, GL-MT2500, GL-MT2500A, GL-A1300, GL-X300B, GL-AR750, GL-AR300M, GL-AR300M16, GL-E750, GL-E750V2, GL-MT300N-V2, GL-XE300, GL-AR750S-EXT, GL-B1300, GL-MT1300, GL-X750, GL-AP1300, RM1, RM1V2, RM10, RM10RC, RM1PE, RM4PE and RMQ1. This affects an unknown part of the component EMQX MQTT Message Handler. The manipulation leads to incorrect authorization. The attack is possible to be carried out remotely. The attack is considered to have high complexity. It is indicated that the exploitability is difficult. Upgrading to version 3.19.14 is able to mitigate this issue. It is advisable to upgrade the affected component.
-
-### 70. CVE-2026-156833｜D-Link / DIR-882
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T10:18:02.317)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.3 (CRITICAL)
-- **EPSS**：0.01444 / percentile=0.74745
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=unconfirmed / source=未確認
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T10:18:02.317 / 2026-12-22T10:18:02.550
-- **官方描述（原文）**：A weakness has been identified in D-Link DIR-882 4.0.1. This vulnerability affects the function stun_udp_conn_req_handle of the file /sbin/tr069 of the component TR-069 CWMP Client. Executing a manipulation can lead to stack-based buffer overflow. The attack may be launched remotely. The exploit has been made available to the public and could be used for attacks.
-
-### 71. CVE-2026-156546｜Red Hat / Red Hat OpenStack Platform 18.0
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T16:23:35.100)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v3.1 9.9 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=unconfirmed / source=未確認
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T16:23:35.100 / 2026-12-22T16:23:35.243
-- **官方描述（原文）**：A flaw was found in the OpenStack meta-operator. The operator reconciles its namespaced OpenStack custom resource from any namespace on the cluster and identifies the single authoritative instance by resource name alone, without considering the namespace it lives in. An authenticated user who holds only the standard edit or admin role in one project can create a matching resource there and cause the operator to rewrite cluster-wide role bindings and admission webhook configurations so that they point at the user's own project. This can disrupt the OpenStack control plane and allows the user to obtain permissions far beyond their project, up to full administrative control of the cluster.
-
-### 72. CVE-2026-156447｜Yealink / MeetingBar A40
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T18:19:41.573)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v3.1 9.6 (CRITICAL)
-- **EPSS**：0.00342 / percentile=0.29332
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T18:19:41.573 / 2026-12-22T21:57:21.360
-- **官方描述（原文）**：The file transfer service of Yealink Devices does not enforce path scope restrictions. An actor with valid credentials may read sensitive device information or overwrite files accessible within the privilege scope of the service process.
-
-### 73. CVE-2026-155101｜MongoDB / Ops Manager
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T18:19:39.103)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.3 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T18:19:39.103 / 2026-12-22T21:57:21.360
-- **官方描述（原文）**：A Unicode case-handling mismatch in the password reset feature of MongoDB Ops Manager lets an unauthenticated party, on installations where self-registration is enabled (the default), set the password of another local user account, including the Global Owner. This may result in full administrative access to the Ops Manager installation, unauthorized reading and changing of data in every organization and project, and loss of access for the affected user.
-
-### 74. CVE-2026-154895｜Apache Software Foundation / Apache Syncope
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T18:19:38.490)
+### 64. CVE-2026-16820｜IBM / Security Verify Access
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T16:19:50.977)
 - **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
 - **CVSS**：v3.1 9.1 (CRITICAL)
-- **EPSS**：0.00301 / percentile=0.24156
+- **EPSS**：未確認
 - **CISA KEV**：listed=false
 - **Exploitation status**：status=none / source=nvd_ssvc
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T18:19:38.490 / 2026-12-22T18:19:38.653
-- **官方描述（原文）**：Authorization bypass through User-Controlled key vulnerability in Apache Syncope. A delegated administrator with adequate entitlement for a realm can submit an External Resource update request that references a Connector belonging to another realm. The update request could reassign an ExternalResource to a foreign-realm connector, bypassing Realm-based delegated administration restrictions. This issue affects Apache Syncope: from 3.0.0-M0 through 3.0.16, from 4.0.0-M0 through 4.0.9, from 4.1.0-M0mod through 4.1.4. Users are recommended to upgrade to versions 4.1.5 / 4.2.0, which fix the issue.
+- **Published / Updated**：2026-12-23T16:19:50.977 / 2026-12-23T17:18:26.463
+- **官方描述（原文）**：IBM Security Verify Access 10.0 through 10.0.9.4 Interim Fix 001 and IBM Verify Identity Access 11.0 through 11.0.3.2 Interim Fix 001 Appliance could allow a remote attacker to bypass authentication and impersonate other users due to improper validation of user-controlled attributes.
 
-### 75. CVE-2026-154499｜icagenda.com / iCagenda extension for Joomla
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T16:23:27.407)
+### 65. CVE-2026-159194｜Forgejo / Forgejo
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-24T01:18:07.420)
+- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.1 9.9 (CRITICAL)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=unconfirmed / source=未確認
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-24T01:18:07.420 / 2026-12-24T01:18:07.617
+- **官方描述（原文）**：Forgejo before 15.0.15 and 16.x before 17.0.5 allows execution of an attacker-supplied workflow with a pull_request_target event (with access to repository secrets) because a pull request can be created with an unintended Git reference as a base branch, as exploited in the wild in December 2026.
+
+### 66. CVE-2026-159174｜Tanq16 / local-content-share
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-24T00:19:25.260)
+- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v4.0 9.3 (CRITICAL)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=unconfirmed / source=未確認
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-24T00:19:25.260 / 2026-12-24T00:19:25.260
+- **官方描述（原文）**：Tanq16 local-content-share through 37 contains a path traversal vulnerability in the /raw/, /download/, /delete/, /edit/ and /rename/ handlers in main.go. Unauthenticated remote attackers can send encoded ../ sequences that filepath.Join resolves outside data/ to read, overwrite, delete or rename server-accessible files.
+
+### 67. CVE-2026-159160｜pb33f / libopenapi-validator
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-24T00:19:22.547)
+- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v4.0 9.3 (CRITICAL)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=unconfirmed / source=未確認
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-24T00:19:22.547 / 2026-12-24T00:19:22.547
+- **官方描述（原文）**：Pb33f libopenapi-validator before 0.16.3 contains an authentication bypass vulnerability that allows unauthenticated attackers to evade security requirements by exploiting segment-unaware server base path prefix stripping. Attackers can send requests like /apistatus that compatibilityCandidates() and stripBaseFromPath() validate as a public operation, while the root router dispatches them to authenticated handlers.
+
+### 68. CVE-2026-159159｜pb33f / libopenapi-validator
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-24T00:19:22.363)
+- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v4.0 9.3 (CRITICAL)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=unconfirmed / source=未確認
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-24T00:19:22.363 / 2026-12-24T00:19:22.363
+- **官方描述（原文）**：libopenapi-validator before 0.16.3 contains an authentication bypass vulnerability in ValidateHttpRequest path matching because the radix tree lookupRecursive() compares escaped path segments without percent-decoding. Unauthenticated attackers can send percent-encoded paths that validate against public parameterized operations while Go routers dispatch them to handlers requiring authentication.
+
+### 69. CVE-2026-159153｜blacklight / platypush
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-24T00:19:21.163)
+- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v4.0 9.3 (CRITICAL)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=unconfirmed / source=未確認
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-24T00:19:21.163 / 2026-12-24T00:19:21.163
+- **官方描述（原文）**：Platypush before 1.4.2 contains a path traversal vulnerability in the unauthenticated GET /resources/<path> route that allows attackers to read files by bypassing an unnormalized startswith() check. Attackers can send ..%2f sequences to read config.yaml and main.db, then replay plaintext session tokens on /execute with shell.exec to run commands.
+
+### 70. CVE-2026-159152｜facileManager / facileManager
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-24T00:19:20.973)
+- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v4.0 10.0 (CRITICAL)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=unconfirmed / source=未確認
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-24T00:19:20.973 / 2026-12-24T00:19:20.973
+- **官方描述（原文）**：facileManager before 6.0.11 contains a missing authentication vulnerability in the client-installer branch of admin-servers.php that allows unauthenticated attackers to retrieve stored ssh_* options. Attackers can request ssh=key_priv using the fixed default account key to obtain the SSH private key and gain root on managed servers as fm_user.
+
+### 71. CVE-2026-159138｜kirschbaum-development / eloquent-power-joins
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-24T00:19:17.540)
+- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v4.0 9.3 (CRITICAL)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=unconfirmed / source=未確認
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-24T00:19:17.540 / 2026-12-24T00:19:17.540
+- **官方描述（原文）**：Kirschbaum-development eloquent-power-joins before 4.4.0 contains an sql injection vulnerability that allows attackers to inject SQL by supplying a crafted aggregation argument to orderByPowerJoins(). Attackers controlling a forwarded sort aggregation value can inject SQL into the selectRaw() SELECT clause to read data from any table the database connection can access.
+
+### 72. CVE-2026-159120｜MongoDB / Ops Manager
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T22:19:20.443)
 - **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
 - **CVSS**：v4.0 9.2 (CRITICAL)
 - **EPSS**：未確認
 - **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
+- **Exploitation status**：status=unconfirmed / source=未確認
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T16:23:27.407 / 2026-12-22T18:19:38.160
-- **官方描述（原文）**：Joomla Extension - icagenda.com - Authentication bypass via password hash used as login token in the Autologin plugin in iCagenda extension 3.2.0-4.0.18 - The approval email for events submitted in the frontend contained a link with the recipient's username and stored password hash. The Autologin system plugin logged in any request with a matching username and hash, without expiry or single-use limit, also in the administrator application.
+- **Published / Updated**：2026-12-23T22:19:20.443 / 2026-12-23T22:19:20.443
+- **官方描述（原文）**：A flaw in password reset handling in the Ops Manager login service can expose a valid password reset credential to an unauthenticated party. This affects user accounts that have no local password stored, which can happen after an instance moves from external authentication (LDAP, SAML or OIDC) to local authentication. An unauthenticated party could then set a new password on such an account and gain access with all of that user's privileges.
 
-### 76. CVE-2026-152139｜Apache Software Foundation / Apache Syncope
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T18:19:37.370)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v3.1 9.1 (CRITICAL)
-- **EPSS**：0.00205 / percentile=0.10641
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T18:19:37.370 / 2026-12-22T18:19:37.533
-- **官方描述（原文）**：Improper verification of cryptographic signature vulnerability in Apache Syncope. Apache Syncope's MSEntraJWTSSOProvider resolves a JWT to the configured internal user even when the token's audience does not include the configured Microsoft Entra application ID or when its iat, nbf, or exp claims are missing or outside the permitted validity period. An attacker possessing a valid Microsoft Entra token issued for another application in the same tenant can authenticate to Syncope as the configured user, access or modify their own account resources, and exercise any delegated entitlements. This issue affects Apache Syncope: from 3.0.0-M0 through 3.0.16, from 4.0.0-M0 through 4.0.9, from 4.1.0-M0 through 4.1.4. Users are recommended to upgrade to versions 4.1.5 / 4.2.0, which fix the issue.
-
-### 77. CVE-2026-151466｜yii2-grid / yii2-grid
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T11:18:36.043)
+### 73. CVE-2026-158987｜goshs-labs / goshs
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T18:19:26.753)
 - **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
 - **CVSS**：v4.0 9.3 (CRITICAL)
 - **EPSS**：未確認
 - **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
+- **Exploitation status**：status=unconfirmed / source=未確認
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T11:18:36.043 / 2026-12-22T19:18:29.813
-- **官方描述（原文）**：yii2-grid is vulnerable to an unrestricted file upload in its export download endpoint. The endpoint has no access control, and its only integrity check is an HMAC signature that can be easily obtained: key defaults to a hard-coded value in the library, the request itself controls whether the export settings are covered by the signature, and a failed signature check returns an error message containing the correct signature. An unauthenticated remote attacker can submit a crafted export request that causes the PDF renderer to write a file to a chosen path. Writing a PHP file into the web root can lead to remote code execution. Maintainers of this project were notified early about this vulnerability, but did not respond with the details of the vulnerability or vulnerable version range. Only versions 3.1.8, 3.3.5 and 3.5.3 were tested and confirmed as vulnerable, other versions were not tested but might also be vulnerable.
+- **Published / Updated**：2026-12-23T18:19:26.753 / 2026-12-23T18:19:26.917
+- **官方描述（原文）**：goshs 2.0.0 before 2.1.9 contains a missing authentication vulnerability in the Check() startup guard that allows unauthenticated attackers to reach command execution and catcher modes when basic auth credentials are empty. Attackers can target servers configured with a -b value of ':' or empty config credentials, sending command messages over the /?ws websocket to execute commands as the goshs user.
 
-### 78. CVE-2026-149110｜Perforce / Helix Authentication Service
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T20:19:18.120)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.3 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T20:19:18.120 / 2026-12-22T21:57:21.360
-- **官方描述（原文）**：Perforce Helix Authentication Service (HAS) 2021.2 through 2026.1 uses a sample private key that ships with the product and is publicly available as its default SAML identity provider signing key. This applies when SAML_CERT_FILE is not set and CERT_FILE still points to the bundled sample certificate. This allows an unauthenticated remote attacker to forge signed SAML assertions for any application which uses HAS as a SAML identity provider.
-
-### 79. CVE-2026-149109｜BookStack / BookStack
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T11:18:35.353)
+### 74. CVE-2026-158986｜goshs-labs / goshs
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T18:19:26.550)
 - **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
 - **CVSS**：v4.0 9.1 (CRITICAL)
 - **EPSS**：未確認
 - **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T11:18:35.353 / 2026-12-22T20:19:17.953
-- **官方描述（原文）**：BookStack 0.28.0 before 26.12.1 contains an improper certificate validation vulnerability that allows man-in-the-middle attackers to supply malicious SAML2 IdP metadata because Saml2Service::getToolkit() fetches metadata without verifying TLS peer certificates. Attackers can inject their own X.509 signing certificate into the metadata and forge signed SAML assertions to log in as any user, including administrators.
-
-### 80. CVE-2026-146670｜Evidian / Web Access Manager
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T22:19:49.590)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.3 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
 - **Exploitation status**：status=unconfirmed / source=未確認
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T22:19:49.590 / 2026-12-22T22:19:49.590
-- **官方描述（原文）**：Missing authentication in the WebAuthn/FIDO2 REST API of Evidian Web Access Manager (WAM) in both on-premise and SaaS deployments. A remote attacker could register an attacker-controlled FIDO2 authenticator on an arbitrary existing account and then successfully authenticate as that user, leading to account takeover.
+- **Published / Updated**：2026-12-23T18:19:26.550 / 2026-12-23T18:19:26.720
+- **官方描述（原文）**：goshs 2.0.0 before 2.1.9 contains an authentication bypass vulnerability that allows unauthenticated attackers to log in by supplying the stored bcrypt hash as the password. Attackers who obtain the hash from startup logs, process command lines, or config files can authenticate over FTP, SFTP or SMB to read and write files in the served directory.
 
-### 81. CVE-2026-146269｜Linux / Linux
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T14:19:32.770)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v3.1 9.8 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=unconfirmed / source=未確認
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T14:19:32.770 / 2026-12-23T06:18:10.163
-- **官方描述（原文）**：In the Linux kernel, the following vulnerability has been resolved: smb: client: don't use server->smbd_conn without a reference or lock smbd_get_parameters(), smbd_register_mr() and smbd_debug_proc_show() used server->smbd_conn without any locking, while cifs_abort_connection() can destroy it via smbd_destroy() at any time, which frees the smbd_connection and releases the smbdirect socket. smbd_register_mr() now uses the new smbd_get_socket() and smbd_put_socket(), which take and drop a reference on the socket of server->smbd_conn under server->srv_lock via smbdirect_socket_get() and smbdirect_socket_put(). Once the connection is destroyed, the socket is no longer connected, so smbdirect_connection_register_mr_io() fails gracefully. A registered mr has its own reference counting. smbd_debug_proc_show() is called with cifs_tcp_ses_lock held, so it holds server->srv_lock instead, which prevents server->smbd_conn from being destroyed. smbd_get_parameters() returned a pointer into the socket, which can't be kept valid for the callers. Now it copies the parameters into a caller-provided struct under server->srv_lock, so each caller gets its own stable snapshot. If there's no connection (anymore), the snapshot is filled with zeros. This also fixes a possible NULL pointer dereference in smb2_negotiate_wsize() and smb2_negotiate_rsize(), which called smbd_get_parameters(server->smbd_conn) without checking server->smbd_conn, e.g. during a reconnect. The per-caller snapshot also avoids a torn read, where a concurrent connection drop could zero the parameters mid-use, e.g. underflowing a zero max_fragmented_send_size in those functions or reading max_frmr_depth as 0. smbd_send() is called under cifs_server_lock(), so it uses smbdirect_socket_get_current_parameters() directly.
-
-### 82. CVE-2026-143863｜Apache Software Foundation / Apache Syncope
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T18:19:35.030)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v3.1 9.1 (CRITICAL)
-- **EPSS**：0.0018 / percentile=0.07553
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T18:19:35.030 / 2026-12-22T18:19:35.160
-- **官方描述（原文）**：Incorrect Authorization vulnerability in Apache Syncope. It was found that, when updating a client application, Syncope did not verify that the item being changed already belonged to a realm the user was allowed to manage. A delegated administrator could therefore move such an item from a realm they do not control into their own realm and then reconfigure it. This could allow unauthorized access to sensitive setting. This issue affects Apache Syncope: from 3.0.0-M0 through 3.0.16, from 4.0.0-M0 through 4.0.9, from 4.1.0-M0 through 4.1.4. Users are recommended to upgrade to version 4.1.5 / 4.2.0, which fix the issue.
-
-### 83. CVE-2026-142621｜Grafana / Grafana OSS
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T21:18:08.613)
+### 75. CVE-2026-158947｜cocoindex-io / cocoindex
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T17:18:23.407)
 - **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
 - **CVSS**：v4.0 9.2 (CRITICAL)
 - **EPSS**：未確認
 - **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
+- **Exploitation status**：status=unconfirmed / source=未確認
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T21:18:08.613 / 2026-12-23T05:19:48.910
-- **官方描述（原文）**：A race condition in Grafana's SQL expressions feature could corrupt memory in the Grafana server. A user with the Viewer role, or an anonymous visitor where anonymous access with the Viewer role is enabled, could submit a crafted SQL expression using a recursive common table expression in a grouped query, which could crash the Grafana server and could be used to execute arbitrary code as the Grafana process. SQL expressions are enabled by default from Grafana 13.1.0. Earlier affected versions are vulnerable only when the sqlExpressions feature toggle is enabled. Disabling the sqlExpressions feature toggle prevents the issue.
+- **Published / Updated**：2026-12-23T17:18:23.407 / 2026-12-23T17:18:23.407
+- **官方描述（原文）**：CocoIndex 1.0.0-alpha.7 before 1.0.4 contains an sql injection vulnerability in its Postgres and SQLite target connectors, which quote table, schema and column identifiers without escaping embedded double quotes. Attackers controlling table_name, pg_schema_name or column names passed to table_target(), declare_table_target() or mount_table_target() can close the identifier and run SQL with the connector's privileges.
 
-### 84. CVE-2026-139968｜Six Apart Ltd. / Movable Type
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T06:18:08.570)
+### 76. CVE-2026-158933｜Gravitee / Gravitee API Management
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T17:18:20.503)
 - **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
 - **CVSS**：v4.0 9.3 (CRITICAL)
 - **EPSS**：未確認
 - **CISA KEV**：listed=false
 - **Exploitation status**：status=unconfirmed / source=未確認
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-23T06:18:08.570 / 2026-12-23T06:18:08.570
-- **官方描述（原文）**：Movable Type contains a code injection vulnerability, which may allow a remote unauthenticated attacker to execute arbitrary Perl code.
+- **Published / Updated**：2026-12-23T17:18:20.503 / 2026-12-23T17:18:20.503
+- **官方描述（原文）**：Gravitee API Management 4.4.0 before 4.10.44, 4.11.0 before 4.11.41, 4.12.0 before 4.12.35, 4.13.0 before 4.13.13, and 4.14.0 before 4.14.3 contains a stored cross-site scripting vulnerability in the Next Developer Portal that lets API owners inject scripts via AsciiDoc and Markdown pages passed to bypassSecurityTrustHtml(). Attackers with OWNER rights on a single API can publish a page containing a raw HTML passthrough block with an onerror handler to hijack an administrator's Management API session and grant themselves the ORGANIZATION ADMIN role.
 
-### 85. CVE-2026-135104｜Apache Software Foundation / Apache Syncope
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T18:19:29.683)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v3.1 9.8 (CRITICAL)
-- **EPSS**：0.00224 / percentile=0.13392
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T18:19:29.683 / 2026-12-22T18:19:29.863
-- **官方描述（原文）**：Improper neutralization of special elements used in a Cypher query vulnerability in Apache Syncope with Neo4j persistence. When a search value ends with a backslash, the character escapes the closing double quote in the generated Cypher query, resulting in an unterminated string literal. This vulnerability can lead to query corruption or potential Cypher injection in Neo4j-backed persistence layers. This issue affects Apache Syncope: from 4.0.8 through 4.0.9, from 4.1.3 through 4.1.4. Users are recommended to upgrade to version 4.1.5, which fixes the issue.
-
-### 86. CVE-2026-134857｜Red Hat / Red Hat OpenShift AI 2.25
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T11:18:30.413)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v3.1 9.9 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T11:18:30.413 / 2026-12-22T17:18:42.133
-- **官方描述（原文）**：A flaw was found in trustyai-service-operator. Overly permissive role-based access control (RBAC) permissions and missing pod specification validation allow an authenticated user to achieve privilege escalation up to full cluster administrator access. By creating an evaluation job in any cluster namespace with arbitrary volume mounts and custom containers, an attacker can access sensitive data, including cluster secrets and cryptographic signing keys.
-
-### 87. CVE-2026-127107｜Apache Software Foundation / Apache Syncope
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T18:19:26.377)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v3.1 9.8 (CRITICAL)
-- **EPSS**：0.00224 / percentile=0.13392
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T18:19:26.377 / 2026-12-22T18:19:26.527
-- **官方描述（原文）**：Improper isolation or compartmentalization, Improper neutralization of special elements used in an expression language statement ('expression language injection') vulnerability in Apache Syncope. An administrator with adequate entitlements can import arbitrary BPMN process definitions via the REST API and then start the process. When a BPMN process containing a malicious delegate expression is imported and started, the expression is executed directly on the server, with no sandbox. This issue affects Apache Syncope: from 4.0.0-M0 through 4.0.9, from 4.1.0-M0 through 4.1.4. Users are recommended to upgrade to version 4.1.5, which fix this issue by rejecting BPMN definitions including invalid UEL expressions.
-
-### 88. CVE-2026-125428｜Apache Software Foundation / Apache NimBLE
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T12:19:20.250)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v3.1 9.1 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T12:19:20.250 / 2026-12-22T19:18:16.420
-- **官方描述（原文）**：Improper Input Validation vulnerability in Apache NimBLE LE Audio broadcast sink and Broadcast Audio Scan Service (BASS). The broadcast sink used the number of subgroups received in the Broadcast Audio Source Endpoint (BASE) without checking it against the size of the subgroups array. BASS looked up the handler for an opcode written to the Control Point characteristic using the size of the handler table in bytes instead of the number of entries, and stored the full length of Add Source and Modify Source metadata that was truncated to the metadata buffer. A nearby unauthenticated device broadcasting a specially crafted BASE could make a synchronizing sink write past the subgroups array, and a connected peer could make the host read beyond the BASS handler table and call a function pointer from out-of-bounds memory, or make the Receive State characteristic disclose memory beyond the metadata buffer, leading to memory corruption, information disclosure or denial of service. This issue requires the LE Audio broadcast sink (BLE_AUDIO_BROADCAST_SINK) or BASS (BLE_SVC_AUDIO_BASS, with a paired peer, which is possible with Just Works pairing) to be enabled. This issue affects Apache NimBLE: through 1.10.0. Users are recommended to upgrade to version 1.11.0, which fixes the issue.
-
-### 89. CVE-2026-125427｜Apache Software Foundation / Apache Mynewt
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T12:19:20.137)
+### 77. CVE-2026-158924｜Mitel / MiCollab
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T16:19:50.620)
 - **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
 - **CVSS**：v3.1 9.8 (CRITICAL)
 - **EPSS**：未確認
 - **CISA KEV**：listed=false
 - **Exploitation status**：status=none / source=nvd_ssvc
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T12:19:20.137 / 2026-12-22T19:18:16.270
-- **官方描述（原文）**：Stack-based Buffer Overflow vulnerability in Apache Mynewt JSON decoder (encoding/json). The decoder checked the length of decoded string values only for regular characters and not for escape sequences. A specially crafted JSON document containing a string with many escape sequences could write attacker controlled data past a buffer on the stack, leading to memory corruption, code execution or denial of service. This issue affects applications that use the JSON decoder to process untrusted input. This issue affects Apache Mynewt: through 1.15.0. Users are recommended to upgrade to version 1.16.0, which fixes the issue.
+- **Published / Updated**：2026-12-23T16:19:50.620 / 2026-12-24T05:19:01.990
+- **官方描述（原文）**：A command injection vulnerability, MTLVULN-1694, has been identified in the Audio, Web, and Video Conferencing (AWV) component of Mitel MiCollab which, if successfully exploited, could allow an unauthenticated attacker to conduct a command injection attack due to insufficient parameter sanitization. A successful exploit of this vulnerability could allow an attacker to execute arbitrary commands and potentially gain control of the system.
 
-### 90. CVE-2026-125422｜Apache Software Foundation / Apache NimBLE
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T12:19:19.760)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v3.1 9.8 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T12:19:19.760 / 2026-12-22T19:18:15.747
-- **官方描述（原文）**：Use After Free vulnerability in Apache NimBLE host Enhanced ATT (EATT). The host freed the EATT bearer context while events referencing it were still queued, and when selecting an EATT bearer for sending ATT PDUs it did not check that the bearer was already connected, so a bearer whose L2CAP channel was still being established had no channel assigned. A connected peer disconnecting an EATT channel while such an event was pending, or not responding to the L2CAP Credit Based Connection Request, could cause a use after free and a double free of buffers, or a NULL pointer dereference when a GATT procedure or notification is sent, leading to memory corruption or a device crash (denial of service). This issue requires EATT (BLE_EATT_CHAN_NUM) to be enabled, which is disabled by default. This issue affects Apache NimBLE: through 1.10.0. Users are recommended to upgrade to version 1.11.0, which fixes the issue.
-
-### 91. CVE-2026-125417｜Apache Software Foundation / Apache NimBLE
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T12:19:19.387)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v3.1 9.8 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T12:19:19.387 / 2026-12-22T19:18:15.283
-- **官方描述（原文）**：Improper Authentication vulnerability in Apache NimBLE host security manager. When initiating LE legacy pairing with passkey or OOB authentication, the host accepted a pairing confirm value from the peer before sending its own. During key distribution the host also accepted keys that were not negotiated and did not validate the identity address distributed by the peer. In addition, the host reported a received Pairing Failed PDU with the reserved reason 0 to the application as a successful encryption change. A malicious pairing peer could complete pairing without knowledge of the passkey or OOB data, resulting in a bond flagged as authenticated (MITM protected) with keys known to the attacker, or, even using Just Works pairing, overwrite the stored bond of another, trusted device or replace the keys of a Secure Connections bond while the bond kept its security properties. A peer could also make the application treat a link as encrypted while it was not. Legacy pairing is enabled by default; overwriting bonds requires bonding to be enabled. This issue affects Apache NimBLE: through 1.10.0. Users are recommended to upgrade to version 1.11.0, which fixes the issue.
-
-### 92. CVE-2026-121278｜Adobe / Adobe Experience Manager 6.5 LTS
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T18:19:26.053)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v3.1 9.9 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T18:19:26.053 / 2026-12-23T05:19:44.647
-- **官方描述（原文）**：Adobe Experience Manager is affected by an Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability that could result in arbitrary code execution in the context of the current user. A low-privileged attacker could exploit this vulnerability to execute arbitrary code. Exploitation of this issue does not require user interaction. Scope is changed.
-
-### 93. CVE-2026-119016｜Adobe / Adobe Experience Manager Forms 6.5 (OSGi)
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T19:18:08.130)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v3.1 9.9 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T19:18:08.130 / 2026-12-23T05:19:44.450
-- **官方描述（原文）**：Adobe Experience Manager Forms is affected by a Deserialization of Untrusted Data vulnerability that could result in arbitrary code execution in the context of the current user. A low-privileged attacker could exploit this vulnerability to execute arbitrary code. Exploitation of this issue does not require user interaction. Scope is changed.
-
-### 94. CVE-2026-119015｜Adobe / Adobe Experience Manager Forms 6.5 (OSGi)
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T19:18:07.930)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v3.1 9.9 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T19:18:07.930 / 2026-12-23T05:19:43.623
-- **官方描述（原文）**：Adobe Experience Manager Forms is affected by an Improper Control of Generation of Code ('Code Injection') vulnerability that could result in arbitrary code execution in the context of the current user. A low-privileged attacker could exploit this vulnerability to execute arbitrary code. Exploitation of this issue does not require user interaction. Scope is changed.
-
-### 95. CVE-2026-11599｜Red Hat / Red Hat OpenShift AI 2.25
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T12:19:18.833)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v3.1 9.9 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T12:19:18.833 / 2026-12-22T20:19:11.607
-- **官方描述（原文）**：A flaw was found in the Red Hat OpenShift AI (RHOAI) odh-model-controller. This controller processes a URL annotation from InferenceService resources without proper validation. A user with standard edit permissions can exploit this by setting the annotation to an attacker-controlled URL. This action causes the controller to send its Service Account (SA) bearer token to the attacker, enabling privilege escalation to cluster-admin with cluster-wide impact.
-
-### 96. CVE-2026-113805｜Cloud Inventory / Nextworld ScanWorkX
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T22:19:44.340)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.3 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=unconfirmed / source=未確認
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T22:19:44.340 / 2026-12-22T22:19:44.340
-- **官方描述（原文）**：Deserialization of untrusted data in the LabelArchive handler (AXInterface.LabelArchive.StringToObject) in Nextworld ScanWorkX 7.13.0.1 on Windows allows an unauthenticated remote attacker to execute arbitrary code in the context of the ScanWorkX service account via a crafted length-prefixed XML request to TCP port 20001 containing a base64-encoded .NET BinaryFormatter payload in the LabelArchive element, which is deserialized with no type restriction.
-
-### 97. CVE-2026-107760｜Apache Software Foundation / Apache NimBLE
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T12:19:18.707)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v3.1 9.1 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T12:19:18.707 / 2026-12-22T19:18:07.203
-- **官方描述（原文）**：Out-of-bounds Read vulnerability in Apache NimBLE controller when processing received extended advertising PDUs. The controller did not check that the extended header length of a received extended advertising PDU covers all header fields indicated as present. A specially crafted PDU sent by a nearby unauthenticated device could cause the controller to read beyond the received data. When active scanning is used, some of those bytes could be transmitted over the air in a scan request. This issue requires extended advertising support to be enabled and the device to be scanning. This issue affects Apache NimBLE: through 1.10.0. Users are recommended to upgrade to version 1.11.0, which fixes the issue.
-
-### 98. CVE-2026-107235｜Apache Software Foundation / Apache Mynewt
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T12:19:18.473)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v3.1 9.8 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T12:19:18.473 / 2026-12-22T19:18:06.897
-- **官方描述（原文）**：Stack-based Buffer Overflow vulnerability in Apache Mynewt configuration subsystem. The configuration name parser did not limit the number of name components written to a fixed size stack array and did not reject names without components. A specially crafted configuration name in a mcumgr configuration read or write request, a shell command or stored configuration could overflow a stack buffer, leading to memory corruption or denial of service. This issue affects Apache Mynewt: through 1.15.0. Users are recommended to upgrade to version 1.16.0, which fixes the issue.
-
-### 99. CVE-2026-107233｜Apache Software Foundation / Apache Mynewt
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T12:19:18.163)
-- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v3.1 9.8 (CRITICAL)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=none / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T12:19:18.163 / 2026-12-22T19:18:06.543
-- **官方描述（原文）**：Improper Input Validation vulnerability in Apache Mynewt mcumgr device management subsystem. The CBOR attribute decoder (cborattr) used by mcumgr did not limit the nesting depth of skipped values, did not check that string arrays fit in the destination buffer, could leave decoded strings unterminated or uninitialized, and accepted negative values for unsigned attributes. In addition, the shell command execution handler used uninitialized arguments for requests without arguments, and the serial (UART) transport asserted on back-to-back request lines and could overflow a stack buffer when sending some responses. Specially crafted management requests could lead to memory corruption, stack exhaustion, disclosure of device memory through the echo, statistics, file system and image upload commands, or a device reset (denial of service). Some of these issues require shell command execution over the management protocol (SHELL_BRIDGE) or the serial transport (SMP_UART) to be enabled. This issue affects Apache Mynewt: through 1.15.0. Users are recommended to upgrade to version 1.16.0, which fixes the issue.
-
-### 100. CVE-2026-102738｜ZoeyVid / NPMplus
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T21:18:02.463)
+### 78. CVE-2026-158923｜Mitel / MiCollab
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T16:19:50.450)
 - **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
 - **CVSS**：v3.1 10.0 (CRITICAL)
 - **EPSS**：未確認
 - **CISA KEV**：listed=false
+- **Exploitation status**：status=none / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T16:19:50.450 / 2026-12-24T05:19:01.820
+- **官方描述（原文）**：A command injection vulnerability, MTLVULN-1667, has been identified in the MiCollab Client Service component of Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) which, if successfully exploited, could allow an unauthenticated attacker to conduct a command injection attack due to improper certificate validation. A successful exploit of this vulnerability could allow an attacker to execute arbitrary commands within the context of the system.
+
+### 79. CVE-2026-158921｜Mitel / MiCollab
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T16:19:50.277)
+- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.1 10.0 (CRITICAL)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=none / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T16:19:50.277 / 2026-12-24T05:19:01.640
+- **官方描述（原文）**：A command injection vulnerability, MTLVULN-1666, has been identified in the Feedback Module of the MiCollab Client Service component of Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) which, if successfully exploited, could allow an unauthenticated attacker to conduct a command injection attack due to insufficient parameter sanitization. A successful exploit of this vulnerability could allow an attacker to execute arbitrary commands within the context of the system.
+
+### 80. CVE-2026-158912｜Mitel / MiCollab
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T16:19:50.097)
+- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.1 10.0 (CRITICAL)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=none / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T16:19:50.097 / 2026-12-24T05:19:01.397
+- **官方描述（原文）**：A command injection vulnerability, MTLVULN-1631, has been identified in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab which, if successfully exploited, could allow an unauthenticated attacker to conduct a command injection attack due to insufficient parameter sanitization. A successful exploit of this vulnerability could allow an attacker to execute arbitrary commands within the context of the system.
+
+### 81. CVE-2026-158897｜shy3130 / tick-stock-panel
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T15:18:57.410)
+- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v4.0 9.3 (CRITICAL)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
 - **Exploitation status**：status=unconfirmed / source=未確認
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T21:18:02.463 / 2026-12-22T21:58:10.757
-- **官方描述（原文）**：NPMplus is a fork of Nginx Proxy Manager with expanded features. In versions 2025-12-29-b1 up to but not including 2026-07-23-r1, inconsistent trailing slashes in the nginx alias for the local avatar cache allow an unauthenticated remote attacker to read files outside the cache but within its parent directory tree. These files can include JWT signing keys, the user database, and DNS provider credentials, if present. Version 2026-07-23-r1 fixes the issue.
+- **Published / Updated**：2026-12-23T15:18:57.410 / 2026-12-23T15:31:57.433
+- **官方描述（原文）**：tick-stock-panel before 0.1.86 contains a code injection vulnerability that allows unauthenticated attackers to bypass strategy code safety checks by sending a client-controlled strict flag set to false. Attackers can save Python strategies through POST /api/strategies/code/save, or use dunder attribute chains to evade the AST denylist, and the code runs via exec_module on the host.
 
-### 101. CVE-2021-48010｜yibn2008 / find-process
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T11:18:28.120)
+### 82. CVE-2026-158883｜Gravitee / Gravitee API Management
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T15:18:55.297)
+- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v4.0 9.3 (CRITICAL)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=none / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T15:18:55.297 / 2026-12-23T17:18:19.130
+- **官方描述（原文）**：Gravitee API Management through 4.9.42, 4.10.x before 4.10.48, 4.11.x before 4.11.45, 4.12.x before 4.12.39, 4.13.x before 4.13.18, and 4.14.x before 4.14.7 contains a stored cross-site scripting vulnerability in application and V2 API descriptions rendered by the legacy Developer Portal. Authenticated users can bypass HtmlSanitizer.sanitize(), whose unSanitizeAllowedChars() restores encoded angle brackets, to run script in administrators' browsers and change their email, create Management API tokens, or grant organization ADMIN.
+
+### 83. CVE-2026-158879｜InsForge / InsForge
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T15:18:54.533)
 - **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
 - **CVSS**：v4.0 9.3 (CRITICAL)
 - **EPSS**：未確認
 - **CISA KEV**：listed=false
 - **Exploitation status**：status=unconfirmed / source=未確認
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T11:18:28.120 / 2026-12-22T15:52:21.850
-- **官方描述（原文）**：find-process 1.0.1 before 1.4.5 contains an OS command injection vulnerability in lib/find_process.js that allows attackers to execute shell commands through an unvalidated pid value. Attackers controlling the pid passed to find('pid', value) can inject shell metacharacters like semicolons, backticks or $() into the ps command to run commands with Node.js process privileges.
+- **Published / Updated**：2026-12-23T15:18:54.533 / 2026-12-23T15:18:54.700
+- **官方描述（原文）**：InsForge through 2.3.5 contains an authentication bypass vulnerability in findOrCreateThirdPartyUser() that links OAuth identities to existing accounts by unverified provider email. Unauthenticated attackers can register a victim's email on Discord or GitHub without verification, sign in, and obtain a persistent session for the victim's account.
 
-### 102. CVE-2020-37292｜sh0ji / git-tags-remote
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T11:18:27.370)
+### 84. CVE-2026-158827｜moghtech / Komodo
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T15:18:52.467)
+- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v4.0 9.1 (CRITICAL)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=none / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T15:18:52.467 / 2026-12-23T17:18:18.467
+- **官方描述（原文）**：Komodo 2.0.0 before 2.4.0 contains an authentication bypass vulnerability that allows unauthenticated attackers to act as an API key owner by supplying any X-API-SECRET value. Attackers knowing a key value can call UpdatePassword or CreateApiKey on /auth/manage because the secret, expiry, and enabled state are not verified, enabling account takeover.
+
+### 85. CVE-2026-158813｜milvus-io / milvus
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T15:18:49.667)
+- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v4.0 9.3 (CRITICAL)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=unconfirmed / source=未確認
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T15:18:49.667 / 2026-12-23T15:31:37.770
+- **官方描述（原文）**：Milvus 2.6.16 before 2.6.25 and 3.0.0 before 3.0.3 contains a missing authentication vulnerability in HandleAlterConfig() that allows unauthenticated attackers to write arbitrary etcd configuration keys via /management/config/alter. Attackers reaching management port 9091 can disable authorizationEnabled to read, modify or delete data, change superUsers, and redirect access logs to write files.
+
+### 86. CVE-2026-158779｜Smart Gateways B.V. / Smart Meter Gateway
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T13:18:26.270)
+- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v4.0 9.3 (CRITICAL)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=unconfirmed / source=未確認
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T13:18:26.270 / 2026-12-23T15:21:03.503
+- **官方描述（原文）**：Smart Gateways Smart Meter Gateway firmware through 2026120201 contains a default credentials vulnerability that allows unauthenticated remote attackers to gain administrative access through the web interface. Attackers can log in with the unchanged default admin:smartgateways credentials, which stay active after commissioning without enforced password changes, to take administrative control of the gateway.
+
+### 87. CVE-2026-158540｜Tenda / AC8
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T17:18:16.250)
+- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v4.0 9.3 (CRITICAL)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=unconfirmed / source=未確認
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T17:18:16.250 / 2026-12-23T17:18:16.487
+- **官方描述（原文）**：A vulnerability was found in Tenda AC8 02.03.01.90_multi. Affected is an unknown function of the file /goform/setWizard. Performing a manipulation of the argument wifiSSID/wifiPwd results in stack-based buffer overflow. Remote exploitation of the attack is possible. The exploit has been made public and could be used.
+
+### 88. CVE-2026-158537｜Tenda / FH1201
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T16:19:49.053)
+- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v4.0 9.3 (CRITICAL)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=unconfirmed / source=未確認
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T16:19:49.053 / 2026-12-23T16:19:49.277
+- **官方描述（原文）**：A vulnerability was detected in Tenda FH1201 1.2.0.19(946). The impacted element is the function getwebuserpwd of the file /bin/httpd of the component Web Server. The manipulation of the argument mitPASSWORD results in improper authentication. The attack can be launched remotely. The exploit is now public and may be used.
+
+### 89. CVE-2026-158535｜TOTOLINK / N350RT
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:43.660)
+- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v4.0 9.3 (CRITICAL)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=unconfirmed / source=未確認
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:43.660 / 2026-12-23T14:19:43.947
+- **官方描述（原文）**：A weakness has been identified in TOTOLINK N350RT 9.3.5u.6466_B20250825/9.3.5u.6468_84ad6c0_B20250827. Impacted is an unknown function of the file cstecgi.cgi. Executing a manipulation of the argument topicurl can lead to missing authentication. It is possible to launch the attack remotely. The exploit has been made available to the public and could be used for attacks.
+
+### 90. CVE-2026-158191｜Red Hat / Confidential Compute Attestation
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T17:18:14.817)
+- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.1 9.9 (CRITICAL)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=unconfirmed / source=未確認
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T17:18:14.817 / 2026-12-23T19:18:18.217
+- **官方描述（原文）**：A tenant with only namespace-scoped edit can create, edit, or delete PeerPod resources custom resources in their own namespace. Peerpods This gives tenants the ability to delete custom PeerPods that name an arbitrary cloud instance ID and cause the operator to terminate that VM using the cluster's cloud credentials, regardless of VM ownership
+
+### 91. CVE-2026-157122｜Thinking Software Technology / EFence
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T08:20:06.667)
+- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v4.0 9.3 (CRITICAL)
+- **EPSS**：0.00644 / percentile=0.52642
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=none / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T08:20:06.667 / 2026-12-23T18:19:22.500
+- **官方描述（原文）**：EFence developed by Thinking Software Technology has a SQL Injection vulnerability, allowing unauthenticated remote attackers to inject arbitrary SQL commands to read, modify, and delete database contents.
+
+### 92. CVE-2026-157121｜Thinking Software Technology / EFence
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T08:20:06.493)
+- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v4.0 9.3 (CRITICAL)
+- **EPSS**：0.00644 / percentile=0.52642
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=none / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T08:20:06.493 / 2026-12-23T18:19:22.343
+- **官方描述（原文）**：EFence developed by Thinking Software Technology has a SQL Injection vulnerability, allowing unauthenticated remote attackers to inject arbitrary SQL commands to read, modify, and delete database contents.
+
+### 93. CVE-2026-155832｜NocoBase / NocoBase
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T21:18:40.977)
+- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v4.0 9.3 (CRITICAL)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=unconfirmed / source=未確認
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T21:18:40.977 / 2026-12-23T21:18:41.167
+- **官方描述（原文）**：NocoBase @nocobase/plugin-block-template from 1.7.0 prior to 2.2.59 contains a privilege escalation vulnerability in the blockTemplates:link action, which any signed-in user may call because the plugin grants every blockTemplates action to the loggedIn role and passes the request values unfiltered to repository.create() on the blockTemplateLinks collection. Attackers with an account holding the default member role, which open sign-up grants by default, can send nested association values through uiSchemas to roles and users to create a role with permission on rolesUsers and assign their own account the built-in admin role.
+
+### 94. CVE-2026-155818｜Zbtlink / WG3526
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T19:18:10.250)
+- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v4.0 9.3 (CRITICAL)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=unconfirmed / source=未確認
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T19:18:10.250 / 2026-12-23T19:18:10.250
+- **官方描述（原文）**：Zbtlink WG3526 firmware 26.08.08 and Zbtlink Z8103AX firmware 26.08.06 contain an unauthenticated OS command injection in the set_wifi_client operation of the /cgi-bin/webapi CGI interface. The handler inserts the request's macaddr parameter into an awk program without sanitization while handling a request that fails access token validation, so a crafted macaddr value that injects an awk system() call is executed before the access token error is returned. A remote unauthenticated attacker can send a single crafted request to execute arbitrary commands as root, with no credentials, session, or token. Sekoia has observed exploitation attempts against this endpoint since late November.
+
+### 95. CVE-2026-155723｜IBM / Cloud Pak for Data
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T22:19:19.203)
+- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.1 9.1 (CRITICAL)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=unconfirmed / source=未確認
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T22:19:19.203 / 2026-12-23T22:19:19.350
+- **官方描述（原文）**：IBM Cloud Pak for Data 5.4.0 is vulnerable to code injection and enables an advisory with platform admin privilege to achieve complete compromise of the Cloud Pak for Data platform through multiple attack vectors.
+
+### 96. CVE-2026-154989｜storejextensions.org / JRealtime Analytics extension for Joomla
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T16:19:47.457)
 - **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
 - **CVSS**：v4.0 9.3 (CRITICAL)
 - **EPSS**：未確認
 - **CISA KEV**：listed=false
 - **Exploitation status**：status=none / source=nvd_ssvc
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T11:18:27.370 / 2026-12-22T20:19:11.010
-- **官方描述（原文）**：git-tags-remote before 1.0.4 contains an OS command injection vulnerability in the lsRemoteTags() helper that allows attackers to execute commands by supplying a crafted repository argument to get() or latest(). Attackers can include shell metacharacters such as semicolons, backticks, or $() in the repository string passed to child_process.exec() to run operating system commands with Node.js process privileges.
+- **Published / Updated**：2026-12-23T16:19:47.457 / 2026-12-23T17:18:06.017
+- **官方描述（原文）**：Joomla Extension - storejextensions.org - Unauthenticated SQL injection in heatmap view in JRealtime Analytics extension 1.0.0-3.16.5 - The search filter of the frontend heatmap view was used in an SQL query without escaping. The view performs no login or permission check and is reachable without a menu item. The issue is fixed in version 3.17.
 
-### 103. CVE-2019-25789｜friedrith / node-wifi
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T11:18:25.317)
+### 97. CVE-2026-154967｜yootheme.com / YOOtheme Pro extension for Joomla
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T16:19:47.333)
 - **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
 - **CVSS**：v4.0 9.3 (CRITICAL)
 - **EPSS**：未確認
 - **CISA KEV**：listed=false
 - **Exploitation status**：status=none / source=nvd_ssvc
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T11:18:25.317 / 2026-12-22T20:19:10.823
-- **官方描述（原文）**：node-wifi before 2.0.12 contains an OS command injection vulnerability that allows attackers to execute operating system commands by supplying crafted ssid or password values to connect() or deleteConnection(). Attackers can close the quoted argument in nmcli, networksetup or netsh command strings run via child_process.exec() and append shell metacharacters to execute commands with Node.js process privileges.
+- **Published / Updated**：2026-12-23T16:19:47.333 / 2026-12-23T17:18:05.770
+- **官方描述（原文）**：Joomla Extension - yootheme.com - Unauthenticated remote code execution via GraphQL directives in YOOtheme Pro 4.5.0-4.5.36, 5.0.0-5.0.59 - Insufficient validation of directives in GraphQL queries of the page builder allowed an internal directive to be used in layout queries. In combination with the customizer preview handling, an unauthenticated attacker can execute arbitrary PHP functions. The issue is fixed in versions 4.5.37 and 5.0.60.
 
-### 104. CVE-2019-25788｜WardCunningham / wiki-plugin-datalog
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T11:18:24.877)
+### 98. CVE-2026-154786｜open-webui / open-webui
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-24T01:18:05.280)
 - **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.3 (CRITICAL)
+- **CVSS**：v3.1 9.6 (CRITICAL)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=unconfirmed / source=未確認
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-24T01:18:05.280 / 2026-12-24T01:18:05.280
+- **官方描述（原文）**：Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in version 0.13.0 and prior to version 0.13.5, the Browser tab's terminal preview proxy normalizes the page path only after adding the preview-session prefix. With Tool Servers enabled, a page controlled by an attacker and opened by a user with access to a configured terminal server can escape the preview path and reach non-administrative terminal API operations using the connection's credentials. The resulting access includes file operations and code execution with the terminal service account's privileges, not access to the Open WebUI parent page or the terminal administrator API. Preview authorization has no expiry and survives preview closure, sign-out, and restart unless the user's terminal connection access or account is removed. This issue is fixed in 0.13.5.
+
+### 99. CVE-2026-144413｜Barn2 / WooCommerce Multiple Email Recipients
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T07:18:06.143)
+- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.1 9.1 (CRITICAL)
+- **EPSS**：0.00434 / percentile=0.39318
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=unconfirmed / source=未確認
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T07:18:06.143 / 2026-12-23T07:18:06.533
+- **官方描述（原文）**：The WooCommerce Multiple Email Recipients plugin for WordPress is vulnerable to Privilege Escalation via Account Takeover in all versions up to, and including, 1.2.16 This is due to the `add_multiple_email_recipients()` function falling back to reading the `_wmep_email_2` parameter directly from `$_REQUEST` — without any capability check or ownership verification — when the target user has no stored `_wmep_email_*` user meta, allowing the attacker-controlled address to be appended to the `$to` recipient string passed to `wp_mail()`. The only protective gate is a WooCommerce lost-password nonce printed on the public unauthenticated form, which is not bound to any specific user and can therefore be scraped and replayed in a single request without any victim interaction. This makes it possible for unauthenticated attackers to inject their own email address into the `customer_reset_password` email flow — which has additional recipients enabled by default — receive the password-reset message containing the reset key, user ID, and login for any targeted account including administrators, and use it to reset that account's password and achieve full account takeover. Successful exploitation gives the attacker control of a distinct, already-privileged Administrator account; it does not promote the attacker's original account.
+
+### 100. CVE-2026-133008｜Yordam Bilişim Teknoloji Dan. Eğit. ve Elekt. Sist. San. Tic. A.Ş. / Yordam Medya Arşiv Yönetim Otomasyonu
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T09:18:08.760)
+- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.1 9.8 (CRITICAL)
+- **EPSS**：0.00522 / percentile=0.45884
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=none / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T09:18:08.760 / 2026-12-23T18:19:15.820
+- **官方描述（原文）**：Unrestricted upload of file with dangerous type vulnerability in Yordam Bilişim Teknoloji Dan. Eğit. Ve Elekt. Sist. San. Tic. A.Ş. Yordam Medya Arşiv Yönetim Otomasyonu allows Upload a Web Shell to a Web Server. This issue affects Yordam Medya Arşiv Yönetim Otomasyonu: before V.2.1.3.
+
+### 101. CVE-2026-13261｜IBM / Security Verify Access
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T16:19:45.103)
+- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.1 9.1 (CRITICAL)
 - **EPSS**：未確認
 - **CISA KEV**：listed=false
 - **Exploitation status**：status=none / source=nvd_ssvc
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T11:18:24.877 / 2026-12-22T15:52:21.850
-- **官方描述（原文）**：wiki-plugin-datalog 0.1.0 before 0.1.6 contains an unauthenticated OS command injection vulnerability in the GET /plugin/datalog/curl route in server/server.js. Attackers can send a url parameter containing a single quote followed by shell commands to execute commands with the wiki server process privileges.
+- **Published / Updated**：2026-12-23T16:19:45.103 / 2026-12-23T16:19:45.253
+- **官方描述（原文）**：IBM Security Verify Access 10.0 through 10.0.9.4 Interim Fix 001 and IBM Verify Identity Access 11.0 through 11.0.3.2 Interim Fix 001 in certain configurations may provide weaker than expected cryptographic validation of user supplied data.
 
-### 105. CVE-2019-25787｜luoshaohua / require-node
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T11:18:24.487)
+### 102. CVE-2026-125351｜IBM / Verify Identity Access
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T16:19:38.733)
 - **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.3 (CRITICAL)
+- **CVSS**：v3.1 9.8 (CRITICAL)
 - **EPSS**：未確認
 - **CISA KEV**：listed=false
 - **Exploitation status**：status=none / source=nvd_ssvc
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T11:18:24.487 / 2026-12-22T20:19:10.593
-- **官方描述（原文）**：require-node 1.1.5 before 1.3.4 and 2.0.0 before 2.0.4 contains a path traversal vulnerability in getModuleInstance() in index.js that allows unauthenticated attackers to load arbitrary modules. Attackers can send ../ sequences in the POST body module name to invoke exported functions with controlled arguments, executing commands as the Node.js process.
+- **Published / Updated**：2026-12-23T16:19:38.733 / 2026-12-24T05:18:55.990
+- **官方描述（原文）**：IBM Verify Identity Access 11.0 through 11.0.3.2 Interim Fix 001 and IBM Security Verify Access 10.0 through 10.0.9.4 Interim Fix 001 could allow a remote unauthenticated attacker to execute arbitrary systems commands due to an improper neutralization of special elements used in a template engine.
 
-### 106. CVE-2017-20293｜espadrine / localeval
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T11:18:21.043)
+### 103. CVE-2026-123821｜DRIMO / DRIMO CMS
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T12:18:17.457)
 - **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 9.3 (CRITICAL)
+- **CVSS**：v4.0 9.2 (CRITICAL)
 - **EPSS**：未確認
 - **CISA KEV**：listed=false
 - **Exploitation status**：status=none / source=nvd_ssvc
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T11:18:21.043 / 2026-12-22T20:19:10.013
-- **官方描述（原文）**：localeval before 15.3.0 contains a sandbox escape vulnerability in localeval() and the child.js message handler that allows attackers supplying evaluated code to break out of vm.runInNewContext(). Attackers can reach the host Function constructor through this.constructor.constructor, obtain the process object, and load child_process to execute operating system commands with Node.js process privileges.
+- **Published / Updated**：2026-12-23T12:18:17.457 / 2026-12-23T16:19:38.393
+- **官方描述（原文）**：DRIMO CMS provides an alternative method of gaining access to the system. The functionality is executed every time a login attempt fails. It takes the form of a hard-coded login and password that always grant access to the system. A remote unauthenticated attacker who obtains or guesses these credentials can log in, take full control of the system and access all data stored on it. Product is in End Of Life phase and will not receive any updates.
 
-### 107. CVE-2026-7370｜PHPCRM / PHP HR
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T17:19:16.910)
-- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 5.1 (MEDIUM)
+### 104. CVE-2026-102883｜esm-dev / esm.sh
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-24T01:18:02.033)
+- **Risk**：WATCH / score 28；reasons：CVSS_CRITICAL(+20)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v4.0 9.2 (CRITICAL)
 - **EPSS**：未確認
 - **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Exploitation status**：status=unconfirmed / source=未確認
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T17:19:16.910 / 2026-12-22T21:58:10.757
-- **官方描述（原文）**：PHP HR 13.7.9 contains stored cross-site scripting vulnerabilities in multiple record fields that are saved without sanitization and rendered without output encoding, including the name, city, local_address and permanent_address fields of team/edit_submit/{id}, the name field of employee/edit_submit/{id}, the title field of work/work_submit, the docs field of docs/edit_submit/{id}, and fields of the asset, leave, employment history, loan, support, expenses and income submission endpoints. Authenticated low-privileged attackers can store JavaScript payloads in these fields that execute in the browser of other users, including administrators, who view the affected records.
+- **Published / Updated**：2026-12-24T01:18:02.033 / 2026-12-24T01:18:02.140
+- **官方描述（原文）**：esm.sh is a no-build content delivery network (CDN) for web development. In versions 137_4 and earlier, when esm.sh builds a malicious npm package, its JSON-module resolver can use an unchecked package entry path to read outside the package directory. The server can return readable JSON files in the generated module, disclosing host data such as configuration secrets if present. The vulnerable branch embeds the file contents in its served module. This issue has been fixed in version 138.
 
-### 108. CVE-2026-157930｜Webkul / Bagisto
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T16:24:20.963)
+### 105. CVE-2026-158988｜requarks / Wiki.js
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T18:19:26.960)
 - **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
 - **CVSS**：v4.0 5.3 (MEDIUM)
 - **EPSS**：未確認
 - **CISA KEV**：listed=false
 - **Exploitation status**：status=poc / source=nvd_ssvc
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T16:24:20.963 / 2026-12-22T16:24:22.060
-- **官方描述（原文）**：Bagisto 2.4.8 through 2.4.14 and 2.5.0 before 2.5.3 contains a cross-site request forgery vulnerability in WebMcpController::addToWishlist(), which is registered as a GET route that bypasses Laravel CSRF checks. Attackers can lure a signed-in storefront customer into following a crafted /webmcp/wishlist/add link with a product url key in the query parameter to add products to their wishlist.
+- **Published / Updated**：2026-12-23T18:19:26.960 / 2026-12-23T19:18:29.723
+- **官方描述（原文）**：Wiki.js 3.0.0 before 3.7.0 contains an incorrect authorization vulnerability in the GET /_api/sites/:siteId/watching route that checks read access only when a watch is created. Authenticated users who watched a page before losing read access, or before it returned to draft, can keep retrieving its current title, description, path, locale and update time.
 
-### 109. CVE-2026-157906｜bpatrik / pigallery2
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T16:24:13.033)
-- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 5.1 (MEDIUM)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T16:24:13.033 / 2026-12-22T20:19:31.757
-- **官方描述（原文）**：PiGallery2 1.5.6 before 4.0.0 contains a stored cross-site scripting vulnerability in RenderingMWs.sendFile() that serves SVG gallery files inline without Content-Security-Policy, Content-Disposition, or X-Content-Type-Options headers. Attackers who place a script-bearing SVG in a gallery folder can execute JavaScript in the application origin when signed-in users, including administrators, open its /pgapi/gallery/content link.
-
-### 110. CVE-2026-157315｜leemonade / leemons
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T14:20:25.627)
-- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 5.3 (MEDIUM)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T14:20:25.627 / 2026-12-22T16:23:57.687
-- **官方描述（原文）**：Leemons through 1.23.0 contains a server-side request forgery vulnerability that allows any authenticated user to make the server send arbitrary HTTP requests by supplying the url parameter to the leebrary url-metadata endpoint. Attackers can target internal services, host-local ports or cloud instance metadata endpoints and read back the scraped title, description and image metadata.
-
-### 111. CVE-2026-157293｜doobidoo / mcp-memory-service
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T14:20:21.377)
-- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 5.1 (MEDIUM)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T14:20:21.377 / 2026-12-22T15:18:44.207
-- **官方描述（原文）**：mcp-memory-service before 13.2.1 contains an HTML injection vulnerability that allows attackers with write access to store unsanitized memory_type values via PUT /api/memories/{hash} without ontology coercion. Attackers can set memory_type to arbitrary HTML that the dashboard memory-details modal renders without escapeHtml(), spoofing content when operators open crafted ?memory=<hash> links.
-
-### 112. CVE-2026-157285｜doobidoo / mcp-memory-service
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T14:20:19.787)
-- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 6.9 (MEDIUM)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T14:20:19.787 / 2026-12-22T16:23:46.770
-- **官方描述（原文）**：mcp-memory-service 8.24.0 before 11.14.0 contains a missing authentication vulnerability in the mcp_health() handler that allows unauthenticated attackers to retrieve storage statistics. Attackers can request /mcp/health, even on deployments using API key or OAuth, to obtain memory counts, tag counts, database size, embedding model, and storage backend details.
-
-### 113. CVE-2026-157273｜cms-sw / cmssw
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T14:20:17.450)
-- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 5.3 (MEDIUM)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T14:20:17.450 / 2026-12-22T16:23:42.380
-- **官方描述（原文）**：CMSSW through CMSSW_20_0_0_patch2 contains a reflected cross-site scripting vulnerability in the ECAL CondDB web application's plot.php, bad_channels.php and beam.php. Attackers can craft links with malicious run or run_num parameters echoed without HTML encoding to execute JavaScript in a victim's browser.
-
-### 114. CVE-2026-157270｜AlchemyCMS / alchemy_cms
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T14:20:16.890)
-- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 6.9 (MEDIUM)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T14:20:16.890 / 2026-12-22T16:23:41.160
-- **官方描述（原文）**：AlchemyCMS before 8.4.9 contains a missing authorization vulnerability in the Elements API that allows unauthenticated attackers to read elements from other sites and non-public languages. Attackers can send GET requests to /api/elements endpoints on one site's host in a multi-site installation to read published elements and ingredient data from non-public sites.
-
-### 115. CVE-2026-157264｜pluginsGLPI / datainjection
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T14:20:15.693)
-- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 5.3 (MEDIUM)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T14:20:15.693 / 2026-12-22T16:23:38.837
-- **官方描述（原文）**：GLPI DataInjection plugin through 2.17.0 contains a missing authorization vulnerability in front/clientinjection.form.php that ignores the result of PluginDatainjectionModel::can() on the POST id parameter. Authenticated users with the plugin's use right can upload a CSV against another user's private injection model and run ajax/inject_batch.php to create or update items.
-
-### 116. CVE-2026-157263｜GNU / LibreDWG
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T14:20:15.503)
-- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 6.8 (MEDIUM)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T14:20:15.503 / 2026-12-22T15:52:21.850
-- **官方描述（原文）**：GNU LibreDWG 0.14 before 0.15 contains a use-after-free vulnerability in src/dwg_api.c that allows attackers to crash programs by triggering stale Dwg_Object pointer dereferences in dwg_add_VIEWPORT, dwg_add_LEADER, dwg_add_DIMENSION_*, dwg_add_ATTRIB and dwg_add_Attribute. Attackers can supply a DWG file whose object count forces realloc of the dwg->object array during nested additions, causing freed heap memory reads and crashes in dwgadd or add API consumers.
-
-### 117. CVE-2026-157250｜OpenPrinting / libppd
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T12:19:23.720)
-- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 6.8 (MEDIUM)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T12:19:23.720 / 2026-12-22T15:52:00.910
-- **官方描述（原文）**：OpenPrinting libppd through 2.1.1 contains a stack-based buffer under-read vulnerability in ppdCacheCreateWithPPD() that allows attackers to crash processes via crafted PPD files. Attackers can declare an out-of-range custom maximum page size so pwgFormatSizeName() leaves pwg_keyword empty, triggering an out-of-bounds read and NULL dereference that crashes cups-filters print filters.
-
-### 118. CVE-2026-157079｜Weaver Network / e-cology
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T19:18:48.957)
-- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 5.5 (MEDIUM)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T19:18:48.957 / 2026-12-22T19:18:49.180
-- **官方描述（原文）**：A security flaw has been discovered in Weaver Network e-cology 9.0.0/9.00.2112.03.220528. The impacted element is the function getFromSql of the file RequestBrowserService.java of the component Public Browser API. The manipulation of the argument spellSqlWhere results in sql injection. The attack may be performed from remote. The exploit has been released to the public and may be used for attacks. The vendor was contacted early about this disclosure but did not respond in any way.
-
-### 119. CVE-2026-157062｜claude-did-this / MCPControl
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T17:19:13.807)
-- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 6.9 (MEDIUM)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T17:19:13.807 / 2026-12-22T19:18:47.847
-- **官方描述（原文）**：A weakness has been identified in claude-did-this MCPControl 0.2.0. Affected is the function createHttpServer of the file src/server.ts of the component SSE Transport Server. Executing a manipulation can lead to missing authentication. It is possible to launch the attack remotely. The vendor was contacted early about this disclosure but did not respond in any way.
-
-### 120. CVE-2026-157061｜未確認 / Domoticz
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T17:19:13.550)
-- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 5.5 (MEDIUM)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T17:19:13.550 / 2026-12-22T20:19:24.903
-- **官方描述（原文）**：A vulnerability was identified in Domoticz up to 2026.3. This affects the function GetJSonPage of the file main/WebServer.cpp of the component Web JSON API. Such manipulation of the argument param leads to improper authentication. The attack may be performed from remote. The exploit is publicly available and might be used. Upgrading to version 2026.4 mitigates this issue. It is suggested to upgrade the affected component.
-
-### 121. CVE-2026-156838｜BRF-Tech / FileX
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T11:18:38.323)
-- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 5.5 (MEDIUM)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T11:18:38.323 / 2026-12-22T15:18:35.037
-- **官方描述（原文）**：A vulnerability was found in BRF-Tech FileX up to 0.61.2. This affects the function HandleDownload of the file backend/internal/api/handlers/share.go. Performing a manipulation results in incorrect authorization. It is possible to initiate the attack remotely. The exploit has been made public and could be used. Upgrading to version 0.61.3 mitigates this issue. The patch is named dee613e3205a1789c9753b707c991d1f2010677a. Upgrading the affected component is recommended.
-
-### 122. CVE-2026-156352｜sgl-project / SGLang
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T12:19:21.107)
-- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 5.5 (MEDIUM)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T12:19:21.107 / 2026-12-22T19:18:41.073
-- **官方描述（原文）**：A security vulnerability has been detected in sgl-project SGLang up to 1.0.0. Affected by this vulnerability is the function build_sampling_params of the file python/sglang/multimodal_gen/runtime/entrypoints/openai/utils.py. The manipulation of the argument Profile leads to allocation of resources. It is possible to initiate the attack remotely. The exploit has been disclosed publicly and may be used. Upgrading to version 1.0.1 addresses this issue. The identifier of the patch is 58859cd81a40909faa7fdf85aa1ac00dbbb32d3b. It is recommended to upgrade the affected component.
-
-### 123. CVE-2026-156351｜TOTOLINK / X6000R
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T13:19:22.203)
-- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 5.5 (MEDIUM)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T13:19:22.203 / 2026-12-22T13:19:22.447
-- **官方描述（原文）**：A security flaw has been discovered in TOTOLINK X6000R 9.4.0cu.1360_B20241207. This affects the function setVpnAccountCfg of the file /cgi-bin/cstecgi.cgi. The manipulation results in stack-based buffer overflow. The attack can be launched remotely. The exploit has been released to the public and may be used for attacks.
-
-### 124. CVE-2026-156349｜TOTOLINK / A950RG
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T19:18:40.817)
-- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 5.5 (MEDIUM)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T19:18:40.817 / 2026-12-22T19:18:41.040
-- **官方描述（原文）**：A vulnerability was determined in TOTOLINK A950RG 4.1.2cu.5268_B20221104. This affects the function setIpPortFilterRules in the library /lib/cste_modules/firewall.so of the component Firewall. This manipulation of the argument Comment causes stack-based buffer overflow. The attack can be initiated remotely. The exploit has been publicly disclosed and may be utilized.
-
-### 125. CVE-2026-156348｜TOTOLINK / A950RG
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T13:19:21.923)
-- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 5.5 (MEDIUM)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T13:19:21.923 / 2026-12-22T13:19:22.167
-- **官方描述（原文）**：A vulnerability was found in TOTOLINK A950RG 4.1.2cu.5268_B20221104. The impacted element is the function setWiFiAclAddConfig in the library /lib/cste_modules/wireless.so. The manipulation of the argument Comment results in out-of-bounds write. It is possible to launch the attack remotely. The exploit has been made public and could be used.
-
-### 126. CVE-2026-156342｜未確認 / RT-Thread
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T13:19:21.317)
-- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 5.5 (MEDIUM)
-- **EPSS**：0.00509 / percentile=0.44974
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T13:19:21.317 / 2026-12-22T13:19:21.580
-- **官方描述（原文）**：A security flaw has been discovered in RT-Thread up to 5.3.0. Affected by this issue is the function _long_handle_second of the file components/utilities/rt-link/src/rtlink.c of the component rt-link. The manipulation results in out-of-bounds write. The attack may be launched remotely. The exploit has been released to the public and may be used for attacks. The patch is identified as e69e6620322f3394f7da5c56ebfcfed408669efb. Applying a patch is advised to resolve this issue.
-
-### 127. CVE-2026-156336｜SourceCodester / Basic Hotel Online Reservation System
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T13:19:20.720)
-- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 5.5 (MEDIUM)
-- **EPSS**：0.00597 / percentile=0.50138
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T13:19:20.720 / 2026-12-22T13:19:20.973
-- **官方描述（原文）**：A vulnerability was detected in SourceCodester Basic Hotel Online Reservation System 1.0. The affected element is an unknown function of the file add_query_reserve.php. The manipulation results in sql injection. The attack may be performed from remote. The exploit is now public and may be used.
-
-### 128. CVE-2026-156272｜未確認 / SparkShop
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T19:18:39.153)
-- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 5.5 (MEDIUM)
-- **EPSS**：0.00709 / percentile=0.55247
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T19:18:39.153 / 2026-12-22T19:18:39.397
-- **官方描述（原文）**：A flaw has been found in SparkShop up to 1.1.13. Impacted is the function getJWT of the file sparkshop/app/common.php of the component API JWT Authentication. This manipulation causes use of hard-coded cryptographic key . It is possible to initiate the attack remotely. The exploit has been published and may be used. Patch name: f2fd96b12c30c36ab4148e585f7a565c505edb60. It is suggested to install a patch to address this issue.
-
-### 129. CVE-2026-156260｜rishirajsinghjhelumi / Restaurant-Management-Ordering-System
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T13:19:19.440)
-- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 5.5 (MEDIUM)
-- **EPSS**：0.00547 / percentile=0.47332
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T13:19:19.440 / 2026-12-22T13:19:19.737
-- **官方描述（原文）**：A vulnerability was identified in rishirajsinghjhelumi Restaurant-Management-Ordering-System up to 807a43068225b963758c5dcf2b2515f57d03be62. This issue affects some unknown processing of the file menu_dine.php of the component Customer Lookup. Such manipulation of the argument cust_id leads to authorization bypass. The attack can be executed remotely. The exploit is publicly available and might be used. The project was informed of the problem early through an issue report but has not responded yet.
-
-### 130. CVE-2026-156257｜rishirajsinghjhelumi / Restaurant-Management-Ordering-System
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T13:19:19.150)
-- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 5.5 (MEDIUM)
-- **EPSS**：0.00412 / percentile=0.37306
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T13:19:19.150 / 2026-12-22T13:19:19.400
-- **官方描述（原文）**：A vulnerability has been found in rishirajsinghjhelumi Restaurant-Management-Ordering-System up to 807a43068225b963758c5dcf2b2515f57d03be62. Affected by this issue is some unknown functionality of the file delete_menu.php of the component Administrative Delete Handler. The manipulation leads to sql injection. The attack may be initiated remotely. The exploit has been disclosed to the public and may be used.
-
-### 131. CVE-2026-155821｜PHPCRM / StudERP
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T17:19:02.480)
-- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 5.1 (MEDIUM)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T17:19:02.480 / 2026-12-22T21:58:10.757
-- **官方描述（原文）**：StudERP 17.1.1 contains stored cross-site scripting vulnerabilities in the first_name and second_name fields of the sisya/profile/update student profile endpoint and the guru/profile/update teacher profile endpoint, which are saved without sanitization and rendered without output encoding. Authenticated student or teacher attackers can store JavaScript payloads in their profile names that execute in the browser of other users, including administrators and teachers, who view the affected profile.
-
-### 132. CVE-2026-152221｜sevenseacat / cinder
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T17:18:49.170)
+### 106. CVE-2026-158958｜HolyArrs / HolyArrs
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T17:18:25.497)
 - **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
 - **CVSS**：v4.0 6.0 (MEDIUM)
-- **EPSS**：0.00427 / percentile=0.38691
+- **EPSS**：未確認
 - **CISA KEV**：listed=false
 - **Exploitation status**：status=poc / source=nvd_ssvc
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T17:18:49.170 / 2026-12-22T21:58:10.757
-- **官方描述（原文）**：Incorrect Authorization vulnerability in sevenseacat cinder allows a user of a Cinder collection to learn the values of fields hidden from them by Ash field policies, and of related records hidden by read policies, via filter, search and sort input. Cinder.QueryBuilder and Cinder.Filter.Helpers build the filter, search and sort of a collection with Ash.Query.filter/2 and Ash.Query.sort/2 from plain field references that are not marked as user input. Ash applies field policies and the read policies of related resources to a filter or sort only for input references, as Ash.Query.filter_input/2 and Ash.Query.sort_input/2 build them. The query therefore runs against the real values, and the presence and order of the returned rows disclose them. Records read through Cinder still show the protected fields as forbidden. This issue affects cinder: from 0.1.0 before 0.18.2.
+- **Published / Updated**：2026-12-23T17:18:25.497 / 2026-12-23T17:18:25.497
+- **官方描述（原文）**：HolyArrs before 1.3.19 contains an improper case sensitivity handling vulnerability in originOf() and keyOrigin() same-server checks that lets attackers redirect stored secrets to look-alike hosts. Settings-permission users or crafted Sonarr, Radarr or Lidarr backups can use U+0130 hostnames that strings.ToLower folds to ASCII, receiving Plex tokens, API keys, qBittorrent passwords and notification tokens.
 
-### 133. CVE-2021-48031｜kellyselden / rfc6902-ordered
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T11:18:28.550)
+### 107. CVE-2026-158955｜HolyArrs / HolyArrs
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T17:18:24.920)
 - **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 6.9 (MEDIUM)
+- **CVSS**：v4.0 5.1 (MEDIUM)
 - **EPSS**：未確認
 - **CISA KEV**：listed=false
 - **Exploitation status**：status=poc / source=nvd_ssvc
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T11:18:28.550 / 2026-12-22T15:52:21.850
-- **官方描述（原文）**：rfc6902-ordered 0.1.0 before 11.1.1 contains a prototype pollution vulnerability in applyPatch() that allows attackers to modify Object.prototype via __proto__ path segments in add operations. Attackers controlling both the JSON Patch and the to document can inject properties through addToObjectAtIndex(), affecting every object in the Node.js process.
+- **Published / Updated**：2026-12-23T17:18:24.920 / 2026-12-23T17:18:24.920
+- **官方描述（原文）**：HolyArrs before 1.3.20 contains an improper privilege management vulnerability that allows admin-scoped API key holders to create browser sign-in credentials through the password and two-factor setup routes. Attackers can set a first password on passwordless accounts or enroll their own two-factor secret to gain full browser sessions and lock out owners.
 
-### 134. CVE-2020-37291｜pierreinglebert / json-merge-patch
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T11:18:26.963)
+### 108. CVE-2026-158877｜Graphify-Labs / graphify
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T15:18:54.140)
 - **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 6.9 (MEDIUM)
+- **CVSS**：v4.0 6.8 (MEDIUM)
 - **EPSS**：未確認
 - **CISA KEV**：listed=false
 - **Exploitation status**：status=poc / source=nvd_ssvc
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T11:18:26.963 / 2026-12-22T15:52:21.850
-- **官方描述（原文）**：json-merge-patch before 1.0.1 contains a prototype pollution vulnerability in the apply() function in lib/apply.js that fails to exclude the __proto__ key. Attackers controlling a JSON Merge Patch document, such as an HTTP PATCH body, can inject Object.prototype properties to cause denial of service or bypass application logic.
+- **Published / Updated**：2026-12-23T15:18:54.140 / 2026-12-23T17:18:18.773
+- **官方描述（原文）**：Graphify before 0.9.70 contains a local file read vulnerability in _cpp_preprocess() that allows attackers to read victim files via crafted Fortran #include directives. Attackers can supply a repository with capital-F Fortran sources including absolute or ../ paths, inlining files like SSH keys into graph.json, reports, exports, and LLM context.
 
-### 135. CVE-2026-49758｜malach-it / boruta
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T17:19:15.863)
-- **Risk**：WATCH / score 18；reasons：POC_AVAILABLE(+10)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 2.3 (LOW)
-- **EPSS**：0.00465 / percentile=0.41788
+### 109. CVE-2026-158830｜openvitae-tech / blackboard-lms
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T15:18:53.030)
+- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v4.0 5.3 (MEDIUM)
+- **EPSS**：未確認
 - **CISA KEV**：listed=false
 - **Exploitation status**：status=poc / source=nvd_ssvc
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T17:19:15.863 / 2026-12-22T21:58:10.757
-- **官方描述（原文）**：Missing Authorization vulnerability in malach-it boruta allows OAuth clients to revoke tokens belonging to other clients. Boruta's OAuth token revocation endpoint authenticates the requesting client and verifies that it holds the revoke grant, but does not check that the submitted access token or refresh token was originally issued to that client. Any authenticated client with the revoke grant can therefore revoke any other client's token by submitting its value to the revocation endpoint. The attacker must already possess the victim's token value (obtained through a separate channel such as log leakage, browser history, referrer disclosure, or application compromise). The consequence is denial of service against the legitimate token holder; the attacker cannot read token contents, mint new tokens, or impersonate the victim's client through this issue alone. RFC 7009 §2.1 requires the authorization server to validate that the token was issued to the requesting client. This issue affects boruta: from 2.3.2 onward.
+- **Published / Updated**：2026-12-23T15:18:53.030 / 2026-12-23T17:18:18.623
+- **官方描述（原文）**：Blackboard LMS from commit 97596fe through commit 9fe7d64 contains a missing authorization vulnerability in MaterialsController#index that allows authenticated users to view course materials. Attackers can request the materials listing for any course ID, bypassing policy, tenant and enrollment checks, to obtain ActiveStorage download links to other partners' files.
 
-### 136. CVE-2026-157081｜yangzongzhuan / RuoYi
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T20:19:25.117)
+### 110. CVE-2026-158824｜SimpleMachines / SMF
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T15:18:51.880)
+- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v4.0 5.3 (MEDIUM)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T15:18:51.880 / 2026-12-23T17:18:18.303
+- **官方描述（原文）**：Simple Machines Forum (SMF) 2.1.0 before 2.1.8 contains a server-side request forgery vulnerability in profileSaveAvatarData() that allows authenticated members to reach internal hosts via the userpicpersonal URL. Attackers holding the default profile_remote_avatar permission can make the server request loopback, private, or cloud metadata endpoints, probe internal services, and store image-typed internal responses as avatars.
+
+### 111. CVE-2026-158800｜freedesktop / poppler
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T15:18:47.180)
+- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v4.0 5.3 (MEDIUM)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T15:18:47.180 / 2026-12-23T17:18:17.043
+- **官方描述（原文）**：Poppler pdftohtml through 26.12.0 contains a cross-site scripting vulnerability in HtmlFontAccu::CSStyle() that writes unescaped PDF /BaseFont names into generated style elements. Attackers can craft a PDF whose font name uses #xx escapes to inject </style> and HTML markup, executing script in browsers viewing complex or single-page HTML output.
+
+### 112. CVE-2026-158780｜Smart Gateways B.V. / Smart Meter Gateway
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T13:18:26.457)
+- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v4.0 4.8 (MEDIUM)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T13:18:26.457 / 2026-12-23T15:21:03.503
+- **官方描述（原文）**：Smart Gateways Smart Meter Gateway firmware through 2026120201 contains a stored cross-site scripting vulnerability in the get_mqtt_settings endpoint's custom_MQTT_SERVER_input parameter. Authenticated attackers can save an HTML or JavaScript payload as the MQTT server value, which executes in browsers of users viewing the MQTT settings page.
+
+### 113. CVE-2026-158552｜Xorux / LPAR2RRD
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T19:18:24.233)
+- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v4.0 5.5 (MEDIUM)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T19:18:24.233 / 2026-12-23T19:18:24.517
+- **官方描述（原文）**：A vulnerability has been found in Xorux LPAR2RRD up to 8.07. This vulnerability affects unknown code of the file /lpar2rrd-cgi/upgrade.sh of the component Upgrade Handler. The manipulation of the argument upgfile leads to download of code without integrity check. The attack can be initiated remotely. The exploit has been disclosed to the public and may be used. Upgrading to version 8.08 is able to resolve this issue. You should upgrade the affected component.
+
+### 114. CVE-2026-158321｜mealie-recipes / mealie
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T16:19:48.630)
+- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.1 6.5 (MEDIUM)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T16:19:48.630 / 2026-12-23T17:18:15.603
+- **官方描述（原文）**：Mealie is a self-hosted recipe manager and meal planner. Before 3.31.0, partial recipe updates resolve an ingredient’s referencedRecipe without checking group membership. An authenticated user with permission to edit a recipe can receive the contents of a private recipe from another group in the update response, including ingredients and instructions, even though direct access to that recipe is denied. Version 3.31.0 fixes the issue.
+
+### 115. CVE-2026-153512｜未確認 / 未確認
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T19:18:07.517)
+- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.1 6.1 (MEDIUM)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T19:18:07.517 / 2026-12-23T19:18:07.517
+- **官方描述（原文）**：A Cross-Site Scripting (XSS) vulnerability has been discovered in Redactror JS 4 and prior versions in the WYSIWYG editor library. The library fails to sanitize tags, attributes, and event handlers, which allows JavaScript execution within the editor.
+
+### 116. CVE-2026-15224｜huggingface / huggingface/transformers
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:44.570)
+- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 5.3 (MEDIUM)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:44.570 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：huggingface/transformers versions 5.11.0 through 5.12.0 are vulnerable to arbitrary file read due to improper handling of `tokenizer_config.json` in the `AutoTokenizer.from_pretrained` method. An attacker can inject malicious file paths into the `tokenizer_config.json` file, causing the library to read arbitrary local files when loading a tokenizer. This vulnerability can be exploited without requiring `trust_remote_code=True`, allowing attackers to probe file existence, disclose sensitive file contents, or cause denial of service by targeting large or special files. The issue is resolved in version 5.13.0.
+
+### 117. CVE-2026-13124｜keras-team / keras-team/keras
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:27.837)
+- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 6.5 (MEDIUM)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:27.837 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：In keras-team/keras version 3.15.0, the `keras.saving.load_model()` function is vulnerable to a decompression bomb attack. When loading a `.keras` file, the function reads the `config.json` file using `zf.open(name).read()`, which allocates memory for the file's declared uncompressed size. A maliciously crafted `.keras` file with a highly compressed `config.json` can cause excessive memory allocation, leading to an out-of-memory (OOM) crash. Additionally, if the bomb is stored as `model.weights.h5`, it can result in disk exhaustion by extracting the decompressed payload to a temporary file. This vulnerability can be exploited to crash services or pipelines that load untrusted `.keras` models, including model inference servers, batch pipelines, CI systems, and multi-tenant platforms. The issue occurs before model construction and is independent of `safe_mode`, requiring no authentication or special privileges.
+
+### 118. CVE-2026-13118｜keras-team / keras-team/keras
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:27.343)
+- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 5.5 (MEDIUM)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:27.343 / 2026-12-23T17:18:04.867
+- **官方描述（原文）**：In keras-team/keras version 3.15.0, the `safe_get_h5_dataset` function, used by the `model.load_weights` and `keras.saving.load_model` methods, fails to validate the declared shape of HDF5 datasets against the actual stored size on disk. This allows an attacker to craft a malicious HDF5 file with a declared shape that requires an enormous memory allocation, while the actual file size remains minimal. When such a file is loaded, it triggers an out-of-memory condition, leading to a denial of service. This vulnerability can be exploited by distributing malicious model files through model sharing platforms or repositories.
+
+### 119. CVE-2026-12926｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:25.673)
+- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 5.3 (MEDIUM)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:25.673 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：NLTK version 3.10.0-rc1 contains a vulnerability in the `jaro_similarity` function, where the algorithm exhibits cubic-time complexity when processing near-matching strings. This inefficiency arises from a nested loop structure combined with a linear factor for flagging positions, leading to excessive CPU usage. An attacker can exploit this by providing small, near-identical strings as input, causing significant delays in processing and potentially exhausting system resources when multiple requests are made concurrently. This vulnerability is classified under CWE-407: Inefficient Algorithmic Complexity.
+
+### 120. CVE-2026-12919｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:25.467)
+- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 5.3 (MEDIUM)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:25.467 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：NLTK versions up to 3.10.0-rc1 are vulnerable to a quadratic Regular Expression Denial of Service (ReDoS) in the feature-structure module. The vulnerability arises from the renaming of variables in a feature structure, which uses a regular expression to strip trailing numbers from variable names. When a variable name contains a long run of digits not at the end of the string, the regular expression engine backtracks excessively, resulting in quadratic time complexity. This issue can be exploited by an attacker providing a specially crafted feature-structure string, leading to high CPU consumption and denial of service. The vulnerability affects applications that parse, unify, or rename untrusted feature structures, and does not require authentication, user interaction, or non-default configurations.
+
+### 121. CVE-2026-12890｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:25.287)
+- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 5.3 (MEDIUM)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:25.287 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：A vulnerability in the semantic module of nltk/nltk version 3.10.0-rc1 allows for a quadratic Regular Expression Denial of Service (ReDoS) attack. The issue arises when parsing a valuation string, where a regular expression used to split lines exhibits quadratic time complexity due to backtracking. An attacker can exploit this by providing a specially crafted valuation string containing a long run of the separator's leading character, causing excessive CPU consumption and a denial of service. This vulnerability affects applications that load model valuations from untrusted input, requiring no authentication, user interaction, or non-default configuration.
+
+### 122. CVE-2026-128861｜Red Hat / Red Hat Enterprise Linux 6
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T19:18:05.030)
+- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.1 6.7 (MEDIUM)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T19:18:05.030 / 2026-12-23T19:18:05.200
+- **官方描述（原文）**：A flaw was found in spice. A malicious guest using the QXL display path can submit a drawable with self_bitmap=1 and an out-of-bounds self_bitmap_area. The rectangle was never validated against the target surface, so the software canvas reads host-process heap memory outside the surface backing store when snapshotting the drawable. The captured bytes are composited into the guest-visible primary surface, so a guest with kernel-level access and a QXL device can read adjacent host heap memory, resulting in host-to-guest information disclosure. A negative-extent rectangle can instead abort the SPICE worker, which runs inside the QEMU process in typical deployments, denying service to that virtual machine.
+
+### 123. CVE-2026-12868｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:24.477)
+- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 5.3 (MEDIUM)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:24.477 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：NLTK version 3.10.0-rc1 contains a vulnerability in the Cistem stemmer where the stemming process exhibits quadratic time complexity. The issue arises because the algorithm rebuilds the entire remaining string during each iteration of a loop that removes one or two trailing characters. This inefficiency can be exploited by crafting a single word with repeated strippable suffixes, causing the algorithm to perform an excessive number of iterations. An attacker can use this to create a denial of service (DoS) condition by submitting a single over-long token, which can pin a CPU core for an extended period. This vulnerability does not require authentication, user interaction, or non-default configurations.
+
+### 124. CVE-2026-12867｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:24.313)
+- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 4.7 (MEDIUM)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:24.313 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：A vulnerability in NLTK version 3.10.0-rc1 allows unauthorized file reads due to the DependencyGraph.load method bypassing the library's centralized file-access enforcement policy. This issue occurs because the method directly uses the built-in open function to access caller-supplied filenames, bypassing the sandbox intended to confine file access to designated data roots. This vulnerability can expose sensitive file content to unauthorized actors in multi-tenant or web-based pipelines where user-influenced filenames are passed to the loader. The impact is limited to read-only access to file content.
+
+### 125. CVE-2026-12864｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:24.150)
+- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 5.5 (MEDIUM)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:24.150 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：In NLTK version 3.10.0-rc1, the grammar-generation function in the `nltk/parse/generate.py` module is vulnerable to uncontrolled resource consumption (CWE-400). By default, the function uses a large depth and applies no limit on the number of sentences generated, allowing a recursive grammar to produce an exponential or doubly-exponential number of derivations. This can result in a denial of service (DoS) condition, where the process hangs indefinitely or exhausts memory. The vulnerability can be triggered by a small, untrusted recursive grammar input, requiring no authentication, user interaction, or non-default configuration.
+
+### 126. CVE-2026-12835｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:22.990)
+- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 6.0 (MEDIUM)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:22.990 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：NLTK version 3.10.0-rc1 contains a vulnerability in its downloader's stale-cleanup routine. The vulnerability arises from a lexical containment check that does not resolve symlinks, allowing an attacker to exploit a recursive deletion operation. If the unzip directory is a symlink pointing outside the download directory, the cleanup process recursively deletes the symlink's target, leading to arbitrary file and directory deletion outside the intended scope. This issue can result in the destruction of user data, removal of configuration or security-relevant files, and denial of service. Exploitation requires write access to a shared download directory and the victim running the normal download for the affected package.
+
+### 127. CVE-2026-12792｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:22.170)
+- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 5.5 (MEDIUM)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:22.170 / 2026-12-23T16:19:43.000
+- **官方描述（原文）**：In NLTK version 3.10.0-rc1, the BNC, CHILDES, and Semcor XML corpus readers bypass the file-access sandbox by passing file path pointers directly to the standard library XML parser. This bypasses the symlink-resolving containment check, allowing symlinks within the corpus root to point to files outside the root. If a victim loads an attacker-supplied corpus directory containing such symlinks, the readers disclose the full content of the targeted files. This vulnerability allows unauthorized disclosure of files accessible to the application's process, violating the intended sandbox restrictions.
+
+### 128. CVE-2026-12791｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:21.927)
+- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 4.7 (MEDIUM)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:21.927 / 2026-12-23T16:19:42.850
+- **官方描述（原文）**：A vulnerability in NLTK version 3.10.0-rc1 allows for a path traversal attack due to a mismatch in path normalization between the centralized validator and the standard library ZIP extraction. This issue occurs in the hardened extractor's `extract` and `extract-all` methods, where a member path containing a dot-dot component is validated differently than it is written. An attacker can exploit this vulnerability to perform an arbitrary file write outside the intended extraction root with attacker-controlled content. This can lead to further exploitation, such as targeting user-writable startup, configuration, or plugin files for code execution. The vulnerability requires a pre-existing symlink under the extraction root and a malicious archive with a crafted member path containing an interior dot-dot component.
+
+### 129. CVE-2026-12790｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:21.750)
+- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 5.3 (MEDIUM)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:21.750 / 2026-12-23T16:19:42.707
+- **官方描述（原文）**：NLTK version 3.10.0-rc1 is affected by an unbounded recursion vulnerability in the PorterStemmer's consonant test. When processing a token consisting of consecutive 'y' characters, the recursion depth can exceed the Python interpreter's recursion limit, resulting in an uncaught recursion error. This can lead to a denial of service (DoS) condition, as the process or worker handling the request crashes. The vulnerability can be exploited by submitting a single oversized token to any application that uses the PorterStemmer to process untrusted text, such as in search indexing or natural language processing pipelines.
+
+### 130. CVE-2026-12642｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:20.790)
+- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 5.3 (MEDIUM)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:20.790 / 2026-12-23T16:19:41.140
+- **官方描述（原文）**：NLTK version 3.10.0 is vulnerable to a denial of service (DoS) attack due to uncontrolled recursion in its recursive-descent parsers and tree traversals. The vulnerability allows attacker-supplied input to cause unbounded recursion, leading to an uncaught RecursionError that crashes the application. Affected components include the logic parser, feature-structure reader, feature-grammar reader, dependency-graph tree builder, and tree display and comparison paths. Payloads as small as a few hundred bytes to approximately 10 KB can trigger the issue, with crashes occurring during parsing or subsequent operations such as display, logging, or equality comparisons. No authentication or non-default configuration is required to exploit this vulnerability.
+
+### 131. CVE-2026-12640｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:20.477)
+- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 5.5 (MEDIUM)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:20.477 / 2026-12-23T16:19:40.860
+- **官方描述（原文）**：NLTK version 3.10.0 is vulnerable to a denial of service (DoS) attack due to XML entity expansion in its corpus readers. The vulnerability arises from the use of the standard library xml.etree.ElementTree for parsing untrusted corpus XML files, which allows internal entity expansion. This can lead to a Billion-Laughs attack, causing memory exhaustion. Affected methods include `xml()`, `words()`, and `raw()` in the XMLCorpusReader class and other related readers. An attacker can exploit this vulnerability by providing a malicious XML corpus file with nested-entity DTDs, resulting in significant memory amplification and potential out-of-memory termination of the application. No authentication or non-default configuration is required for exploitation.
+
+### 132. CVE-2026-12638｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:20.150)
+- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 5.5 (MEDIUM)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:20.150 / 2026-12-23T16:19:40.580
+- **官方描述（原文）**：NLTK version 3.10.0 is vulnerable to a denial of service (DoS) attack due to improper handling of highly compressed data. The library does not enforce limits on uncompressed size or compression ratio when reading or extracting zip members. This allows a small, maliciously crafted archive to expand to arbitrary memory or disk usage. Memory exhaustion can occur when the zip path pointer's open() method reads the full member into memory, or when the on-demand zip file's read() method performs an unbounded read. Disk exhaustion can occur when the downloader's unzip routine extracts members without size caps. These vulnerabilities can be exploited when reading a zip-backed corpus from an untrusted source, downloading from a malicious mirror, or when a malicious zip file is placed in a shared NLTK data directory.
+
+### 133. CVE-2026-12075｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:19.500)
+- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 5.9 (MEDIUM)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:19.500 / 2026-12-23T17:18:04.377
+- **官方描述（原文）**：A vulnerability in nltk version 3.9.4 allows a DNS rebinding attack to bypass the SSRF filter in `nltk.pathsec.urlopen`, which is used by `nltk.download` and `nltk.data.load`. The SSRF filter, even in strict ENFORCE mode, fails to prevent this bypass due to independent hostname resolution during validation and connection phases. An attacker controlling DNS for a hostname can return a public IP during validation and an internal or loopback IP during connection, enabling full-response SSRF. This vulnerability can expose sensitive internal resources, such as cloud instance metadata services, potentially leading to cloud account compromise.
+
+### 134. CVE-2026-12074｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:19.340)
+- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 6.2 (MEDIUM)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:19.340 / 2026-12-23T17:18:04.233
+- **官方描述（原文）**：A vulnerability in nltk version 3.9.4 allows for path traversal in the FramenetCorpusReader.frame() method. The caller-supplied frame name is interpolated into a file path that is read using the built-in open() function, bypassing the nltk.pathsec sandbox, even when ENFORCE=True is set. This allows an attacker to read arbitrary XML files outside the intended corpus root, with their parsed content returned to the caller. The vulnerability also affects the doc() and lexical-unit file loader methods, which can be exploited via a malicious or crafted corpus index. This issue poses a significant risk in scenarios where untrusted input is routed into the affected methods or when untrusted FrameNet corpora are loaded.
+
+### 135. CVE-2026-12072｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:19.180)
+- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 4.7 (MEDIUM)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:19.180 / 2026-12-23T17:18:04.087
+- **官方描述（原文）**：A vulnerability in NKJPCorpusReader in nltk/nltk version 3.9.4 allows for path traversal and symlink following, enabling out-of-sandbox arbitrary file reads. The issue arises because caller-supplied fileids or root values are concatenated and opened with the built-in open() function without containment checks. This bypasses the nltk.pathsec sandbox, even when ENFORCE=True is set. Attackers can exploit this vulnerability to read files outside the intended corpus root, including sensitive files, by passing specially crafted fileids or symlinks. The vulnerability also provides a filesystem reconnaissance primitive by disclosing the existence and readability of arbitrary files.
+
+### 136. CVE-2026-12061｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:19.000)
+- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 5.3 (MEDIUM)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T14:19:19.000 / 2026-12-23T17:18:03.937
+- **官方描述（原文）**：A Regular Expression Denial of Service (ReDoS) vulnerability exists in nltk/nltk version 3.9.4, specifically in the ReviewsCorpusReader module. The vulnerability arises from an unbounded feature-label sub-pattern in the FEATURES regex, which backtracks quadratically on a long bracket-less line. This allows an attacker to craft a single malicious line in a reviews corpus that causes the reviews(), features(), and sents() methods to consume CPU resources quadratically in relation to the line length. This can result in a denial of service, particularly in applications that process untrusted or user-supplied corpus content. The issue is resolved in version v3.10.0-rc1.
+
+### 137. CVE-2026-102753｜appneta / tcpreplay
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T18:19:15.243)
+- **Risk**：WATCH / score 22；reasons：POC_AVAILABLE(+10)、CVSS_MEDIUM(+4)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v4.0 4.6 (MEDIUM)
+- **EPSS**：未確認
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T18:19:15.243 / 2026-12-23T19:18:04.117
+- **官方描述（原文）**：Tcpreplay is a suite of pcap tools for *NIX and Windows. In versions 4.5.4 and earlier, and version 4.6.0-beta1, Tcpreplay misjudges IPv6 header boundaries while locating the transport-layer header. Processing a capture containing malformed IPv6 packets can cause a heap out-of-bounds read and crash the program. The read occurs in get_layer4_v6 during parsing of captured traffic. Versions 4.5.5 and 4.6.0-beta2 fix the issue.
+
+### 138. CVE-2026-158549｜Hippyll / StaffManagementSystem
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T18:19:24.757)
 - **Risk**：WATCH / score 18；reasons：POC_AVAILABLE(+10)、RECENTLY_PUBLISHED(+8)
 - **CVSS**：v4.0 2.1 (LOW)
 - **EPSS**：未確認
 - **CISA KEV**：listed=false
 - **Exploitation status**：status=poc / source=nvd_ssvc
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T20:19:25.117 / 2026-12-22T20:19:25.350
-- **官方描述（原文）**：A security vulnerability has been detected in yangzongzhuan RuoYi up to 4.8.4. This impacts the function selectAuthUserAll/cancelAuthUser/cancelAuthUserAll of the file ruoyi-admin/src/main/java/com/ruoyi/web/controller/system/SysRoleController.java of the component SysRoleController. Such manipulation of the argument userIds leads to incorrect authorization. It is possible to launch the attack remotely. The exploit has been disclosed publicly and may be used. The vendor was contacted early about this disclosure but did not respond in any way.
+- **Published / Updated**：2026-12-23T18:19:24.757 / 2026-12-23T19:18:23.727
+- **官方描述（原文）**：A security vulnerability has been detected in Hippyll StaffManagementSystem up to e86f42664ccfff9bcc515503ae68de28d811b74f. Affected by this vulnerability is the function handlePrintStaffInfo of the file server/handleClient.c. Such manipulation of the argument staffname leads to authorization bypass. The attack may be performed from remote. The exploit has been disclosed publicly and may be used. This product utilizes a rolling release system for continuous delivery, and as such, version information for affected or updated releases is not disclosed. The project was informed of the problem early through an issue report but has not responded yet.
 
-### 137. CVE-2026-157078｜Sanluan / PublicCMS
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T19:18:48.687)
+### 139. CVE-2026-158183｜Tencent / TNN
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T08:20:07.760)
 - **Risk**：WATCH / score 18；reasons：POC_AVAILABLE(+10)、RECENTLY_PUBLISHED(+8)
 - **CVSS**：v4.0 2.1 (LOW)
+- **EPSS**：0.00432 / percentile=0.3909
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T08:20:07.760 / 2026-12-23T13:18:21.920
+- **官方描述（原文）**：A vulnerability was determined in Tencent TNN up to 0.3.0. Affected by this vulnerability is the function tnn::ncnn::Deserializer::GetRaw in the library source/tnn/interpreter/ncnn/serializer.h of the component Deserializer. This manipulation of the argument weight_data_size causes heap-based buffer overflow. It is possible to initiate the attack remotely. The exploit has been publicly disclosed and may be utilized. The vendor explains: "The framework’s security model treats local model files as trusted inputs, operating on the assumption that users will only load models they have trained themselves or verified. Within this trust boundary, the framework does not perform additional validation of the contents of these model files."
+
+### 140. CVE-2026-158157｜infosave2007 / Amnezia VPN Web Panel
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T07:18:08.357)
+- **Risk**：WATCH / score 18；reasons：POC_AVAILABLE(+10)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v4.0 2.1 (LOW)
+- **EPSS**：0.00484 / percentile=0.43313
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T07:18:08.357 / 2026-12-23T13:18:21.687
+- **官方描述（原文）**：A flaw has been found in infosave2007 Amnezia VPN Web Panel up to 2.0.1. This vulnerability affects the function verify/createApiToken/revokeApiToken of the file inc/JWT.php of the component JWT API Token Authentication. This manipulation causes session expiration. It is possible to initiate the attack remotely. The exploit has been published and may be used.
+
+### 141. CVE-2026-158154｜infosave2007 / Amnezia VPN Web Panel
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T07:18:07.080)
+- **Risk**：WATCH / score 18；reasons：POC_AVAILABLE(+10)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v4.0 2.1 (LOW)
+- **EPSS**：0.02603 / percentile=0.86255
+- **CISA KEV**：listed=false
+- **Exploitation status**：status=poc / source=nvd_ssvc
+- **Known ransomware campaign use**：未確認
+- **Published / Updated**：2026-12-23T07:18:07.080 / 2026-12-23T13:18:21.463
+- **官方描述（原文）**：A weakness has been identified in infosave2007 Amnezia VPN Web Panel 2.0.0/2.0.1. Affected by this vulnerability is the function applyBackupData of the file inc/VpnServer.php of the component Backup Import Endpoint. Executing a manipulation of the argument container_name can lead to os command injection. The attack can be executed remotely. The exploit has been made available to the public and could be used for attacks. The vendor was contacted early about this disclosure but did not respond in any way.
+
+### 142. CVE-2026-15225｜huggingface / huggingface/transformers
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:44.783)
+- **Risk**：WATCH / score 18；reasons：POC_AVAILABLE(+10)、RECENTLY_PUBLISHED(+8)
+- **CVSS**：v3.0 2.5 (LOW)
 - **EPSS**：未確認
 - **CISA KEV**：listed=false
 - **Exploitation status**：status=poc / source=nvd_ssvc
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T19:18:48.687 / 2026-12-22T19:18:48.913
-- **官方描述（原文）**：A vulnerability was identified in Sanluan PublicCMS up to 6.202608.a. The affected element is the function getUserId of the file publiccms-parent/publiccms-core/src/main/java/com/publiccms/common/base/AbstractTemplateDirective.java of the component Sys.userTokenList Directive. The manipulation of the argument authUserId/userId leads to incorrect authorization. The attack is possible to be carried out remotely. The exploit is publicly available and might be used. Upgrading to version 6.202608.b is sufficient to fix this issue. The identifier of the patch is e0780efc7ba2306974e4047bddc87f559d073300. It is recommended to upgrade the affected component.
+- **Published / Updated**：2026-12-23T14:19:44.783 / 2026-12-23T15:20:21.210
+- **官方描述（原文）**：A vulnerability in huggingface/transformers v5.12.1 allows path traversal via the `transformers_weights` configuration field in the `from_pretrained` method. The issue arises when a model configuration specifies a weights-filename field, which is joined onto the model directory and opened without proper validation. This allows a malicious local model directory to cause the loader to open checkpoint-format files outside the model directory. The vulnerability can lead to cross-tenant weight disclosure in multi-tenant model hosting scenarios, weight-source confusion, out-of-directory checkpoint reads, and filesystem reconnaissance through a file-existence oracle for arbitrary checkpoint-format paths.
 
-### 138. CVE-2026-157076｜WeblateOrg / weblate
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T18:19:43.170)
+### 143. CVE-2026-12831｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:22.673)
 - **Risk**：WATCH / score 18；reasons：POC_AVAILABLE(+10)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 2.1 (LOW)
+- **CVSS**：v3.0 2.5 (LOW)
 - **EPSS**：未確認
 - **CISA KEV**：listed=false
 - **Exploitation status**：status=poc / source=nvd_ssvc
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T18:19:43.170 / 2026-12-22T19:18:48.263
-- **官方描述（原文）**：A vulnerability was found in WeblateOrg weblate 2026.11.2. This issue affects the function get_serializer_class of the file weblate/api/views.py of the component UserViewSet. Performing a manipulation results in incorrect authorization. Remote exploitation of the attack is possible. The exploit has been made public and could be used. Upgrading to version 2026.12 is capable of addressing this issue. The patch is named ab9c55f872ed8e897f900d5b45c8ca89a3ec4e4f. It is suggested to upgrade the affected component.
+- **Published / Updated**：2026-12-23T14:19:22.673 / 2026-12-23T16:19:43.450
+- **官方描述（原文）**：NLTK version 3.10.0-rc1 contains a vulnerability in the custom_distance utility where it opens a caller-supplied filename using the built-in open function instead of routing through the library's centralized file-access sentinel. This bypasses the file-access enforcement policy, allowing unauthorized reads of arbitrary local files accessible to the process. This vulnerability is particularly impactful in multi-tenant or web-based pipelines where a sandbox is expected to confine file access to designated data roots. The issue is read-only and depends on configurations where user-supplied filenames are programmatically passed to the function.
 
-### 139. CVE-2026-156902｜GL.iNet / GL-MT3000
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T15:18:36.287)
+### 144. CVE-2026-12639｜nltk / nltk/nltk
+- **Delta event**：NEW_CVE (from=未確認; to=2026-12-23T14:19:20.313)
 - **Risk**：WATCH / score 18；reasons：POC_AVAILABLE(+10)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 2.9 (LOW)
+- **CVSS**：v3.0 3.3 (LOW)
 - **EPSS**：未確認
 - **CISA KEV**：listed=false
 - **Exploitation status**：status=poc / source=nvd_ssvc
 - **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T15:18:36.287 / 2026-12-22T15:18:36.530
-- **官方描述（原文）**：A security vulnerability has been detected in GL.iNet GL-MT3000, GL-MT6000, GL-MG1300, GL-E5800, GL-BE3600, GL-BE9300, GL-BE14000, GL-BE6500, GL-MT3600BE, GL-MT5000, GL-BE10000, GL-AX1800, GL-SFT1200, GL-X3000, GL-XE3000, GL-AXT1800, GL-X2000, GL-MT2500, GL-MT2500A, GL-A1300, GL-X300B, GL-AR750, GL-AR300M, GL-AR300M16, GL-E750, GL-E750V2, GL-MT300N-V2, GL-XE300, GL-AR750S-EXT, GL-B1300, GL-MT1300, GL-X750, GL-AP1300, RM1, RM1V2, RM10, RM10RC, RM1PE, RM4PE and RMQ1. Impacted is an unknown function of the component gl_nas_sys. Such manipulation leads to insufficiently random values. It is possible to launch the attack remotely. This attack is characterized by high complexity. The exploitability is considered difficult. The exploit has been disclosed publicly and may be used. It is suggested to upgrade the affected component. The vendor was contacted early about this disclosure.
-
-### 140. CVE-2026-156900｜GL.iNet / GL-MT3000
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T14:20:12.163)
-- **Risk**：WATCH / score 18；reasons：POC_AVAILABLE(+10)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 2.9 (LOW)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T14:20:12.163 / 2026-12-22T15:18:35.617
-- **官方描述（原文）**：A security flaw has been discovered in GL.iNet GL-MT3000, GL-MT6000, GL-MG1300, GL-E5800, GL-BE3600, GL-BE9300, GL-BE14000, GL-BE6500, GL-MT3600BE, GL-MT5000, GL-BE10000, GL-AX1800, GL-SFT1200, GL-X3000, GL-XE3000, GL-AXT1800, GL-X2000, GL-MT2500, GL-MT2500A, GL-A1300, GL-X300B, GL-AR750, GL-AR300M, GL-AR300M16, GL-E750, GL-E750V2, GL-MT300N-V2, GL-XE300, GL-AR750S-EXT, GL-B1300, GL-MT1300, GL-X750, GL-AP1300, RM1, RM1V2, RM10, RM10RC, RM1PE, RM4PE and RMQ1. This vulnerability affects unknown code of the component RTTY Client. The manipulation results in improper certificate validation. The attack may be performed from remote. The attack requires a high level of complexity. It is stated that the exploitability is difficult. The exploit has been released to the public and may be used for attacks. You should upgrade the affected component. The vendor was contacted early about this disclosure.
-
-### 141. CVE-2026-156897｜usmannasir / CyberPanel
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T14:20:11.503)
-- **Risk**：WATCH / score 18；reasons：POC_AVAILABLE(+10)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 2.1 (LOW)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T14:20:11.503 / 2026-12-22T15:18:35.250
-- **官方描述（原文）**：A vulnerability was determined in usmannasir CyberPanel up to 3.0.22. Affected by this issue is some unknown functionality of the file emailDelivery/views.py. Executing a manipulation can lead to missing authorization. The attack can be executed remotely. The exploit has been publicly disclosed and may be utilized. The vendor was contacted early about this disclosure but did not respond in any way.
-
-### 142. CVE-2026-156840｜CardForest / key-path
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T12:19:21.770)
-- **Risk**：WATCH / score 18；reasons：POC_AVAILABLE(+10)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 2.9 (LOW)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T12:19:21.770 / 2026-12-22T14:20:10.613
-- **官方描述（原文）**：A vulnerability was identified in CardForest key-path up to 0.3.2. Affected is the function compiledGetValueFromFn of the file index.js. The manipulation of the argument pathString leads to code injection. The attack can be initiated remotely. The complexity of an attack is rather high. The exploitability is told to be difficult. The exploit is publicly available and might be used. Upgrading to version 0.4.0 is able to address this issue. The identifier of the patch is 422b677ab898d8ca2dff7378fd7aaf2092271177. Upgrading the affected component is advised.
-
-### 143. CVE-2026-156836｜code-projects / Patient Management System
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T11:18:37.720)
-- **Risk**：WATCH / score 18；reasons：POC_AVAILABLE(+10)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 1.9 (LOW)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T11:18:37.720 / 2026-12-22T15:18:34.790
-- **官方描述（原文）**：A flaw has been found in code-projects Patient Management System 1.0. The affected element is the function informAllPatients of the file main.cpp. This manipulation causes improper validation of array index. The attack is restricted to local execution. The exploit has been published and may be used.
-
-### 144. CVE-2026-156832｜MervinPraison / PraisonAI
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T10:18:02.040)
-- **Risk**：WATCH / score 18；reasons：POC_AVAILABLE(+10)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 1.9 (LOW)
-- **EPSS**：0.00213 / percentile=0.11854
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T10:18:02.040 / 2026-12-22T14:20:10.390
-- **官方描述（原文）**：A security flaw has been discovered in MervinPraison PraisonAI up to 4.8.7. This affects the function _init_autonomy of the file src/praisonai-agents/praisonaiagents/agent/agent.py of the component Agent Autonomy Initialization. Performing a manipulation of the argument enabled results in incorrect authorization. The attack needs to be approached locally. The exploit has been released to the public and may be used for attacks. Upgrading to version 4.8.8 is able to mitigate this issue. The patch is named 7b0b847a4ae0b37d836f8acbdfe14f6d9bd31ddc. It is recommended to upgrade the affected component.
-
-### 145. CVE-2026-156830｜PrefectHQ / fastmcp
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T09:18:03.427)
-- **Risk**：WATCH / score 18；reasons：POC_AVAILABLE(+10)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 2.1 (LOW)
-- **EPSS**：0.00309 / percentile=0.25212
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T09:18:03.427 / 2026-12-22T14:20:10.163
-- **官方描述（原文）**：A vulnerability was determined in PrefectHQ fastmcp up to 4.2.7. Affected by this vulnerability is the function from_function of the file fastmcp_slim/fastmcp/tools/function_tool.py of the component Function Component Metadata Handler. This manipulation of the argument enabled causes incorrect authorization. The attack can be initiated remotely. The exploit has been publicly disclosed and may be utilized. Upgrading to version 4.2.8 addresses this issue. Patch name: 3152cc0ac5700606215174fb807b8173f6913e2d. It is suggested to upgrade the affected component.
-
-### 146. CVE-2026-156802｜SourceCodester / Product Expiry Monitoring System
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T09:18:02.883)
-- **Risk**：WATCH / score 18；reasons：POC_AVAILABLE(+10)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 2.1 (LOW)
-- **EPSS**：0.0034 / percentile=0.29022
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T09:18:02.883 / 2026-12-22T14:20:09.953
-- **官方描述（原文）**：A vulnerability was detected in SourceCodester Product Expiry Monitoring System 1.0. The affected element is an unknown function of the file add-product.php. The manipulation of the argument txtproduct_name results in cross site scripting. The attack can be launched remotely. The exploit is now public and may be used.
-
-### 147. CVE-2026-156800｜aitangbao / springboot-manager
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T08:19:03.950)
-- **Risk**：WATCH / score 18；reasons：POC_AVAILABLE(+10)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 2.1 (LOW)
-- **EPSS**：0.00265 / percentile=0.19179
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T08:19:03.950 / 2026-12-22T14:20:09.747
-- **官方描述（原文）**：A weakness has been identified in aitangbao springboot-manager up to afac0f99d9f17f58ae7c2ccafb2fa98fa3302f59. This issue affects the function updateUserInfoMy of the file UserServiceImpl.java. Executing a manipulation can lead to improper authorization. It is possible to launch the attack remotely. The exploit has been made available to the public and could be used for attacks. This product takes the approach of rolling releases to provide continious delivery. Therefore, version details for affected and updated releases are not available. The project was informed of the problem early through an issue report but has not responded yet.
-
-### 148. CVE-2026-156619｜rembish / TextAtAnyCost
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T07:18:20.670)
-- **Risk**：WATCH / score 18；reasons：POC_AVAILABLE(+10)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 2.1 (LOW)
-- **EPSS**：0.00316 / percentile=0.26067
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T07:18:20.670 / 2026-12-22T15:18:34.117
-- **官方描述（原文）**：A weakness has been identified in rembish TextAtAnyCost 1.0.0. Impacted is the function xmlToText of the file src/Parser/ZippedXmlParser.php. This manipulation causes xml external entity reference. The attack is possible to be carried out remotely. The exploit has been made available to the public and could be used for attacks. The project was informed of the problem early through an issue report but has not responded yet.
-
-### 149. CVE-2026-156373｜NousResearch / Hermes Agent
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T19:18:41.293)
-- **Risk**：WATCH / score 18；reasons：POC_AVAILABLE(+10)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 2.1 (LOW)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T19:18:41.293 / 2026-12-22T19:18:41.520
-- **官方描述（原文）**：A vulnerability was determined in NousResearch Hermes Agent up to 1.0.8. This vulnerability affects unknown code of the file approval/detection/patterns.py of the component Terminal Approval Gate. This manipulation causes incorrect authorization. The attack may be initiated remotely. The exploit has been publicly disclosed and may be utilized. The pull request to fix this issue awaits acceptance.
-
-### 150. CVE-2026-156346｜未確認 / RT-Thread
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T19:18:40.533)
-- **Risk**：WATCH / score 18；reasons：POC_AVAILABLE(+10)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 1.9 (LOW)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T19:18:40.533 / 2026-12-22T19:18:40.780
-- **官方描述（原文）**：A flaw has been found in RT-Thread 5.2.0/5.2.1/5.2.2/5.3.0. Impacted is the function iso9660_lookup of the file components/dfs/dfs_v1/filesystems/iso9660/dfs_iso9660.c of the component iso9660 Filesystem Driver. Executing a manipulation of the argument namelen can lead to off-by-one. The attack requires local access. The exploit has been published and may be used. This patch is called 26d148c3c71f9101fb285247ce8ccb0ae3efddc1. It is advisable to implement a patch to correct this issue.
-
-### 151. CVE-2026-156345｜未確認 / RT-Thread
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T13:19:21.627)
-- **Risk**：WATCH / score 18；reasons：POC_AVAILABLE(+10)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 1.9 (LOW)
-- **EPSS**：0.00181 / percentile=0.07645
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T13:19:21.627 / 2026-12-22T13:19:21.883
-- **官方描述（原文）**：A vulnerability was detected in RT-Thread up to 5.3.0. This issue affects the function ptyfs_unregister_pts of the file components/dfs/dfs_v2/filesystems/ptyfs/ptyfs.c of the component Ptyfs Filesystem Driver. Performing a manipulation results in memory leak. The attack requires a local approach. The exploit is now public and may be used. The patch is named 7c974b59fdc258afbdb19c378f250bcd95511537. To fix this issue, it is recommended to deploy a patch.
-
-### 152. CVE-2026-156343｜未確認 / RT-Thread
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T19:18:40.250)
-- **Risk**：WATCH / score 18；reasons：POC_AVAILABLE(+10)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 1.9 (LOW)
-- **EPSS**：0.0018 / percentile=0.07503
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T19:18:40.250 / 2026-12-22T19:18:40.493
-- **官方描述（原文）**：A weakness has been identified in RT-Thread up to 5.3.0. This affects the function ivshmem_pci_probe of the file components/drivers/ivshmem/ivshmem.c. This manipulation causes out-of-bounds write. The attack needs to be launched locally. The exploit has been made available to the public and could be used for attacks. Patch name: 43791bbf2e618414fa6d59c56831b6909d05f611. It is suggested to install a patch to address this issue.
-
-### 153. CVE-2026-156279｜未確認 / Paymenter
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T13:19:20.410)
-- **Risk**：WATCH / score 18；reasons：POC_AVAILABLE(+10)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 2.0 (LOW)
-- **EPSS**：0.00331 / percentile=0.27878
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T13:19:20.410 / 2026-12-22T13:19:20.680
-- **官方描述（原文）**：A vulnerability was identified in Paymenter up to 1.6.1. The affected element is an unknown function of the file themes/default/views/home.blade.php of the component Home Page. Such manipulation leads to cross site scripting. The attack can be executed remotely. The exploit is publicly available and might be used. The vendor was contacted early about this disclosure but did not respond in any way.
-
-### 154. CVE-2026-156277｜modified / eCommerce Shopsoftware
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T19:18:39.430)
-- **Risk**：WATCH / score 18；reasons：POC_AVAILABLE(+10)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 1.9 (LOW)
-- **EPSS**：0.0035 / percentile=0.30246
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T19:18:39.430 / 2026-12-22T19:18:39.663
-- **官方描述（原文）**：A flaw has been found in modified eCommerce Shopsoftware 3.3.0/3.3.1. This affects the function xtc_display_banner of the file inc/xtc_display_banner.inc.php of the component Storefront Banner Display. Executing a manipulation of the argument banners_html_text can lead to cross site scripting. The attack can be launched remotely. The exploit has been published and may be used. The vendor was contacted early about this disclosure but did not respond in any way.
-
-### 155. CVE-2026-156276｜modified / eCommerce Shopsoftware
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T13:19:20.130)
-- **Risk**：WATCH / score 18；reasons：POC_AVAILABLE(+10)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 1.9 (LOW)
-- **EPSS**：0.0035 / percentile=0.30246
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T13:19:20.130 / 2026-12-22T13:19:20.373
-- **官方描述（原文）**：A vulnerability was detected in modified eCommerce Shopsoftware up to 3.3.1. Affected by this issue is some unknown functionality of the file admin/includes/modules/orders_info_blocks.php of the component Track/Trace. Performing a manipulation of the argument parcel_id results in cross site scripting. The attack can be initiated remotely. The exploit is now public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.
-
-### 156. CVE-2026-156258｜rishirajsinghjhelumi / Restaurant-Management-Ordering-System
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T19:18:38.893)
-- **Risk**：WATCH / score 18；reasons：POC_AVAILABLE(+10)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 2.1 (LOW)
-- **EPSS**：0.00443 / percentile=0.4004
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T19:18:38.893 / 2026-12-22T19:18:39.113
-- **官方描述（原文）**：A vulnerability was found in rishirajsinghjhelumi Restaurant-Management-Ordering-System up to 807a43068225b963758c5dcf2b2515f57d03be62. This affects the function print_menu of the file view_menu.php of the component Menu Handler. The manipulation of the argument food_name results in cross site scripting. The attack may be launched remotely. The exploit has been made public and could be used. The project was informed of the problem early through an issue report but has not responded yet.
-
-### 157. CVE-2026-156251｜lakernote / EasyAdmin
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T14:20:02.433)
-- **Risk**：WATCH / score 18；reasons：POC_AVAILABLE(+10)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 2.1 (LOW)
-- **EPSS**：0.00347 / percentile=0.29964
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T14:20:02.433 / 2026-12-22T14:20:02.670
-- **官方描述（原文）**：A vulnerability was determined in lakernote EasyAdmin up to bafac5afa544f0f6357f7f576bb28ece1b0412d8. Impacted is the function onlineUsers of the file src/main/java/com/laker/admin/module/sys/controller/LoginController.java of the component Online Users Function. Executing a manipulation can lead to missing authorization. The attack can be executed remotely. The exploit has been publicly disclosed and may be utilized. This product implements a rolling release for ongoing delivery, which means version information for affected or updated releases is unavailable. The vendor was contacted early about this disclosure but did not respond in any way.
-
-### 158. CVE-2026-155471｜elixir-plug / plug
-- **Delta event**：NEW_CVE (from=未確認; to=2026-12-22T11:18:37.223)
-- **Risk**：WATCH / score 18；reasons：POC_AVAILABLE(+10)、RECENTLY_PUBLISHED(+8)
-- **CVSS**：v4.0 2.0 (LOW)
-- **EPSS**：未確認
-- **CISA KEV**：listed=false
-- **Exploitation status**：status=poc / source=nvd_ssvc
-- **Known ransomware campaign use**：未確認
-- **Published / Updated**：2026-12-22T11:18:37.223 / 2026-12-22T19:18:32.820
-- **官方描述（原文）**：Creation of Temporary File in Directory with Insecure Permissions vulnerability in Plug.Upload in elixir-plug plug allows a local user to read files that visitors upload to the application. Plug.Upload.random_file/1 creates the upload directory below the system temporary directory with File.mkdir_p/1 and each file with :file.write_file/3, and sets no permissions on either. With a umask of 022 the directory has mode 0755 and the files have mode 0644, so other users of the machine can list the directory and read each upload until the request process ends. Plug.Parsers.MULTIPART and the default upload writer of Phoenix LiveView store files through this function. This issue affects plug: from 0.1.0 before 1.21.0.
+- **Published / Updated**：2026-12-23T14:19:20.313 / 2026-12-23T16:19:40.717
+- **官方描述（原文）**：A Regular Expression Denial of Service (ReDoS) vulnerability exists in NLTK version 3.10.0 within the SensevalCorpusReader._fixXML function. The vulnerability arises from a quadratic regular expression substitution in the _fixXML() helper function, which is used to normalize Senseval's pseudo-XML before parsing. This substitution can lead to excessive CPU consumption when processing specially crafted corpus files. An attacker can exploit this vulnerability by providing a malicious Senseval-format corpus file, causing significant delays or service disruption. This issue affects applications that load and process untrusted or user-supplied Senseval-format corpora using the instances(), raw(), or bundled senseval corpus accessors.
 
 
 ## P1｜立即優先處理
 
 以下為 deterministic risk engine 標記為 P1 的項目；不額外推論攻擊鏈、受影響版本或修補版本。
 
-### 1. CVE-2026-145459｜Apple / iOS and iPadOS
-- **Title**：Apple iOS and iPadOS SQL Injection Vulnerability
-- **Risk**：P1 / score 100；reasons：CISA_KEV(+45)、ACTIVE_OR_KNOWN_EXPLOITATION(+25)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)、DELTA_NEW_KEV(+15)
-- **CVSS**：v3.1 7.0 (HIGH)
-- **EPSS**：0.00355 / percentile=0.30893
-- **CISA KEV**：listed=true / date_added=2026-12-22 / due_date=2026-12-25
+### 1. CVE-2026-156441｜Quantum / CatDV
+- **Title**：Quantum CatDV Server Missing Authentication for Critical Function Vulnerability
+- **Risk**：P1 / score 100；reasons：CISA_KEV(+45)、ACTIVE_OR_KNOWN_EXPLOITATION(+25)、CVSS_CRITICAL(+20)、DELTA_NEW_KEV(+15)
+- **CVSS**：v3.1 9.1 (CRITICAL)
+- **EPSS**：0.00817 / percentile=0.59096
+- **CISA KEV**：listed=true / date_added=2026-12-23 / due_date=2026-12-26
 - **Exploitation status**：status=known_exploited / source=cisa_kev
 - **Known ransomware campaign use**：Unknown
 - **受影響版本**：未確認（compact intelligence 未提供結構化受影響版本）
-- **官方描述（原文）**：Apple iOS and iPadOS contain a SQL injection vulnerability in MobileBackup in which processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution.
+- **官方描述（原文）**：Quantum CatDV Server contains a missing authentication for critical function vulnerability that allows a remote unauthenticated attacker to create a user account, including an administrator account, and use the account to obtain authenticated access to the application.
 - **CISA Required Action（原文）**：Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.
 - **處置原則（系統規則）**：先比對組織資產與適用版本，再依上方官方來源/required action 執行；本報告不自行推定 patch 名稱或版本。
 
-### 2. CVE-2026-138442｜ServiceNow / ServiceNow AI Platform
-- **Title**：ServiceNow AI Platform Unsafe Reflection Vulnerability
-- **Risk**：P1 / score 100；reasons：CISA_KEV(+45)、ACTIVE_OR_KNOWN_EXPLOITATION(+25)、CVSS_CRITICAL(+20)、DELTA_NEW_KEV(+15)
-- **CVSS**：v4.0 9.3 (CRITICAL)
-- **EPSS**：0.01582 / percentile=0.7693
-- **CISA KEV**：listed=true / date_added=2026-12-22 / due_date=2026-12-25
+### 2. CVE-2026-144980｜Six Apart / Movable Type
+- **Title**：Six Apart Movable Type Observable Discrepancy Vulnerability
+- **Risk**：P1 / score 100；reasons：CISA_KEV(+45)、ACTIVE_OR_KNOWN_EXPLOITATION(+25)、CVSS_HIGH(+12)、RECENTLY_PUBLISHED(+8)、DELTA_NEW_KEV(+15)
+- **CVSS**：v4.0 8.7 (HIGH)
+- **EPSS**：0.00759 / percentile=0.5719
+- **CISA KEV**：listed=true / date_added=2026-12-23 / due_date=2026-12-26
 - **Exploitation status**：status=known_exploited / source=cisa_kev
 - **Known ransomware campaign use**：Unknown
 - **受影響版本**：未確認（compact intelligence 未提供結構化受影響版本）
-- **官方描述（原文）**：ServiceNow AI Platform contains a use of externally-controlled input to select classes or code (“unsafe reflection”) vulnerability that allows an unauthenticated remote attacker to bypass script sandbox restrictions and execute arbitrary code on an affected instance.
+- **官方描述（原文）**：Six Apart Movable Type contains an observable discrepancy vulnerability in its Data API that allows a remote, unauthenticated attacker to obtain sensitive information through list endpoints.
+- **CISA Required Action（原文）**：Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.
+- **處置原則（系統規則）**：先比對組織資產與適用版本，再依上方官方來源/required action 執行；本報告不自行推定 patch 名稱或版本。
+
+### 3. CVE-2026-125615｜Six Apart / Movable Type
+- **Title**：Six Apart Movable Type OS Command Injection Vulnerability
+- **Risk**：P1 / score 100；reasons：CISA_KEV(+45)、ACTIVE_OR_KNOWN_EXPLOITATION(+25)、CVSS_CRITICAL(+20)、EPSS_HIGH(+14)、EPSS_TOP_5_PERCENT(+5)、DELTA_NEW_KEV(+15)
+- **CVSS**：v4.0 9.3 (CRITICAL)
+- **EPSS**：0.26413 / percentile=0.98109
+- **CISA KEV**：listed=true / date_added=2026-12-23 / due_date=2026-12-26
+- **Exploitation status**：status=known_exploited / source=cisa_kev
+- **Known ransomware campaign use**：Unknown
+- **受影響版本**：未確認（compact intelligence 未提供結構化受影響版本）
+- **官方描述（原文）**：Six Apart Movable Type contains an OS command injection vulnerability in mt-wizard.cgi that allows an unauthenticated remote attacker to execute arbitrary operating system commands by sending a specially crafted request.
+- **CISA Required Action（原文）**：Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.
+- **處置原則（系統規則）**：先比對組織資產與適用版本，再依上方官方來源/required action 執行；本報告不自行推定 patch 名稱或版本。
+
+### 4. CVE-2026-156442｜Quantum / CatDV
+- **Title**：Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability
+- **Risk**：P1 / score 97；reasons：CISA_KEV(+45)、ACTIVE_OR_KNOWN_EXPLOITATION(+25)、CVSS_HIGH(+12)、DELTA_NEW_KEV(+15)
+- **CVSS**：v3.1 8.1 (HIGH)
+- **EPSS**：0.00457 / percentile=0.41259
+- **CISA KEV**：listed=true / date_added=2026-12-23 / due_date=2026-12-26
+- **Exploitation status**：status=known_exploited / source=cisa_kev
+- **Known ransomware campaign use**：Unknown
+- **受影響版本**：未確認（compact intelligence 未提供結構化受影響版本）
+- **官方描述（原文）**：Quantum CatDV Server contains an improper neutralization of special elements used in an SQL command vulnerability that allows a highly privileged authenticated user to impact application confidentiality and integrity over the network.
 - **CISA Required Action（原文）**：Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.
 - **處置原則（系統規則）**：先比對組織資產與適用版本，再依上方官方來源/required action 執行；本報告不自行推定 patch 名稱或版本。
 
@@ -1787,39 +1659,37 @@
 
 | CVE | Priority / Score | Vendor / Product | CVSS | EPSS | KEV | Exploitation | Ransomware use |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| CVE-2026-98432 | P3 / 60 | Linux / Linux | v3.1 9.8 (CRITICAL) | 0.85109 / percentile=0.99718 | listed=false | status=none / source=nvd_ssvc | 未確認 |
-| CVE-2026-157999 | P3 / 38 | fabric-testbed / AMHandlers | v4.0 9.4 (CRITICAL) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
-| CVE-2026-157907 | P3 / 38 | bpatrik / pigallery2 | v4.0 9.2 (CRITICAL) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
-| CVE-2026-157312 | P3 / 38 | Proxmox Server Solutions GmbH / spiceterm | v4.0 9.4 (CRITICAL) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
-| CVE-2026-157279 | P3 / 38 | doobidoo / mcp-memory-service | v4.0 9.3 (CRITICAL) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
-| CVE-2026-157278 | P3 / 38 | doobidoo / mcp-memory-service | v4.0 9.3 (CRITICAL) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
-| CVE-2026-156912 | P3 / 38 | Edimax / BR-6428NS | v4.0 9.3 (CRITICAL) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
-| CVE-2026-156911 | P3 / 38 | Edimax / BR-6428nS | v4.0 9.3 (CRITICAL) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
-| CVE-2026-156354 | P3 / 38 | D-Link / DCS-933L | v4.0 9.3 (CRITICAL) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
-| CVE-2026-102659 | P3 / 38 | pheditor / pheditor | v3.1 10.0 (CRITICAL) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
-| CVE-2020-37293 | P3 / 38 | keymetrics / vizion | v4.0 9.3 (CRITICAL) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
+| CVE-2026-158539 | P3 / 38 | D-Link / DIR-823X | v4.0 9.3 (CRITICAL) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
+| CVE-2026-14284 | P3 / 38 | keras-team / keras-team/keras | v3.0 9.8 (CRITICAL) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
 
 ## WATCH｜新增或待觀察項目
 
 | CVE | Priority / Score | Vendor / Product | CVSS | EPSS | KEV | Exploitation | Ransomware use |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| CVE-2026-77861 | WATCH / 30 | basho / riak_core | v4.0 8.7 (HIGH) | 0.01856 / percentile=0.80378 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
-| CVE-2026-157915 | WATCH / 30 | ikaros-dev / ikaros | v4.0 8.8 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
-| CVE-2026-157865 | WATCH / 30 | Arize-ai / phoenix | v4.0 8.7 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
-| CVE-2026-157324 | WATCH / 30 | busybox / busybox | v4.0 8.3 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
-| CVE-2026-157291 | WATCH / 30 | doobidoo / mcp-memory-service | v4.0 7.7 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
-| CVE-2026-157290 | WATCH / 30 | doobidoo / mcp-memory-service | v4.0 7.1 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
-| CVE-2026-157282 | WATCH / 30 | doobidoo / mcp-memory-service | v4.0 8.7 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
-| CVE-2026-157269 | WATCH / 30 | rConfig / rConfig Core | v4.0 7.1 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
-| CVE-2026-157267 | WATCH / 30 | rConfig / rConfig Core | v4.0 7.1 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
-| CVE-2026-156913 | WATCH / 30 | Edimax / BR-6428nS | v4.0 7.7 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
-| CVE-2026-156910 | WATCH / 30 | Edimax / IC-5150W | v4.0 8.6 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
-| CVE-2026-156903 | WATCH / 30 | Qihoo 360 / S5 Robot Vacuum | v4.0 8.5 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
-| CVE-2026-156340 | WATCH / 30 | TOTOLINK / A950RG | v4.0 8.5 (HIGH) | 0.01052 / percentile=0.66097 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
-| CVE-2026-156339 | WATCH / 30 | TOTOLINK / A950RG | v4.0 8.5 (HIGH) | 0.01171 / percentile=0.6915 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
-| CVE-2026-156337 | WATCH / 30 | TOTOLINK / A950RG | v4.0 8.5 (HIGH) | 0.01509 / percentile=0.75866 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
-| CVE-2026-156255 | WATCH / 30 | Linksys / Velop LN1100 | v4.0 8.6 (HIGH) | 0.01165 / percentile=0.69027 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
-| CVE-2026-156254 | WATCH / 30 | Linksys / Velop LN1100 | v4.0 8.5 (HIGH) | 0.04274 / percentile=0.91594 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
+| CVE-2026-18339 | WATCH / 30 | keras-team / keras-team/keras | v3.0 7.5 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
+| CVE-2026-158991 | WATCH / 30 | jez500 / PriceBuddy | v4.0 8.3 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
+| CVE-2026-158943 | WATCH / 30 | rohitg00 / agentmemory | v4.0 8.6 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
+| CVE-2026-158886 | WATCH / 30 | Osmocom / libosmocore | v4.0 8.7 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
+| CVE-2026-158880 | WATCH / 30 | tirth8205 / code-review-graph | v4.0 7.1 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
+| CVE-2026-158544 | WATCH / 30 | TOTOLINK / A950RG | v4.0 8.5 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
+| CVE-2026-158536 | WATCH / 30 | TOTOLINK / N300RT | v4.0 8.6 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
+| CVE-2026-158533 | WATCH / 30 | TOTOLINK / N350RT | v4.0 8.6 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
+| CVE-2026-158317 | WATCH / 30 | karakeep-app / karakeep | v3.1 8.1 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
+| CVE-2026-156610 | WATCH / 30 | SolDevelo / Worklogs - Time Tracking and Reports for Jira Data Center | v4.0 7.1 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
+| CVE-2026-15364 | WATCH / 30 | nltk / nltk/nltk | v3.0 7.5 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
+| CVE-2026-15363 | WATCH / 30 | nltk / nltk/nltk | v3.0 7.5 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
+| CVE-2026-14599 | WATCH / 30 | nltk / nltk/nltk | v3.0 7.5 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
+| CVE-2026-14598 | WATCH / 30 | nltk / nltk/nltk | v3.0 7.5 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
+| CVE-2026-14597 | WATCH / 30 | nltk / nltk/nltk | v3.0 7.5 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
+| CVE-2026-14595 | WATCH / 30 | nltk / nltk/nltk | v3.0 7.5 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
+| CVE-2026-14594 | WATCH / 30 | nltk / nltk/nltk | v3.0 7.5 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
+| CVE-2026-14593 | WATCH / 30 | nltk / nltk/nltk | v3.0 7.5 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
+| CVE-2026-14591 | WATCH / 30 | nltk / nltk/nltk | v3.0 7.5 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
+| CVE-2026-14590 | WATCH / 30 | nltk / nltk/nltk | v3.0 7.5 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
+| CVE-2026-14589 | WATCH / 30 | nltk / nltk/nltk | v3.0 7.5 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
+| CVE-2026-14588 | WATCH / 30 | nltk / nltk/nltk | v3.0 7.5 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
+| CVE-2026-14579 | WATCH / 30 | nltk / nltk/nltk | v3.0 7.5 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
+| CVE-2026-14578 | WATCH / 30 | nltk / nltk/nltk | v3.0 7.5 (HIGH) | 未確認 | listed=false | status=poc / source=nvd_ssvc | 未確認 |
 
 ## 建議行動
 
@@ -1841,173 +1711,159 @@
 
 ## 資料品質與未確認事項
 
-- Intelligence items：30；缺少 Vendor：0；缺少 Product：0；缺少 Title：28。
-- EPSS 未確認：21；Exploitation status 未確認：0。
+- Intelligence items：30；缺少 Vendor：0；缺少 Product：0；缺少 Title：26。
+- EPSS 未確認：26；Exploitation status 未確認：0。
 - 結構化受影響版本未提供：30。本 renderer **不會**從 description 自行解析或猜測版本。
 - Google Search grounding：本次不可用或已停用，因此沒有 Search query / citation，也不會用模型既有知識補齊 vendor advisory 或攻擊背景。
-- Intelligence generated at：`2026-12-23T06:46:38.895183+00:00`；Delta generated at：`2026-12-23T06:46:38.895183+00:00`。
+- Intelligence generated at：`2026-12-24T06:55:17.952988+00:00`；Delta generated at：`2026-12-24T06:55:17.952988+00:00`。
 
 ---
 
 ## 可驗證資料來源
 
-- **CVE-2026-145459** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-145459) · [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-145459) · [Vendor / Advisory (support.apple.com)](https://support.apple.com/en-us/150281) · [CISA](https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk) · [CISA](https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk)
-- **CVE-2026-138442** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-138442) · [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-138442) · [Vendor / Advisory (support.servicenow.com)](https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765) · [CISA](https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk) · [CISA](https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk)
-- **CVE-2026-98432** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-98432) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-98432)
-- **CVE-2026-157999** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157999)
-- **CVE-2026-157907** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157907)
-- **CVE-2026-157312** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157312)
-- **CVE-2026-157279** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157279)
-- **CVE-2026-157278** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157278)
-- **CVE-2026-156912** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156912)
-- **CVE-2026-156911** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156911)
-- **CVE-2026-156354** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156354)
-- **CVE-2026-102659** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-102659)
-- **CVE-2020-37293** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2020-37293)
-- **CVE-2026-77861** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-77861) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-77861)
-- **CVE-2026-157915** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157915)
-- **CVE-2026-157865** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157865)
-- **CVE-2026-157324** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157324)
-- **CVE-2026-157291** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157291)
-- **CVE-2026-157290** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157290)
-- **CVE-2026-157282** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157282)
-- **CVE-2026-157269** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157269)
-- **CVE-2026-157267** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157267)
-- **CVE-2026-156913** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156913)
-- **CVE-2026-156910** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156910)
-- **CVE-2026-156903** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156903)
-- **CVE-2026-156340** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156340) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-156340)
-- **CVE-2026-156339** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156339) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-156339)
-- **CVE-2026-156337** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156337) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-156337)
-- **CVE-2026-156255** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156255) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-156255)
-- **CVE-2026-156254** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156254) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-156254)
-- **CVE-2026-155820** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-155820)
-- **CVE-2026-150083** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-150083) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-150083)
-- **CVE-2026-147783** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-147783) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-147783)
-- **CVE-2026-141131** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-141131) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-141131)
-- **CVE-2026-135639** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-135639)
-- **CVE-2026-130409** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-130409)
-- **CVE-2026-123636** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-123636) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-123636)
-- **CVE-2026-102651** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-102651)
-- **CVE-2026-77229** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-77229)
-- **CVE-2026-67467** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-67467)
-- **CVE-2026-47607** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-47607)
-- **CVE-2026-158336** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158336)
-- **CVE-2026-158298** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158298)
-- **CVE-2026-158278** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158278)
-- **CVE-2026-158271** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158271)
-- **CVE-2026-158270** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158270)
-- **CVE-2026-158251** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158251)
-- **CVE-2026-158243** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158243)
-- **CVE-2026-158192** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158192)
-- **CVE-2026-158189** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158189)
-- **CVE-2026-158040** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158040)
-- **CVE-2026-157933** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157933)
-- **CVE-2026-157914** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157914)
-- **CVE-2026-157894** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157894)
-- **CVE-2026-157866** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157866)
-- **CVE-2026-157298** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157298)
-- **CVE-2026-157283** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157283)
-- **CVE-2026-157281** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157281)
-- **CVE-2026-157280** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157280)
-- **CVE-2026-157277** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157277)
-- **CVE-2026-157276** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157276)
-- **CVE-2026-157275** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157275)
-- **CVE-2026-157272** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157272)
-- **CVE-2026-157253** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157253)
-- **CVE-2026-157252** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157252)
-- **CVE-2026-157251** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157251)
-- **CVE-2026-157089** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157089)
-- **CVE-2026-156901** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156901)
-- **CVE-2026-156898** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156898)
-- **CVE-2026-156833** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156833) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-156833)
-- **CVE-2026-156546** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156546)
-- **CVE-2026-156447** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156447) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-156447)
-- **CVE-2026-155101** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-155101)
-- **CVE-2026-154895** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-154895) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-154895)
-- **CVE-2026-154499** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-154499)
-- **CVE-2026-152139** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-152139) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-152139)
-- **CVE-2026-151466** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-151466)
-- **CVE-2026-149110** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-149110)
-- **CVE-2026-149109** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-149109)
-- **CVE-2026-146670** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-146670)
-- **CVE-2026-146269** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-146269)
-- **CVE-2026-143863** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-143863) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-143863)
-- **CVE-2026-142621** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-142621)
-- **CVE-2026-139968** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-139968)
-- **CVE-2026-135104** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-135104) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-135104)
-- **CVE-2026-134857** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-134857)
-- **CVE-2026-127107** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-127107) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-127107)
-- **CVE-2026-125428** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-125428)
-- **CVE-2026-125427** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-125427)
-- **CVE-2026-125422** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-125422)
-- **CVE-2026-125417** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-125417)
-- **CVE-2026-121278** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121278)
-- **CVE-2026-119016** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-119016)
-- **CVE-2026-119015** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-119015)
-- **CVE-2026-11599** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-11599)
-- **CVE-2026-113805** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-113805)
-- **CVE-2026-107760** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-107760)
-- **CVE-2026-107235** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-107235)
-- **CVE-2026-107233** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-107233)
-- **CVE-2026-102738** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-102738)
-- **CVE-2021-48010** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2021-48010)
-- **CVE-2020-37292** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2020-37292)
-- **CVE-2019-25789** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2019-25789)
-- **CVE-2019-25788** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2019-25788)
-- **CVE-2019-25787** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2019-25787)
-- **CVE-2017-20293** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2017-20293)
-- **CVE-2026-7370** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-7370)
-- **CVE-2026-157930** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157930)
-- **CVE-2026-157906** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157906)
-- **CVE-2026-157315** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157315)
-- **CVE-2026-157293** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157293)
-- **CVE-2026-157285** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157285)
-- **CVE-2026-157273** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157273)
-- **CVE-2026-157270** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157270)
-- **CVE-2026-157264** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157264)
-- **CVE-2026-157263** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157263)
-- **CVE-2026-157250** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157250)
-- **CVE-2026-157079** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157079)
-- **CVE-2026-157062** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157062)
-- **CVE-2026-157061** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157061)
-- **CVE-2026-156838** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156838)
-- **CVE-2026-156352** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156352)
-- **CVE-2026-156351** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156351)
-- **CVE-2026-156349** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156349)
-- **CVE-2026-156348** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156348)
-- **CVE-2026-156342** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156342) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-156342)
-- **CVE-2026-156336** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156336) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-156336)
-- **CVE-2026-156272** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156272) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-156272)
-- **CVE-2026-156260** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156260) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-156260)
-- **CVE-2026-156257** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156257) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-156257)
-- **CVE-2026-155821** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-155821)
-- **CVE-2026-152221** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-152221) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-152221)
-- **CVE-2021-48031** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2021-48031)
-- **CVE-2020-37291** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2020-37291)
-- **CVE-2026-49758** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-49758) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-49758)
-- **CVE-2026-157081** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157081)
-- **CVE-2026-157078** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157078)
-- **CVE-2026-157076** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157076)
-- **CVE-2026-156902** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156902)
-- **CVE-2026-156900** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156900)
-- **CVE-2026-156897** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156897)
-- **CVE-2026-156840** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156840)
-- **CVE-2026-156836** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156836)
-- **CVE-2026-156832** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156832) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-156832)
-- **CVE-2026-156830** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156830) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-156830)
-- **CVE-2026-156802** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156802) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-156802)
-- **CVE-2026-156800** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156800) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-156800)
-- **CVE-2026-156619** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156619) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-156619)
-- **CVE-2026-156373** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156373)
-- **CVE-2026-156346** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156346)
-- **CVE-2026-156345** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156345) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-156345)
-- **CVE-2026-156343** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156343) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-156343)
-- **CVE-2026-156279** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156279) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-156279)
-- **CVE-2026-156277** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156277) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-156277)
-- **CVE-2026-156276** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156276) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-156276)
-- **CVE-2026-156258** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156258) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-156258)
-- **CVE-2026-156251** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156251) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-156251)
-- **CVE-2026-155471** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-155471)
+- **CVE-2026-156441** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156441) · [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-156441) · [Vendor / Advisory (quantum.com)](https://www.quantum.com/en/service-support/downloads-and-firmware/catdv) · [Vendor / Advisory (squarebox.com)](https://www.squarebox.com/download/ServerReleaseNotes.html) · [CISA](https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk) · [CISA](https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk)
+- **CVE-2026-144980** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-144980) · [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-144980) · [Vendor / Advisory (sixapart.jp)](https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html) · [CISA](https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk) · [CISA](https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk)
+- **CVE-2026-125615** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-125615) · [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-125615) · [Vendor / Advisory (sixapart.jp)](https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html) · [CISA](https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk) · [CISA](https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk)
+- **CVE-2026-156442** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156442) · [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-156442) · [Vendor / Advisory (quantum.com)](https://www.quantum.com/en/service-support/downloads-and-firmware/catdv) · [Vendor / Advisory (squarebox.com)](https://www.squarebox.com/download/ServerReleaseNotes.html) · [CISA](https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk) · [CISA](https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk)
+- **CVE-2026-158539** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158539)
+- **CVE-2026-14284** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-14284)
+- **CVE-2026-18339** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-18339)
+- **CVE-2026-158991** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158991)
+- **CVE-2026-158943** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158943)
+- **CVE-2026-158886** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158886)
+- **CVE-2026-158880** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158880)
+- **CVE-2026-158544** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158544)
+- **CVE-2026-158536** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158536)
+- **CVE-2026-158533** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158533)
+- **CVE-2026-158317** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158317)
+- **CVE-2026-156610** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-156610)
+- **CVE-2026-15364** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-15364)
+- **CVE-2026-15363** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-15363)
+- **CVE-2026-14599** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-14599)
+- **CVE-2026-14598** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-14598)
+- **CVE-2026-14597** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-14597)
+- **CVE-2026-14595** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-14595)
+- **CVE-2026-14594** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-14594)
+- **CVE-2026-14593** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-14593)
+- **CVE-2026-14591** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-14591)
+- **CVE-2026-14590** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-14590)
+- **CVE-2026-14589** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-14589)
+- **CVE-2026-14588** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-14588)
+- **CVE-2026-14579** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-14579)
+- **CVE-2026-14578** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-14578)
+- **CVE-2026-14577** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-14577)
+- **CVE-2026-14576** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-14576)
+- **CVE-2026-13263** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-13263)
+- **CVE-2026-13123** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-13123)
+- **CVE-2026-12929** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12929)
+- **CVE-2026-12928** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12928)
+- **CVE-2026-12886** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12886)
+- **CVE-2026-12873** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12873)
+- **CVE-2026-12871** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12871)
+- **CVE-2026-12870** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12870)
+- **CVE-2026-12861** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12861)
+- **CVE-2026-12840** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12840)
+- **CVE-2026-12839** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12839)
+- **CVE-2026-12838** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12838)
+- **CVE-2026-12837** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12837)
+- **CVE-2026-12836** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12836)
+- **CVE-2026-12833** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12833)
+- **CVE-2026-12830** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12830)
+- **CVE-2026-12829** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12829)
+- **CVE-2026-12678** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12678)
+- **CVE-2026-12677** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12677)
+- **CVE-2026-12676** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12676)
+- **CVE-2026-12675** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12675)
+- **CVE-2026-12674** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12674)
+- **CVE-2026-12641** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12641)
+- **CVE-2026-12637** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12637)
+- **CVE-2026-12499** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12499)
+- **CVE-2026-10614** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-10614)
+- **CVE-2026-19495** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-19495)
+- **CVE-2026-19235** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-19235)
+- **CVE-2026-19180** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-19180)
+- **CVE-2026-17205** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-17205)
+- **CVE-2026-16995** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-16995)
+- **CVE-2026-16820** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-16820)
+- **CVE-2026-159194** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-159194)
+- **CVE-2026-159174** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-159174)
+- **CVE-2026-159160** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-159160)
+- **CVE-2026-159159** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-159159)
+- **CVE-2026-159153** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-159153)
+- **CVE-2026-159152** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-159152)
+- **CVE-2026-159138** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-159138)
+- **CVE-2026-159120** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-159120)
+- **CVE-2026-158987** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158987)
+- **CVE-2026-158986** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158986)
+- **CVE-2026-158947** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158947)
+- **CVE-2026-158933** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158933)
+- **CVE-2026-158924** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158924)
+- **CVE-2026-158923** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158923)
+- **CVE-2026-158921** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158921)
+- **CVE-2026-158912** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158912)
+- **CVE-2026-158897** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158897)
+- **CVE-2026-158883** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158883)
+- **CVE-2026-158879** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158879)
+- **CVE-2026-158827** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158827)
+- **CVE-2026-158813** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158813)
+- **CVE-2026-158779** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158779)
+- **CVE-2026-158540** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158540)
+- **CVE-2026-158537** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158537)
+- **CVE-2026-158535** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158535)
+- **CVE-2026-158191** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158191)
+- **CVE-2026-157122** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157122) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-157122)
+- **CVE-2026-157121** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-157121) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-157121)
+- **CVE-2026-155832** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-155832)
+- **CVE-2026-155818** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-155818)
+- **CVE-2026-155723** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-155723)
+- **CVE-2026-154989** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-154989)
+- **CVE-2026-154967** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-154967)
+- **CVE-2026-154786** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-154786)
+- **CVE-2026-144413** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-144413) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-144413)
+- **CVE-2026-133008** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-133008) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-133008)
+- **CVE-2026-13261** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-13261)
+- **CVE-2026-125351** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-125351)
+- **CVE-2026-123821** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-123821)
+- **CVE-2026-102883** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-102883)
+- **CVE-2026-158988** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158988)
+- **CVE-2026-158958** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158958)
+- **CVE-2026-158955** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158955)
+- **CVE-2026-158877** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158877)
+- **CVE-2026-158830** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158830)
+- **CVE-2026-158824** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158824)
+- **CVE-2026-158800** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158800)
+- **CVE-2026-158780** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158780)
+- **CVE-2026-158552** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158552)
+- **CVE-2026-158321** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158321)
+- **CVE-2026-153512** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-153512)
+- **CVE-2026-15224** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-15224)
+- **CVE-2026-13124** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-13124)
+- **CVE-2026-13118** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-13118)
+- **CVE-2026-12926** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12926)
+- **CVE-2026-12919** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12919)
+- **CVE-2026-12890** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12890)
+- **CVE-2026-128861** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-128861)
+- **CVE-2026-12868** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12868)
+- **CVE-2026-12867** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12867)
+- **CVE-2026-12864** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12864)
+- **CVE-2026-12835** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12835)
+- **CVE-2026-12792** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12792)
+- **CVE-2026-12791** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12791)
+- **CVE-2026-12790** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12790)
+- **CVE-2026-12642** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12642)
+- **CVE-2026-12640** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12640)
+- **CVE-2026-12638** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12638)
+- **CVE-2026-12075** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12075)
+- **CVE-2026-12074** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12074)
+- **CVE-2026-12072** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12072)
+- **CVE-2026-12061** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12061)
+- **CVE-2026-102753** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-102753)
+- **CVE-2026-158549** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158549)
+- **CVE-2026-158183** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158183) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-158183)
+- **CVE-2026-158157** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158157) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-158157)
+- **CVE-2026-158154** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-158154) · [FIRST EPSS](https://api.first.org/data/v1/epss?cve=CVE-2026-158154)
+- **CVE-2026-15225** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-15225)
+- **CVE-2026-12831** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12831)
+- **CVE-2026-12639** — [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-12639)
 
 > 核心漏洞 Facts 來自 CISA KEV、NVD 與 FIRST EPSS；Google Search 僅用於補充即時背景與處置脈絡。未經確認的欄位應維持「未確認」。
