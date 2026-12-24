@@ -1,11 +1,11 @@
 {
   "schema_version": "1.1-security-events",
-  "generated_at": "2026-12-23T06:48:07.734684+00:00",
+  "generated_at": "2026-12-24T06:55:46.298091+00:00",
   "selection": {
     "window_days": 7,
     "max_items": 20,
     "rule": "Homepage events come from current RSS/advisory sources. CVEs are shown only when the source article/advisory mentions them.",
-    "tracked_cve_count": 158
+    "tracked_cve_count": 144
   },
   "sources": [
     {
@@ -32,13 +32,97 @@
   "summary": {
     "fetched_entries": 65,
     "included_items": 20,
-    "linked_cve_items": 17,
-    "matched_intelligence_items": 3,
+    "linked_cve_items": 18,
+    "matched_intelligence_items": 1,
     "successful_sources": 4,
     "source_errors": [],
-    "preserved_translations": 14
+    "preserved_translations": 13
   },
   "items": [
+    {
+      "id": "c231f62fa3408ae2",
+      "event_type": "ACTIVE_EXPLOITATION",
+      "priority": "CRITICAL",
+      "published_at": "2026-12-23T12:00:00+00:00",
+      "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
+      "summary": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-125615 Six Apart Movable Type OS Command Injection Vulnerability CVE-2026-144980 Six Apart Movable Type Observable Discrepancy Vulnerability CVE-2026-156441 Quantum CatDV Server Missing Authentication for Critic...",
+      "source_name": "CISA Advisories",
+      "source_type": "official_advisory",
+      "source_url": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+      "related_cves": [
+        "CVE-2026-125615",
+        "CVE-2026-144980",
+        "CVE-2026-156441",
+        "CVE-2026-156442"
+      ],
+      "matched_intelligence_cves": [
+        "CVE-2026-125615",
+        "CVE-2026-144980",
+        "CVE-2026-156441",
+        "CVE-2026-156442"
+      ],
+      "score": 121,
+      "cve_evidence": "source_title_or_summary"
+    },
+    {
+      "id": "3380de9b3fc1eca4",
+      "event_type": "ACTIVE_EXPLOITATION",
+      "priority": "CRITICAL",
+      "published_at": "2026-12-23T09:34:17+00:00",
+      "title": "ServiceNow warns of AI Platform zero-day exploited in attacks",
+      "summary": "ServiceNow warned customers to patch a critical-severity zero-day vulnerability in its AI Platform that threat actors have been exploiting in the wild. [...]",
+      "source_name": "BleepingComputer",
+      "source_type": "security_media",
+      "source_url": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
+      "related_cves": [
+        "CVE-2024-4879",
+        "CVE-2024-5178",
+        "CVE-2024-5217",
+        "CVE-2026-138442",
+        "CVE-2026-6875"
+      ],
+      "matched_intelligence_cves": [],
+      "score": 106,
+      "cve_evidence": "source_article"
+    },
+    {
+      "id": "4e0e490dcdf305e3",
+      "event_type": "ACTIVE_EXPLOITATION",
+      "priority": "CRITICAL",
+      "published_at": "2026-12-23T09:22:29+00:00",
+      "title": "CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day",
+      "summary": "The sandbox escape could allow remote, unauthenticated attackers to execute arbitrary code on affected instances. The post CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day appeared first on SecurityWeek .",
+      "source_name": "SecurityWeek",
+      "source_type": "security_media",
+      "source_url": "https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/",
+      "related_cves": [
+        "CVE-2026-129922",
+        "CVE-2026-133518",
+        "CVE-2026-138442"
+      ],
+      "matched_intelligence_cves": [],
+      "score": 106,
+      "cve_evidence": "source_article"
+    },
+    {
+      "id": "354ea8b7c838607a",
+      "event_type": "ACTIVE_EXPLOITATION",
+      "priority": "CRITICAL",
+      "published_at": "2026-12-23T06:47:22+00:00",
+      "title": "Critical Trellix Vulnerabilities Linked to Zero-Day Attacks",
+      "summary": "The cybersecurity firm has patched three HX appliance flaws, but it’s unclear how many of them were exploited before fixes arrived. The post Critical Trellix Vulnerabilities Linked to Zero-Day Attacks appeared first on SecurityWeek .",
+      "source_name": "SecurityWeek",
+      "source_type": "security_media",
+      "source_url": "https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/",
+      "related_cves": [
+        "CVE-2026-107101",
+        "CVE-2026-107105",
+        "CVE-2026-13403"
+      ],
+      "matched_intelligence_cves": [],
+      "score": 105,
+      "cve_evidence": "source_article"
+    },
     {
       "id": "a05aa314a345085b",
       "event_type": "ACTIVE_EXPLOITATION",
@@ -53,54 +137,8 @@
         "CVE-2026-138442",
         "CVE-2026-145459"
       ],
-      "matched_intelligence_cves": [
-        "CVE-2026-138442",
-        "CVE-2026-145459"
-      ],
-      "score": 116,
-      "cve_evidence": "source_title_or_summary"
-    },
-    {
-      "id": "274032c4af2c78e3",
-      "event_type": "ACTIVE_EXPLOITATION",
-      "priority": "CRITICAL",
-      "published_at": "2026-12-22T10:05:05+00:00",
-      "title": "Apple patches MobileBackup zero-day flaw exploited in attacks",
-      "summary": "Apple has released security updates to fix a high-severity zero-day flaw exploited in \"extremely sophisticated\" targeted attacks against iOS devices. [...]",
-      "source_name": "BleepingComputer",
-      "source_type": "security_media",
-      "source_url": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/",
-      "related_cves": [
-        "CVE-2025-20701",
-        "CVE-2026-145459",
-        "CVE-2026-20700",
-        "CVE-2026-86950"
-      ],
-      "matched_intelligence_cves": [
-        "CVE-2026-145459"
-      ],
-      "score": 111,
-      "cve_evidence": "source_article"
-    },
-    {
-      "id": "f1d458d322948abb",
-      "event_type": "ACTIVE_EXPLOITATION",
-      "priority": "CRITICAL",
-      "published_at": "2026-12-22T07:06:58+00:00",
-      "title": "Apple Resolves iOS Zero-Day Linked to Highly Targeted Attack",
-      "summary": "OpenAI’s new GPT-6.2 Cyber model assisted the investigation into CVE-2026-145459, a flaw that can lead to arbitrary code execution. The post Apple Resolves iOS Zero-Day Linked to Highly Targeted Attack appeared first on SecurityWeek .",
-      "source_name": "SecurityWeek",
-      "source_type": "security_media",
-      "source_url": "https://www.securityweek.com/apple-resolves-ios-zero-day-linked-to-highly-targeted-attack/",
-      "related_cves": [
-        "CVE-2026-114015",
-        "CVE-2026-145443",
-        "CVE-2026-145459"
-      ],
-      "matched_intelligence_cves": [
-        "CVE-2026-145459"
-      ],
-      "score": 111,
+      "matched_intelligence_cves": [],
+      "score": 104,
       "cve_evidence": "source_title_or_summary"
     },
     {
@@ -126,7 +164,7 @@
         "CVE-2026-155117"
       ],
       "matched_intelligence_cves": [],
-      "score": 98,
+      "score": 96,
       "cve_evidence": "source_title_or_summary",
       "title_zh": "CISA 將 10 個已知被利用的漏洞加入目錄",
       "summary_zh": "根據已遭積極利用的證據，CISA 已在其已知被利用漏洞（KEV）目錄中增加了 10 個新漏洞。CVE-2026-146857 Mitel MiCollab SQL 注入漏洞、CVE-2026-146859 Mitel MiCollab 作業系統指令注入漏洞、CVE-2026-146868 Mitel MiCollab 與 MiVoice 上傳具危險類型檔案的未受限漏洞..."
@@ -147,50 +185,10 @@
         "CVE-2026-154269"
       ],
       "matched_intelligence_cves": [],
-      "score": 96,
+      "score": 95,
       "cve_evidence": "source_title_or_summary",
       "title_zh": "CISA 將三個已知被利用的漏洞加入目錄",
       "summary_zh": "根據已遭積極利用的證據，CISA 已在其已知被利用漏洞（KEV）目錄中增加了三個新漏洞。CVE-2026-133146 Ping Identity PingAM 不完整的不允許輸入清單漏洞、CVE-2026-151754 Barracuda Email Security Gateway 作業系統指令注入漏洞、CVE-2026-154269 Drupal Core 缺失授權漏洞..."
-    },
-    {
-      "id": "5d490b5b0726077f",
-      "event_type": "ACTIVE_EXPLOITATION",
-      "priority": "CRITICAL",
-      "published_at": "2026-12-16T12:00:00+00:00",
-      "title": "CISA Adds 22 Known Exploited Vulnerabilities to Catalog",
-      "summary": "CISA has added 22 new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2022-0342 Zyxel Multiple Firewalls Improper Authentication Vulnerability CVE-2022-26771 Apple Multiple Products Out-of-Bounds Write Vulnerability CVE-2022-32793 Apple Multiple Products Out-of-Bounds Write Vulnerability...",
-      "source_name": "CISA Advisories",
-      "source_type": "official_advisory",
-      "source_url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
-      "related_cves": [
-        "CVE-2022-0342",
-        "CVE-2022-26771",
-        "CVE-2022-32793",
-        "CVE-2023-45648",
-        "CVE-2024-25608",
-        "CVE-2024-3157",
-        "CVE-2024-37152",
-        "CVE-2024-38474",
-        "CVE-2025-29927",
-        "CVE-2025-4123",
-        "CVE-2025-4388",
-        "CVE-2025-4576",
-        "CVE-2025-46337",
-        "CVE-2025-54249",
-        "CVE-2026-120017",
-        "CVE-2026-131524",
-        "CVE-2026-142383",
-        "CVE-2026-145705",
-        "CVE-2026-41225",
-        "CVE-2026-58072",
-        "CVE-2026-58073",
-        "CVE-2026-86934"
-      ],
-      "matched_intelligence_cves": [],
-      "score": 95,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "CISA 將 22 個已遭利用的漏洞加入目錄",
-      "summary_zh": "CISA 根據已遭積極利用的證據，在其已知已遭利用漏洞（KEV）目錄中新增了 22 個新漏洞。其中包括 CVE-2022-0342 Zyxel 多款防火牆身分驗證不當漏洞、CVE-2022-26771 Apple 多款產品邊界外寫入漏洞、CVE-2022-32793 Apple 多款產品邊界外寫入漏洞……"
     },
     {
       "id": "684789a173366d8b",
@@ -206,7 +204,7 @@
         "CVE-2026-146833"
       ],
       "matched_intelligence_cves": [],
-      "score": 76,
+      "score": 75,
       "cve_evidence": "source_title_or_summary",
       "title_zh": "Inductive Automation Ignition",
       "summary_zh": "檢視 CSAF 摘要。成功利用此漏洞可能允許在資料源帳戶權限內修改資料庫記錄。受影響的 Inductive Automation Ignition 版本如下：Ignition Gateway >=8.3.0|<=8.3.10、8.1 (CVE-2026-146833)。CVSS 廠商設備 v3 6.5 Inductive Automation Ignition Gateway 1 漏洞..."
@@ -225,7 +223,7 @@
         "CVE-2026-147700"
       ],
       "matched_intelligence_cves": [],
-      "score": 76,
+      "score": 75,
       "cve_evidence": "source_title_or_summary",
       "title_zh": "Lantronix Inc. EDS5000",
       "summary_zh": "檢視 CSAF 摘要。成功利用此漏洞可能允許未經身份驗證的攻擊者使具有 root 權限的服務建立或覆寫包含攻擊者提供內容的可預測檔案。受影響的 Lantronix Inc. EDS5000 版本如下：EDS5000 裝置伺服器韌體 <2.3.0.1R1 (CVE-2026-147700)。CVSS 廠商設備 v..."
@@ -259,7 +257,7 @@
         "CVE-2026-149190"
       ],
       "matched_intelligence_cves": [],
-      "score": 76,
+      "score": 75,
       "cve_evidence": "source_title_or_summary",
       "title_zh": "DPS Telecom NetGuardian832-G5",
       "summary_zh": "檢視 CSAF 摘要 成功利用這些漏洞可能允許攻擊者完全控制裝置。以下版本的 DPS Telecom NetGuardian832-G5 受到影響：NetGuardian832-G5 >=v5.0B|<=v5.6I.0093 (CVE-2026-134590, CVE-2026-134906, CVE-2026-134911, CVE-2026-140328, CVE-2026-140438, CVE-2026-140439, CVE-2026-141678, C..."
@@ -278,7 +276,7 @@
         "CVE-2026-147536"
       ],
       "matched_intelligence_cves": [],
-      "score": 76,
+      "score": 75,
       "cve_evidence": "source_title_or_summary",
       "title_zh": "Crebri Technologies ERP",
       "summary_zh": "檢視 CSAF 摘要 成功利用此漏洞可能允許未經身份驗證的攻擊者接管使用者帳號。以下版本的 Crebri Technologies ERP 受到影響：ERP vers:all/* (CVE-2026-147536) CVSS 廠商設備 v3 9.8 Crebri Technologies ERP 1 忘記密碼機制的弱密碼復原..."
@@ -298,7 +296,7 @@
         "CVE-2026-146410"
       ],
       "matched_intelligence_cves": [],
-      "score": 76,
+      "score": 75,
       "cve_evidence": "source_title_or_summary",
       "title_zh": "Tenda Technology Co. HG15",
       "summary_zh": "檢視 CSAF 摘要 成功利用這些漏洞可能允許攻擊者獲得裝置的完整管理權限、修改防火牆規則，並暴露屬性為 root 的 telnet 服務。以下版本的 Tenda Technology Co. HG15 受到影響：Tenda HG15 AX1500 Wi-Fi VoIP XPON ONT <=4.0.0-260302 (CVE-2026-134905, CVE-2026-146410)..."
@@ -317,7 +315,7 @@
         "CVE-2026-147761"
       ],
       "matched_intelligence_cves": [],
-      "score": 76,
+      "score": 75,
       "cve_evidence": "source_title_or_summary",
       "title_zh": "Tozed Kangwei ZLT X300 5G CPE 路由器",
       "summary_zh": "檢視 CSAF 摘要 成功利用此漏洞可能允許攻擊者注入任意命令，進而導致程式碼執行。以下版本的 Tozed Kangwei ZLT X300 5G CPE 路由器受到影響：ZLT X300 / X300A 5G CPE Router <=V7.0.0.0 (CVE-2026-147761) CVSS 廠商設備 v3 8.8 Tozed Kangwei ZLT X300 / X300A 5G C..."
@@ -341,7 +339,7 @@
         "CVE-2026-149937"
       ],
       "matched_intelligence_cves": [],
-      "score": 76,
+      "score": 75,
       "cve_evidence": "source_title_or_summary",
       "title_zh": "Tycon Systems TPDIN-SC48-20 漏洞",
       "summary_zh": "檢視 CSAF 摘要。成功利用這些漏洞可能允許攻擊者未經授權操作繼電器與連接埠電源、洩漏儲存的憑證、導致拒絕服務狀態，以及執行任意程式碼。以下版本的 Tycon Systems TPDIN-SC48-20 受影響：TPDIN-SC48-20 V3（交換器板韌體）>=所有 v..."
@@ -361,7 +359,7 @@
         "CVE-2026-44031"
       ],
       "matched_intelligence_cves": [],
-      "score": 76,
+      "score": 75,
       "cve_evidence": "source_title_or_summary",
       "title_zh": "OFFIS DCMTK",
       "summary_zh": "檢視 CSAF 摘要。成功利用這些漏洞可能允許攻擊者觸發記憶體洩漏或導致拒絕服務狀態。受影響的 OFFIS DCMTK 版本如下：Toolkit <3.6.9、<3.7.1 (CVE-2026-125131、CVE-2026-44031、CVE-2026-125131、CVE-2026-44031)。CVSS 廠商設備 v3 7.5 OFFIS DCMTK Toolkit 2 漏洞..."
@@ -380,10 +378,29 @@
         "CVE-2026-123793"
       ],
       "matched_intelligence_cves": [],
-      "score": 76,
+      "score": 75,
       "cve_evidence": "source_title_or_summary",
       "title_zh": "LPD-MAX LPD-503",
       "summary_zh": "檢視 CSAF 摘要。成功利用此漏洞可能允許未經身份驗證的攻擊者檢視並修改裝置的網路與 Modbus 設定。受影響的 LPD-MAX LPD-503 版本如下：LPD-503 所有版本 (CVE-2026-123793)。CVSS 廠商設備 v3 9.8 LPD-MAX LPD-503 1 漏洞展露危險的方法或功能..."
+    },
+    {
+      "id": "e41b7aeb875617fc",
+      "event_type": "THREAT_ACTIVITY",
+      "priority": "CRITICAL",
+      "published_at": "2026-12-17T12:00:00+00:00",
+      "title": "Netis Systems MW5360",
+      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an attacker to take full control of the device, execute arbitrary commands, or disrupt network connectivity for connected systems. The following versions of Netis Systems MW5360 are affected: MW5360 Router <=V1.0.1.7563 (CVE-2026-144285) CVSS Vendor Equipment v3 10 Netis Systems M...",
+      "source_name": "CISA Advisories",
+      "source_type": "official_advisory",
+      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-06",
+      "related_cves": [
+        "CVE-2026-144285"
+      ],
+      "matched_intelligence_cves": [],
+      "score": 75,
+      "cve_evidence": "source_title_or_summary",
+      "title_zh": "Netis Systems MW5360",
+      "summary_zh": "檢視 CSAF 摘要。成功利用此漏洞可能允許攻擊者完全控制裝置、執行任意命令或中斷已連線系統的網路連線。受影響的 Netis Systems MW5360 版本如下：MW5360 路由器 <=V1.0.1.7563 (CVE-2026-144285)。CVSS 廠商設備 v3 10 Netis Systems M..."
     },
     {
       "id": "5ec19ba68117c97e",
@@ -400,93 +417,40 @@
         "CVE-2026-155311"
       ],
       "matched_intelligence_cves": [],
-      "score": 76,
+      "score": 75,
       "cve_evidence": "source_title_or_summary",
       "title_zh": "Oxford Instruments Imaris Viewer 漏洞",
       "summary_zh": "檢視 CSAF 摘要。成功利用這些漏洞可能允許攻擊者洩漏資訊並執行任意程式碼。以下版本的 Oxford Instruments Imaris Viewer 受影響：Imaris Viewer <=11.01（CVE-2026-155310、CVE-2026-155311）。CVSS 廠商設備 v3 7.8 Oxford Instruments Imaris Viewer 2 個漏洞..."
     },
     {
-      "id": "e41b7aeb875617fc",
-      "event_type": "THREAT_ACTIVITY",
-      "priority": "CRITICAL",
-      "published_at": "2026-12-17T12:00:00+00:00",
-      "title": "Netis Systems MW5360",
-      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an attacker to take full control of the device, execute arbitrary commands, or disrupt network connectivity for connected systems. The following versions of Netis Systems MW5360 are affected: MW5360 Router <=V1.0.1.7563 (CVE-2026-144285) CVSS Vendor Equipment v3 10 Netis Systems M...",
-      "source_name": "CISA Advisories",
-      "source_type": "official_advisory",
-      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-06",
-      "related_cves": [
-        "CVE-2026-144285"
-      ],
-      "matched_intelligence_cves": [],
-      "score": 76,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "Netis Systems MW5360",
-      "summary_zh": "檢視 CSAF 摘要。成功利用此漏洞可能允許攻擊者完全控制裝置、執行任意命令或中斷已連線系統的網路連線。受影響的 Netis Systems MW5360 版本如下：MW5360 路由器 <=V1.0.1.7563 (CVE-2026-144285)。CVSS 廠商設備 v3 10 Netis Systems M..."
-    },
-    {
-      "id": "f3449fcf073e300b",
+      "id": "8d6fb431b6771e50",
       "event_type": "DATA_BREACH",
       "priority": "HIGH",
-      "published_at": "2026-12-22T22:32:06+00:00",
-      "title": "Insurance giant Sompo warns of breach exposing 27.6 million records",
-      "summary": "Sompo Japan Insurance said a cybersecurity incident disclosed earlier this month may have exposed up to 27.57 million customer data records. [...]",
+      "published_at": "2026-12-23T20:56:29+00:00",
+      "title": "Casio says Yotpo breach exposed 1.35 million customer records",
+      "summary": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers. [...]",
       "source_name": "BleepingComputer",
       "source_type": "security_media",
-      "source_url": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/",
+      "source_url": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
       "related_cves": [],
       "matched_intelligence_cves": [],
       "score": 97,
       "cve_evidence": null
     },
     {
-      "id": "f3f81b378d71d086",
+      "id": "fd56b5cbea44658e",
       "event_type": "DATA_BREACH",
       "priority": "HIGH",
-      "published_at": "2026-12-22T21:25:12+00:00",
-      "title": "Hackers breach Microsoft Cloud Partner environments at Dicker Data",
-      "summary": "Dicker Data, one of the largest technology distributors in Australia, confirmed that hackers breached its Microsoft Cloud Solution Provider (CSP) management environments and accessed several tenancies. [...]",
+      "published_at": "2026-12-23T18:33:14+00:00",
+      "title": "W3C resets all account passwords after hackers breach its systems",
+      "summary": "The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, internal databases, emails, confidential documents, and source code. [...]",
       "source_name": "BleepingComputer",
       "source_type": "security_media",
-      "source_url": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/",
-      "related_cves": [],
-      "matched_intelligence_cves": [],
-      "score": 97,
-      "cve_evidence": null
-    },
-    {
-      "id": "e36010b9c6506c1f",
-      "event_type": "DATA_BREACH",
-      "priority": "HIGH",
-      "published_at": "2026-12-22T16:33:51+00:00",
-      "title": "Hackers Accessed Data of 26.5 Million Yazio Users",
-      "summary": "Hackers breached the company’s internal systems and accessed names, email addresses, and nutrition and fitness profile information. The post Hackers Accessed Data of 26.5 Million Yazio Users appeared first on SecurityWeek .",
-      "source_name": "SecurityWeek",
-      "source_type": "security_media",
-      "source_url": "https://www.securityweek.com/hackers-accessed-data-of-26-5-million-yazio-users/",
+      "source_url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
       "related_cves": [],
       "matched_intelligence_cves": [],
       "score": 96,
       "cve_evidence": null
     }
-  ],
-  "translation": {
-    "language": "zh-Hant-TW",
-    "status": "partial",
-    "provider": "gemini",
-    "model": null,
-    "models_used": [],
-    "translated_items": 14,
-    "cached_items": 14,
-    "pending_items": 6,
-    "total_items": 20,
-    "attempted_items": 6,
-    "batch_size": 5,
-    "rejected_item_ids": [],
-    "fallback_reason": "partial_translation",
-    "batch_fallback_reasons": [
-      "translation_failed",
-      "translation_failed"
-    ]
-  }
+  ]
 }
