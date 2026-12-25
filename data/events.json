@@ -1,11 +1,11 @@
 {
   "schema_version": "1.1-security-events",
-  "generated_at": "2026-12-24T06:57:45.366578+00:00",
+  "generated_at": "2026-12-25T07:14:53.620265+00:00",
   "selection": {
     "window_days": 7,
     "max_items": 20,
     "rule": "Homepage events come from current RSS/advisory sources. CVEs are shown only when the source article/advisory mentions them.",
-    "tracked_cve_count": 144
+    "tracked_cve_count": 30
   },
   "sources": [
     {
@@ -32,13 +32,34 @@
   "summary": {
     "fetched_entries": 65,
     "included_items": 20,
-    "linked_cve_items": 18,
-    "matched_intelligence_items": 1,
+    "linked_cve_items": 9,
+    "matched_intelligence_items": 2,
     "successful_sources": 4,
     "source_errors": [],
-    "preserved_translations": 13
+    "preserved_translations": 8
   },
   "items": [
+    {
+      "id": "8b3267b39a54f637",
+      "event_type": "ACTIVE_EXPLOITATION",
+      "priority": "CRITICAL",
+      "published_at": "2026-12-24T12:25:47+00:00",
+      "title": "Three Movable Type Vulnerabilities Exploited in Attacks",
+      "summary": "The vulnerabilities allow attackers to execute OS commands and obtain sensitive information. The post Three Movable Type Vulnerabilities Exploited in Attacks appeared first on SecurityWeek .",
+      "source_name": "SecurityWeek",
+      "source_type": "security_media",
+      "source_url": "https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/",
+      "related_cves": [
+        "CVE-2026-125615",
+        "CVE-2026-139968",
+        "CVE-2026-144980"
+      ],
+      "matched_intelligence_cves": [
+        "CVE-2026-125615"
+      ],
+      "score": 111,
+      "cve_evidence": "source_article"
+    },
     {
       "id": "c231f62fa3408ae2",
       "event_type": "ACTIVE_EXPLOITATION",
@@ -56,15 +77,60 @@
         "CVE-2026-156442"
       ],
       "matched_intelligence_cves": [
-        "CVE-2026-125615",
-        "CVE-2026-144980",
-        "CVE-2026-156441",
-        "CVE-2026-156442"
+        "CVE-2026-125615"
       ],
-      "score": 121,
+      "score": 109,
       "cve_evidence": "source_title_or_summary",
       "title_zh": "CISA 將四個已知已被利用的漏洞新增至目錄",
       "summary_zh": "CISA 根據已被積極利用的證據，在其已知已被利用漏洞（KEV）目錄中新增了四個新漏洞。CVE-2026-125615 Six Apart Movable Type 作業系統命令注入漏洞、CVE-2026-144980 Six Apart Movable Type 可觀察差異漏洞、CVE-2026-156441 Quantum CatDV Server 關鍵功能缺少身份驗證..."
+    },
+    {
+      "id": "af18d1c017e4f059",
+      "event_type": "ACTIVE_EXPLOITATION",
+      "priority": "CRITICAL",
+      "published_at": "2026-12-24T13:02:50+00:00",
+      "title": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
+      "summary": "Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers. [...]",
+      "source_name": "BleepingComputer",
+      "source_type": "security_media",
+      "source_url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
+      "related_cves": [],
+      "matched_intelligence_cves": [],
+      "score": 106,
+      "cve_evidence": null
+    },
+    {
+      "id": "06498c5f43186a01",
+      "event_type": "ACTIVE_EXPLOITATION",
+      "priority": "CRITICAL",
+      "published_at": "2026-12-24T12:34:14+00:00",
+      "title": "CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days",
+      "summary": "The vulnerabilities could allow attackers to create administrator accounts and use them to access the application. The post CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days appeared first on SecurityWeek .",
+      "source_name": "SecurityWeek",
+      "source_type": "security_media",
+      "source_url": "https://www.securityweek.com/cisa-orders-urgent-fixes-for-two-quantum-catdv-zero-days/",
+      "related_cves": [
+        "CVE-2026-156441",
+        "CVE-2026-156442"
+      ],
+      "matched_intelligence_cves": [],
+      "score": 106,
+      "cve_evidence": "source_article"
+    },
+    {
+      "id": "9e617e06c644f87c",
+      "event_type": "ACTIVE_EXPLOITATION",
+      "priority": "CRITICAL",
+      "published_at": "2026-12-24T12:19:04+00:00",
+      "title": "ScyllaDB Cloud Breach Exposes Customer Data and Source Code",
+      "summary": "A threat actor exploited a zero-day vulnerability and gained access to ScyllaDB’s development, CI/CD, and production environments. The post ScyllaDB Cloud Breach Exposes Customer Data and Source Code appeared first on SecurityWeek .",
+      "source_name": "SecurityWeek",
+      "source_type": "security_media",
+      "source_url": "https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/",
+      "related_cves": [],
+      "matched_intelligence_cves": [],
+      "score": 106,
+      "cve_evidence": null
     },
     {
       "id": "3380de9b3fc1eca4",
@@ -84,7 +150,7 @@
         "CVE-2026-6875"
       ],
       "matched_intelligence_cves": [],
-      "score": 106,
+      "score": 104,
       "cve_evidence": "source_article",
       "title_zh": "ServiceNow 警告 AI Platform 零日漏洞已在攻擊中被利用",
       "summary_zh": "ServiceNow 警告客戶修補其 AI Platform 中的一個嚴重等級零日漏洞，威脅參與者已在野生環境中利用該漏洞。[...]"
@@ -105,7 +171,7 @@
         "CVE-2026-138442"
       ],
       "matched_intelligence_cves": [],
-      "score": 106,
+      "score": 104,
       "cve_evidence": "source_article",
       "title_zh": "CISA 呼叫緊急修補已被作為零日漏洞利用的 ServiceNow 缺陷",
       "summary_zh": "該沙盒逃逸可能允許未經身份驗證的遠端攻擊者在受影響的執行個體上執行任意程式碼。該文章《CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day》首次出現在 SecurityWeek。"
@@ -126,7 +192,7 @@
         "CVE-2026-13403"
       ],
       "matched_intelligence_cves": [],
-      "score": 105,
+      "score": 103,
       "cve_evidence": "source_article",
       "title_zh": "關鍵 Trellix 漏洞與零日攻擊相關聯",
       "summary_zh": "這家網路安全公司已修補了三個 HX 設備缺陷，但尚不清楚在修補程式釋出前有多少缺陷已被利用。該文章《Critical Trellix Vulnerabilities Linked to Zero-Day Attacks》首次出現在 SecurityWeek。"
@@ -146,7 +212,7 @@
         "CVE-2026-145459"
       ],
       "matched_intelligence_cves": [],
-      "score": 104,
+      "score": 102,
       "cve_evidence": "source_title_or_summary",
       "title_zh": "CISA 將兩個已知已被利用的漏洞新增至目錄",
       "summary_zh": "CISA 根據已被積極利用的證據，在其已知已被利用漏洞（KEV）目錄中新增了兩個新漏洞。CVE-2026-138442 ServiceNow AI Platform 不安全反射漏洞、CVE-2026-145459 Apple iOS 和 iPadOS SQL 注入漏洞。這些類型的漏洞是惡意網路參與者常見的攻擊向量..."
@@ -174,263 +240,58 @@
         "CVE-2026-155117"
       ],
       "matched_intelligence_cves": [],
-      "score": 96,
+      "score": 95,
       "cve_evidence": "source_title_or_summary",
       "title_zh": "CISA 將 10 個已知被利用的漏洞加入目錄",
       "summary_zh": "根據已遭積極利用的證據，CISA 已在其已知被利用漏洞（KEV）目錄中增加了 10 個新漏洞。CVE-2026-146857 Mitel MiCollab SQL 注入漏洞、CVE-2026-146859 Mitel MiCollab 作業系統指令注入漏洞、CVE-2026-146868 Mitel MiCollab 與 MiVoice 上傳具危險類型檔案的未受限漏洞..."
     },
     {
-      "id": "00298a31d02f46a7",
-      "event_type": "ACTIVE_EXPLOITATION",
+      "id": "1b7ae7f779631e12",
+      "event_type": "VULNERABILITY_NEWS",
       "priority": "CRITICAL",
-      "published_at": "2026-12-17T12:00:00+00:00",
-      "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
-      "summary": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-133146 Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability CVE-2026-151754 Barracuda Email Security Gateway OS Command Injection Vulnerability CVE-2026-154269 Drupal Core Missing Authorizati...",
-      "source_name": "CISA Advisories",
-      "source_type": "official_advisory",
-      "source_url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+      "published_at": "2026-12-24T09:49:51+00:00",
+      "title": "MongoDB warns of critical flaw enabling admin password resets",
+      "summary": "MongoDB warned of a critical Ops Manager vulnerability that could let attackers reset the Global Owner account password and gain full admin privileges. [...]",
+      "source_name": "BleepingComputer",
+      "source_type": "security_media",
+      "source_url": "https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/",
       "related_cves": [
-        "CVE-2026-133146",
-        "CVE-2026-151754",
-        "CVE-2026-154269"
+        "CVE-2025-14847",
+        "CVE-2026-155101"
       ],
       "matched_intelligence_cves": [],
-      "score": 95,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "CISA 將三個已知被利用的漏洞加入目錄",
-      "summary_zh": "根據已遭積極利用的證據，CISA 已在其已知被利用漏洞（KEV）目錄中增加了三個新漏洞。CVE-2026-133146 Ping Identity PingAM 不完整的不允許輸入清單漏洞、CVE-2026-151754 Barracuda Email Security Gateway 作業系統指令注入漏洞、CVE-2026-154269 Drupal Core 缺失授權漏洞..."
+      "score": 81,
+      "cve_evidence": "source_article"
     },
     {
-      "id": "684789a173366d8b",
-      "event_type": "THREAT_ACTIVITY",
-      "priority": "CRITICAL",
-      "published_at": "2026-12-17T12:00:00+00:00",
-      "title": "Inductive Automation Ignition",
-      "summary": "View CSAF Summary Successful exploitation of this vulnerability may allow modification of database records within the datasource account's permissions. The following versions of Inductive Automation Ignition are affected: Ignition Gateway >=8.3.0|<=8.3.10, 8.1 (CVE-2026-146833) CVSS Vendor Equipment v3 6.5 Inductive Automation Ignition Gateway 1 Vulnerabi...",
-      "source_name": "CISA Advisories",
-      "source_type": "official_advisory",
-      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03",
-      "related_cves": [
-        "CVE-2026-146833"
-      ],
+      "id": "58f4d3493225aaf3",
+      "event_type": "DATA_BREACH",
+      "priority": "HIGH",
+      "published_at": "2026-12-24T20:35:45+00:00",
+      "title": "Singapore healthcare data breach impacts 1.1 million people",
+      "summary": "Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used AI tools in the attack. [...]",
+      "source_name": "BleepingComputer",
+      "source_type": "security_media",
+      "source_url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+      "related_cves": [],
       "matched_intelligence_cves": [],
-      "score": 75,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "Inductive Automation Ignition",
-      "summary_zh": "檢視 CSAF 摘要。成功利用此漏洞可能允許在資料源帳戶權限內修改資料庫記錄。受影響的 Inductive Automation Ignition 版本如下：Ignition Gateway >=8.3.0|<=8.3.10、8.1 (CVE-2026-146833)。CVSS 廠商設備 v3 6.5 Inductive Automation Ignition Gateway 1 漏洞..."
+      "score": 97,
+      "cve_evidence": null
     },
     {
-      "id": "e46525365e0547b7",
-      "event_type": "THREAT_ACTIVITY",
-      "priority": "CRITICAL",
-      "published_at": "2026-12-17T12:00:00+00:00",
-      "title": "Lantronix Inc. EDS5000",
-      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an unauthenticated attacker to make the root-privileged service create or overwrite a predictable file with attacker supplied content. The following versions of Lantronix Inc. EDS5000 are affected: EDS5000 Device Server Firmware <2.3.0.1R1 (CVE-2026-147700) CVSS Vendor Equipment v...",
-      "source_name": "CISA Advisories",
-      "source_type": "official_advisory",
-      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05",
-      "related_cves": [
-        "CVE-2026-147700"
-      ],
+      "id": "a71864a518900ff6",
+      "event_type": "DATA_BREACH",
+      "priority": "HIGH",
+      "published_at": "2026-12-24T14:00:43+00:00",
+      "title": "KFC Japan warns of data breach affecting up to 17.45 million customers",
+      "summary": "KFC Japan disclosed that hackers breached a third-party cloud-based data analytics service used by the company, exposing personal information belonging to KFC app users. [...]",
+      "source_name": "BleepingComputer",
+      "source_type": "security_media",
+      "source_url": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/",
+      "related_cves": [],
       "matched_intelligence_cves": [],
-      "score": 75,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "Lantronix Inc. EDS5000",
-      "summary_zh": "檢視 CSAF 摘要。成功利用此漏洞可能允許未經身份驗證的攻擊者使具有 root 權限的服務建立或覆寫包含攻擊者提供內容的可預測檔案。受影響的 Lantronix Inc. EDS5000 版本如下：EDS5000 裝置伺服器韌體 <2.3.0.1R1 (CVE-2026-147700)。CVSS 廠商設備 v..."
-    },
-    {
-      "id": "0ff84fed05edda26",
-      "event_type": "THREAT_ACTIVITY",
-      "priority": "CRITICAL",
-      "published_at": "2026-12-17T12:00:00+00:00",
-      "title": "DPS Telecom NetGuardian832-G5",
-      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to take full control of the device. The following versions of DPS Telecom NetGuardian832-G5 are affected: NetGuardian832-G5 >=v5.0B|<=v5.6I.0093 (CVE-2026-134590, CVE-2026-134906, CVE-2026-134911, CVE-2026-140328, CVE-2026-140438, CVE-2026-140439, CVE-2026-141678, C...",
-      "source_name": "CISA Advisories",
-      "source_type": "official_advisory",
-      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-02",
-      "related_cves": [
-        "CVE-2026-134590",
-        "CVE-2026-134906",
-        "CVE-2026-134911",
-        "CVE-2026-140328",
-        "CVE-2026-140438",
-        "CVE-2026-140439",
-        "CVE-2026-141678",
-        "CVE-2026-144494",
-        "CVE-2026-144495",
-        "CVE-2026-146742",
-        "CVE-2026-146745",
-        "CVE-2026-146852",
-        "CVE-2026-147462",
-        "CVE-2026-147468",
-        "CVE-2026-147469",
-        "CVE-2026-149190"
-      ],
-      "matched_intelligence_cves": [],
-      "score": 75,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "DPS Telecom NetGuardian832-G5",
-      "summary_zh": "檢視 CSAF 摘要 成功利用這些漏洞可能允許攻擊者完全控制裝置。以下版本的 DPS Telecom NetGuardian832-G5 受到影響：NetGuardian832-G5 >=v5.0B|<=v5.6I.0093 (CVE-2026-134590, CVE-2026-134906, CVE-2026-134911, CVE-2026-140328, CVE-2026-140438, CVE-2026-140439, CVE-2026-141678, C..."
-    },
-    {
-      "id": "43ec21d9b86599ff",
-      "event_type": "THREAT_ACTIVITY",
-      "priority": "CRITICAL",
-      "published_at": "2026-12-17T12:00:00+00:00",
-      "title": "Crebri Technologies ERP",
-      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an unauthenticated attacker to take over user accounts. The following versions of Crebri Technologies ERP are affected: ERP vers:all/* (CVE-2026-147536) CVSS Vendor Equipment v3 9.8 Crebri Technologies ERP 1 Vulnerability Weak Password Recovery Mechanism for Forgotten Password Bac...",
-      "source_name": "CISA Advisories",
-      "source_type": "official_advisory",
-      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-01",
-      "related_cves": [
-        "CVE-2026-147536"
-      ],
-      "matched_intelligence_cves": [],
-      "score": 75,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "Crebri Technologies ERP",
-      "summary_zh": "檢視 CSAF 摘要 成功利用此漏洞可能允許未經身份驗證的攻擊者接管使用者帳號。以下版本的 Crebri Technologies ERP 受到影響：ERP vers:all/* (CVE-2026-147536) CVSS 廠商設備 v3 9.8 Crebri Technologies ERP 1 忘記密碼機制的弱密碼復原..."
-    },
-    {
-      "id": "43d9ac88f64477e7",
-      "event_type": "THREAT_ACTIVITY",
-      "priority": "CRITICAL",
-      "published_at": "2026-12-17T12:00:00+00:00",
-      "title": "Tenda Technology Co. HG15",
-      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to gain full administrative access to the device, alter firewall rules, and expose a root-owned telnet service. The following versions of Tenda Technology Co. HG15 are affected: Tenda HG15 AX1500 Wi-Fi VoIP XPON ONT <=4.0.0-260302 (CVE-2026-134905, CVE-2026-146410)...",
-      "source_name": "CISA Advisories",
-      "source_type": "official_advisory",
-      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-07",
-      "related_cves": [
-        "CVE-2026-134905",
-        "CVE-2026-146410"
-      ],
-      "matched_intelligence_cves": [],
-      "score": 75,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "Tenda Technology Co. HG15",
-      "summary_zh": "檢視 CSAF 摘要 成功利用這些漏洞可能允許攻擊者獲得裝置的完整管理權限、修改防火牆規則，並暴露屬性為 root 的 telnet 服務。以下版本的 Tenda Technology Co. HG15 受到影響：Tenda HG15 AX1500 Wi-Fi VoIP XPON ONT <=4.0.0-260302 (CVE-2026-134905, CVE-2026-146410)..."
-    },
-    {
-      "id": "c308a03cc405f4b4",
-      "event_type": "THREAT_ACTIVITY",
-      "priority": "CRITICAL",
-      "published_at": "2026-12-17T12:00:00+00:00",
-      "title": "Tozed Kangwei ZLT X300 5G CPE Router",
-      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an attacker to inject arbitrary commands, which would result in code execution. The following versions of Tozed Kangwei ZLT X300 5G CPE Router are affected: ZLT X300 / X300A 5G CPE Router <=V7.0.0.0 (CVE-2026-147761) CVSS Vendor Equipment v3 8.8 Tozed Kangwei ZLT X300 / X300A 5G C...",
-      "source_name": "CISA Advisories",
-      "source_type": "official_advisory",
-      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-08",
-      "related_cves": [
-        "CVE-2026-147761"
-      ],
-      "matched_intelligence_cves": [],
-      "score": 75,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "Tozed Kangwei ZLT X300 5G CPE 路由器",
-      "summary_zh": "檢視 CSAF 摘要 成功利用此漏洞可能允許攻擊者注入任意命令，進而導致程式碼執行。以下版本的 Tozed Kangwei ZLT X300 5G CPE 路由器受到影響：ZLT X300 / X300A 5G CPE Router <=V7.0.0.0 (CVE-2026-147761) CVSS 廠商設備 v3 8.8 Tozed Kangwei ZLT X300 / X300A 5G C..."
-    },
-    {
-      "id": "0b800e6a66f8298d",
-      "event_type": "THREAT_ACTIVITY",
-      "priority": "CRITICAL",
-      "published_at": "2026-12-17T12:00:00+00:00",
-      "title": "Tycon Systems TPDIN-SC48-20",
-      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to operate relays and port power without authorization, disclose stored credentials, cause a denial-of-service condition, and execute arbitrary code. The following versions of Tycon Systems TPDIN-SC48-20 are affected: TPDIN-SC48-20 V3 (switch board firmware) >=All v...",
-      "source_name": "CISA Advisories",
-      "source_type": "official_advisory",
-      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-09",
-      "related_cves": [
-        "CVE-2026-149932",
-        "CVE-2026-149933",
-        "CVE-2026-149934",
-        "CVE-2026-149935",
-        "CVE-2026-149936",
-        "CVE-2026-149937"
-      ],
-      "matched_intelligence_cves": [],
-      "score": 75,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "Tycon Systems TPDIN-SC48-20 漏洞",
-      "summary_zh": "檢視 CSAF 摘要。成功利用這些漏洞可能允許攻擊者未經授權操作繼電器與連接埠電源、洩漏儲存的憑證、導致拒絕服務狀態，以及執行任意程式碼。以下版本的 Tycon Systems TPDIN-SC48-20 受影響：TPDIN-SC48-20 V3（交換器板韌體）>=所有 v..."
-    },
-    {
-      "id": "2996e85fd09019d5",
-      "event_type": "THREAT_ACTIVITY",
-      "priority": "CRITICAL",
-      "published_at": "2026-12-17T12:00:00+00:00",
-      "title": "OFFIS DCMTK",
-      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to trigger a memory leak or cause a denial-of-service condition. The following versions of OFFIS DCMTK are affected: Toolkit <3.6.9, <3.7.1 (CVE-2026-125131, CVE-2026-44031, CVE-2026-125131, CVE-2026-44031) CVSS Vendor Equipment v3 7.5 OFFIS DCMTK Toolkit 2 Vulnerab...",
-      "source_name": "CISA Advisories",
-      "source_type": "official_advisory",
-      "source_url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-01",
-      "related_cves": [
-        "CVE-2026-125131",
-        "CVE-2026-44031"
-      ],
-      "matched_intelligence_cves": [],
-      "score": 75,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "OFFIS DCMTK",
-      "summary_zh": "檢視 CSAF 摘要。成功利用這些漏洞可能允許攻擊者觸發記憶體洩漏或導致拒絕服務狀態。受影響的 OFFIS DCMTK 版本如下：Toolkit <3.6.9、<3.7.1 (CVE-2026-125131、CVE-2026-44031、CVE-2026-125131、CVE-2026-44031)。CVSS 廠商設備 v3 7.5 OFFIS DCMTK Toolkit 2 漏洞..."
-    },
-    {
-      "id": "652047ddf3530335",
-      "event_type": "THREAT_ACTIVITY",
-      "priority": "CRITICAL",
-      "published_at": "2026-12-17T12:00:00+00:00",
-      "title": "LPD-MAX LPD-503",
-      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an unauthenticated attacker to view and modify the device's network and Modbus configuration. The following versions of LPD-MAX LPD-503 are affected: LPD-503 vers:all/* (CVE-2026-123793) CVSS Vendor Equipment v3 9.8 LPD-MAX LPD-503 1 Vulnerability Exposed Dangerous Method or Funct...",
-      "source_name": "CISA Advisories",
-      "source_type": "official_advisory",
-      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-04",
-      "related_cves": [
-        "CVE-2026-123793"
-      ],
-      "matched_intelligence_cves": [],
-      "score": 75,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "LPD-MAX LPD-503",
-      "summary_zh": "檢視 CSAF 摘要。成功利用此漏洞可能允許未經身份驗證的攻擊者檢視並修改裝置的網路與 Modbus 設定。受影響的 LPD-MAX LPD-503 版本如下：LPD-503 所有版本 (CVE-2026-123793)。CVSS 廠商設備 v3 9.8 LPD-MAX LPD-503 1 漏洞展露危險的方法或功能..."
-    },
-    {
-      "id": "e41b7aeb875617fc",
-      "event_type": "THREAT_ACTIVITY",
-      "priority": "CRITICAL",
-      "published_at": "2026-12-17T12:00:00+00:00",
-      "title": "Netis Systems MW5360",
-      "summary": "View CSAF Summary Successful exploitation of this vulnerability could allow an attacker to take full control of the device, execute arbitrary commands, or disrupt network connectivity for connected systems. The following versions of Netis Systems MW5360 are affected: MW5360 Router <=V1.0.1.7563 (CVE-2026-144285) CVSS Vendor Equipment v3 10 Netis Systems M...",
-      "source_name": "CISA Advisories",
-      "source_type": "official_advisory",
-      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-06",
-      "related_cves": [
-        "CVE-2026-144285"
-      ],
-      "matched_intelligence_cves": [],
-      "score": 75,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "Netis Systems MW5360",
-      "summary_zh": "檢視 CSAF 摘要。成功利用此漏洞可能允許攻擊者完全控制裝置、執行任意命令或中斷已連線系統的網路連線。受影響的 Netis Systems MW5360 版本如下：MW5360 路由器 <=V1.0.1.7563 (CVE-2026-144285)。CVSS 廠商設備 v3 10 Netis Systems M..."
-    },
-    {
-      "id": "5ec19ba68117c97e",
-      "event_type": "THREAT_ACTIVITY",
-      "priority": "CRITICAL",
-      "published_at": "2026-12-17T12:00:00+00:00",
-      "title": "Oxford Instruments Imaris Viewer",
-      "summary": "View CSAF Summary Successful exploitation of these vulnerabilities could allow an attacker to disclosure information and execute arbitrary code. The following versions of Oxford Instruments Imaris Viewer are affected: Imaris Viewer <=11.01 (CVE-2026-155310, CVE-2026-155311) CVSS Vendor Equipment v3 7.8 Oxford Instruments Imaris Viewer 2 Vulnerabilities Ac...",
-      "source_name": "CISA Advisories",
-      "source_type": "official_advisory",
-      "source_url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-02",
-      "related_cves": [
-        "CVE-2026-155310",
-        "CVE-2026-155311"
-      ],
-      "matched_intelligence_cves": [],
-      "score": 75,
-      "cve_evidence": "source_title_or_summary",
-      "title_zh": "Oxford Instruments Imaris Viewer 漏洞",
-      "summary_zh": "檢視 CSAF 摘要。成功利用這些漏洞可能允許攻擊者洩漏資訊並執行任意程式碼。以下版本的 Oxford Instruments Imaris Viewer 受影響：Imaris Viewer <=11.01（CVE-2026-155310、CVE-2026-155311）。CVSS 廠商設備 v3 7.8 Oxford Instruments Imaris Viewer 2 個漏洞..."
+      "score": 96,
+      "cve_evidence": null
     },
     {
       "id": "8d6fb431b6771e50",
@@ -444,7 +305,7 @@
       "source_url": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
       "related_cves": [],
       "matched_intelligence_cves": [],
-      "score": 97,
+      "score": 95,
       "cve_evidence": null,
       "title_zh": "Casio 表示 Yotpo 資料外洩事件導致 135 萬筆客戶記錄外露",
       "summary_zh": "Casio 事實確認其第三方服務提供者 Yotpo 發生的資料外洩事件，導致其客戶的資訊外露。[...]"
@@ -461,28 +322,85 @@
       "source_url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
       "related_cves": [],
       "matched_intelligence_cves": [],
-      "score": 96,
+      "score": 94,
       "cve_evidence": null,
       "title_zh": "黑客入侵系統後，W3C 重設所有帳號密碼",
       "summary_zh": "全球資訊網協會（W3C）揭露了一起安全入侵事件，該事件導致帳號憑證、內部資料庫、電子郵件、機密文件和原始碼外露。[...]"
+    },
+    {
+      "id": "a47d002bb0a2e760",
+      "event_type": "DATA_BREACH",
+      "priority": "HIGH",
+      "published_at": "2026-12-23T13:54:39+00:00",
+      "title": "Game marketplace itch.io discloses data breach affecting early users",
+      "summary": "Indie game marketplace itch.io disclosed a data breach after hackers stole information on accounts registered before April 2015 and website source code from an older server. [...]",
+      "source_name": "BleepingComputer",
+      "source_type": "security_media",
+      "source_url": "https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/",
+      "related_cves": [],
+      "matched_intelligence_cves": [],
+      "score": 94,
+      "cve_evidence": null
+    },
+    {
+      "id": "752dfec4380291bd",
+      "event_type": "DATA_BREACH",
+      "priority": "HIGH",
+      "published_at": "2026-12-23T11:49:58+00:00",
+      "title": "Vendor Breach Puts Up to 27.57 Million Sompo Records at Risk",
+      "summary": "Hackers breached i-entry, a customer survey system operated by third-party service provider Scala Communications. The post Vendor Breach Puts Up to 27.57 Million Sompo Records at Risk appeared first on SecurityWeek .",
+      "source_name": "SecurityWeek",
+      "source_type": "security_media",
+      "source_url": "https://www.securityweek.com/vendor-breach-puts-up-to-27-57-million-sompo-records-at-risk/",
+      "related_cves": [],
+      "matched_intelligence_cves": [],
+      "score": 94,
+      "cve_evidence": null
+    },
+    {
+      "id": "0abda17ccc7f5005",
+      "event_type": "DATA_BREACH",
+      "priority": "HIGH",
+      "published_at": "2026-12-23T10:40:05+00:00",
+      "title": "Financial services giant Voya discloses data breach affecting advisors",
+      "summary": "American financial services company Voya Financial disclosed a data breach after attackers breached its online portals and stole the personal information of thousands of financial advisors. [...]",
+      "source_name": "BleepingComputer",
+      "source_type": "security_media",
+      "source_url": "https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/",
+      "related_cves": [],
+      "matched_intelligence_cves": [],
+      "score": 94,
+      "cve_evidence": null
+    },
+    {
+      "id": "559375bedc0962f3",
+      "event_type": "DATA_BREACH",
+      "priority": "HIGH",
+      "published_at": "2026-12-23T09:15:10+00:00",
+      "title": "Voya Financial Discloses Data Breach Impacting Thousands",
+      "summary": "Hackers accessed two Voya portals in October and stole financial advisors’ personal data, including Social Security numbers. The post Voya Financial Discloses Data Breach Impacting Thousands appeared first on SecurityWeek .",
+      "source_name": "SecurityWeek",
+      "source_type": "security_media",
+      "source_url": "https://www.securityweek.com/voya-financial-discloses-data-breach-impacting-thousands/",
+      "related_cves": [],
+      "matched_intelligence_cves": [],
+      "score": 94,
+      "cve_evidence": null
+    },
+    {
+      "id": "f3449fcf073e300b",
+      "event_type": "DATA_BREACH",
+      "priority": "HIGH",
+      "published_at": "2026-12-22T22:32:06+00:00",
+      "title": "Insurance giant Sompo warns of breach exposing 27.6 million records",
+      "summary": "Sompo Japan Insurance said a cybersecurity incident disclosed earlier this month may have exposed up to 27.57 million customer data records. [...]",
+      "source_name": "BleepingComputer",
+      "source_type": "security_media",
+      "source_url": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/",
+      "related_cves": [],
+      "matched_intelligence_cves": [],
+      "score": 93,
+      "cve_evidence": null
     }
-  ],
-  "translation": {
-    "language": "zh-Hant-TW",
-    "status": "translated",
-    "provider": "gemini",
-    "model": "gemini-3.6-flash",
-    "models_used": [
-      "gemini-3.6-flash"
-    ],
-    "translated_items": 20,
-    "cached_items": 13,
-    "pending_items": 0,
-    "total_items": 20,
-    "attempted_items": 7,
-    "batch_size": 5,
-    "rejected_item_ids": [],
-    "fallback_reason": null,
-    "batch_fallback_reasons": []
-  }
+  ]
 }
