@@ -1,27 +1,58 @@
 {
   "schema_version": "1.1-cve-zh-enrichment",
-  "generated_at": "2027-01-01T07:50:02.491550+00:00",
+  "generated_at": "2027-01-02T07:25:24.756905+00:00",
   "language": "zh-Hant-TW",
   "selection": {
     "rule": "Translate only CVEs referenced by current security events and present in intelligence.json; reuse translations only when source title/description fingerprints are unchanged.",
     "linked_cve_count": 28,
-    "matched_intelligence_cves": 2
+    "matched_intelligence_cves": 5
   },
-  "items": [],
+  "items": [
+    {
+      "cve": "CVE-2026-149358",
+      "title_zh": "CAREL boss 監控器使用弱憑證漏洞",
+      "description_zh": "CAREL boss 監控器存在使用弱憑證漏洞，允許擁有 Web 管理介面存取權限的遠端攻擊者對內建特權帳戶使用可預測的憑證。成功利用此漏洞可提供管理員存取權限、洩露監控資料，並允許修改設定（例如設定點、時程表和警報），進而可能中斷冷卻與 HVAC 監控。",
+      "source_fingerprint": "267ec7f8e11a8c961accf878caa2e5108272030aa43826aca3ecd657bccca6b9"
+    },
+    {
+      "cve": "CVE-2026-160777",
+      "title_zh": "Halo Service Solutions HaloPSA 使用替代路徑或通道繞過身分驗證漏洞",
+      "description_zh": "Halo Service Solutions HaloPSA 在 /api/Tickets 端點中存在使用替代路徑或通道繞過身分驗證的漏洞，允許未經身分驗證的攻擊者存取可信賴的工單匯入功能，並以 HaloPSA 資料庫登入身分執行攻擊者控制的 SQL 操作。這可用於建立管理員 API 應用程式、重設管理員密碼以及刪除工單。",
+      "source_fingerprint": "8d6a44b121a9f53f21d60ae5840b03f828c659a50ada7f38670c1a50bd90140b"
+    },
+    {
+      "cve": "CVE-2026-161211",
+      "title_zh": "Validator Nu.Validator 代碼生成控制不當漏洞",
+      "description_zh": "Validator Nu.Validator 存在代碼生成控制不當漏洞，可能允許未經身分驗證的遠端攻擊者向受影響的檢查器 Web 服務提供惡意 schema，從而在運行檢查器服務的使用者權限下執行任意命令。",
+      "source_fingerprint": "f189a973062520e4593b56391437976be977956dfa9340e44091d5cbe811ee91"
+    },
+    {
+      "cve": "CVE-2026-152654",
+      "title_zh": "SonicWall SMA1000 設備使用替代路徑或通道繞過身分驗證漏洞",
+      "description_zh": "SonicWall SMA1000 設備在管理主機板 REST API 中存在使用替代路徑或通道繞過身分驗證的漏洞。擁有管理介面存取權限的遠端未經身分驗證攻擊者可以讀取設備設定並修改安全性相關設定；當 SSH 可連線時，成功利用漏洞可能接管底層作業系統。",
+      "source_fingerprint": "14bf5347b798a5677a7d4e18ad4cf0945c3af1476cc8267d8c93e9db67ea2462"
+    },
+    {
+      "cve": "CVE-2026-94182",
+      "title_zh": "PaperCut NG/MF 弱身分驗證漏洞",
+      "description_zh": "PaperCut NG/MF 在其 Release Station XML-RPC 功能中存在弱身分驗證漏洞，可允許未經身分驗證的遠端攻擊者取得有效的身分驗證權杖並存取受保護的應用程式功能。",
+      "source_fingerprint": "af412aec83c3c8175f93b110c060a992548e61cfd6b342f37d50e768f3b3ddb8"
+    }
+  ],
   "translation": {
-    "provider": null,
-    "model": null,
-    "models_used": [],
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "models_used": [
+      "gemini-3.6-flash"
+    ],
     "cached_items": 0,
-    "attempted_items": 2,
-    "newly_translated_items": 0,
-    "translated_items": 0,
-    "pending_items": 2,
+    "attempted_items": 5,
+    "newly_translated_items": 5,
+    "translated_items": 5,
+    "pending_items": 0,
     "batch_size": 5,
     "rejected_cves": [],
-    "fallback_reason": "translation_failed",
-    "batch_fallback_reasons": [
-      "translation_failed"
-    ]
+    "fallback_reason": null,
+    "batch_fallback_reasons": []
   }
 }
